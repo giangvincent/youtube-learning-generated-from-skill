@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 13 · WhatsApp (2): Data Model, Flows, Multi-Device, Groups &amp; Media — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 13 of 14</p>
+    <h1>WhatsApp (2): Data Model, Flows, Multi-Device, Groups &amp; Media</h1>
+    <p class="lede">Tables for users, messages, groups and connections; the online and offline delivery flows; syncing three devices per user; fanning out a group message; and moving media through pre-signed URLs.</p>
+    <ul class="meta-pills">
+      <li>~18 min</li>
+      <li>Case study: messaging</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Data model</h2>
+    <table>
+      <thead><tr><th>Table</th><th>Store</th><th>Key columns</th></tr></thead>
+      <tbody>
+        <tr><td><strong>users</strong></td><td>SQL (PostgreSQL/MySQL)</td><td>user_id (PK), phone_number (unique), username, created_at, last_seen</td></tr>
+        <tr><td><strong>messages</strong></td><td>Cassandra</td><td>message_id (PK), sender_id, receiver_id, content, media_url, status (sent/delivered/read), delivered_at, deleted</td></tr>
+        <tr><td><strong>groups</strong></td><td>SQL</td><td>group_id (PK), name, created_at, created_by</td></tr>
+        <tr><td><strong>group_members</strong></td><td>SQL</td><td>group_id (FK), user_id (FK), role, joined_at</td></tr>
+        <tr><td><strong>user_connections</strong></td><td>Redis cache</td><td>user_id, server_id, connection_id, last_active, device_type (refreshed by heartbeat every ~300 s)</td></tr>
+      </tbody>
+    </table>
+    <p>Why the split: users/groups need relationships and low volume (SQL); messages need enormous write throughput with simple key-based lookups (Cassandra). The connection registry is ephemeral presence data (Redis).</p>
+  </section>
+
+  <section>
+    <h2>2. API design: WebSocket + REST</h2>
+    <h3>WebSocket messages (bidirectional)</h3>
+    <pre class="diagram">--&gt; auth      { user_id, token, device_info }
+&lt;-- auth_ok  { session_id, server_time, unread_count }
+--&gt; msg_send  { receiver_id, content, media?, timestamp }
+&lt;-- ack       { message_id, status: "sent" }
+&lt;-- msg_new   { message_id, sender, content, media }
+--&gt; ack_recv  { message_id }
+--&gt; read_rcpt { message_id, read_at }
+&lt;-- read_rcpt { message_id, read_at }  (to the sender)
+--&gt; heartbeat (every 5–10 s, both directions)</pre>
+    <h3>REST for media</h3>
+    <pre class="diagram">POST /api/media   { file_type, size, conversation_id }
+              -&gt; { upload_url, media_id, expires_at }
+PUT  {upload_url}  (the file itself, straight to storage)
+--&gt; upload success --&gt; server acks the message as delivered (or failed + error)</pre>
+  </section>
+
+  <section>
+    <h2>3. Multi-device sync</h2>
+    <p>User A may have three devices (phone, tablet, desktop), user B two (phone, laptop). The flow:</p>
+    <ol>
+      <li>A sends a message from the phone to chat server A; the server acks and shows "sent".</li>
+      <li>Server A looks up user B in Redis: two devices, connected to servers B and E.</li>
+      <li>A's other devices are on servers C and D: the server pushes the sent message to them too, so all three of A's devices show the same message.</li>
+      <li>Server B delivers to B's phone; server E delivers to B's laptop.</li>
+      <li>B reads on the phone → ack to server B → server B marks "delivered" to server A → A's device updates to delivered.</li>
+      <li>B reads the message → read receipt to server B → forwarded to server A → status "read" → server B also marks B's laptop as read.</li>
+    </ol>
+    <p>Conflicts across devices are resolved with <strong>last write wins</strong> plus <strong>version numbers</strong>. Optimizations: <strong>incremental sync</strong> (request only the last 40 days, load older messages on demand when scrolling, archive very old ones in cold storage). Trade-off: multi-device roughly doubles the delivery workload, since each message fans out to multiple devices per user.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Delivery fan-out per message" viewBox="0 0 520 240">
+        <title>Delivery fan-out per message</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Devices that receive one message</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="64">1 device / user</text>
+          <rect x="200" y="48" width="70" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="104">3 + 2 devices (A + B)</text>
+          <rect x="200" y="88" width="300" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="164" fill="var(--muted)" font-size="12">More devices = more delivery work, but users expect it:</text>
+          <text x="20" y="186" fill="var(--ink)" font-size="12">the same chat on phone, tablet and desktop.</text>
+        </g>
+      </svg>
+      <figcaption>Multi-device fan-out multiplies delivery work per message.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Message delivery flows</h2>
+    <h3>Both users online</h3>
+    <ol>
+      <li>A sends via WebSocket to chat server A.</li>
+      <li>Server A generates a unique, timestamp-based message ID and acks "sent".</li>
+      <li>Server A pushes the message to the queue for persistence.</li>
+      <li>Server A reads Redis to find where B is connected (server B).</li>
+      <li>Server A routes the message to server B via <strong>Redis pub/sub</strong>.</li>
+      <li>Server B delivers in real time over B's WebSocket; B's device acks delivery.</li>
+      <li>Server B acks back to server A → status becomes "delivered".</li>
+      <li>When B opens it: the same loop → "read".</li>
+      <li>Meanwhile the queue writes the message into Cassandra for history.</li>
+    </ol>
+    <h3>Receiver offline</h3>
+    <ol>
+      <li>Same start; but Redis says B is offline.</li>
+      <li>Write the message to <strong>B's inbox in Redis</strong> and back it up in the database inbox.</li>
+      <li>Trigger the notification service → push via APNs/FCM.</li>
+      <li>Enqueue for persistence as usual.</li>
+      <li>When B reconnects (say to server C), C reads the pending messages from the Redis inbox and missed ones from the database inbox, delivers them, and notifies A.</li>
+    </ol>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Online vs offline delivery" viewBox="0 0 520 240">
+        <title>Online vs offline delivery</title>
+        <g font-size="11" fill="var(--ink)">
+          <text x="20" y="24" fill="var(--muted)" font-size="12">online path</text>
+          <rect x="20" y="34" width="70" height="34" rx="6" fill="var(--accent)"/><text x="30" y="55" fill="#fff">A</text>
+          <rect x="110" y="34" width="90" height="34" rx="6" fill="var(--accent)"/><text x="120" y="55" fill="#fff">server A</text>
+          <rect x="220" y="34" width="90" height="34" rx="6" fill="var(--accent)"/><text x="230" y="55" fill="#fff">server B</text>
+          <rect x="330" y="34" width="70" height="34" rx="6" fill="var(--gold)"/><text x="340" y="55" fill="#0b1220">B</text>
+          <path d="M90 51h20" stroke="var(--ink)" stroke-width="2"/><path d="M200 51h20" stroke="var(--ink)" stroke-width="2"/><path d="M310 51h20" stroke="var(--ink)" stroke-width="2"/>
+          <text x="20" y="110" fill="var(--muted)" font-size="12">offline path</text>
+          <rect x="20" y="120" width="70" height="34" rx="6" fill="var(--accent)"/><text x="30" y="141" fill="#fff">A</text>
+          <rect x="110" y="120" width="90" height="34" rx="6" fill="var(--accent)"/><text x="120" y="141" fill="#fff">server A</text>
+          <rect x="220" y="120" width="90" height="34" rx="6" fill="var(--gold-soft)" stroke="var(--gold)"/><text x="228" y="134">inbox</text><text x="228" y="148" fill="var(--muted)">Redis + DB</text>
+          <rect x="330" y="120" width="70" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="340" y="141">push</text>
+          <rect x="420" y="120" width="80" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="428" y="134">B reconnects</text><text x="428" y="148" fill="var(--muted)">drains inbox</text>
+          <path d="M90 137h20" stroke="var(--ink)" stroke-width="2"/><path d="M200 137h20" stroke="var(--ink)" stroke-width="2"/><path d="M310 137h20" stroke="var(--ink)" stroke-width="2"/><path d="M400 137h20" stroke="var(--ink)" stroke-width="2"/>
+          <text x="20" y="200" fill="var(--muted)" font-size="12">online: route directly · offline: inbox + push, delivered on reconnect</text>
+        </g>
+      </svg>
+      <figcaption>Offline users get inbox storage plus a push notification; the message is drained on reconnect.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>5. Group messages</h2>
+    <ol>
+      <li>A sends a message to group 789 → chat server A.</li>
+      <li>Server A asks the <strong>group service</strong> for the member list (50–100 user IDs).</li>
+      <li>Check who is online via Redis (say 40 online, 20 offline).</li>
+      <li>For each online user, find their server; publish to the Redis pub/sub channels; servers B and C push over WebSockets in parallel.</li>
+      <li>Each device acks delivery; acks are forwarded back to server A → A updates the sender's device (delivered to 40, pending for 20).</li>
+      <li>Offline users: write to Redis inboxes + 20 rows in the database inbox + push notifications.</li>
+      <li>The message is stored <strong>once</strong>: one write from server A to the queue, one queue write to the database.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>6. Media files: pre-signed URLs</h2>
+    <p>The wrong way: client uploads the image to the chat server, the chat server stores it and the recipient downloads it from the chat server. That makes chat servers bandwidth-limited by file transfers, doing what they are terrible at instead of routing messages quickly.</p>
+    <h3>Upload flow</h3>
+    <ol>
+      <li>Sender's app requests a pre-signed upload URL from chat server A.</li>
+      <li>Server A generates it for the blob storage (S3); S3 returns it; A forwards it to the app.</li>
+      <li>The app uploads <strong>directly</strong> to S3 using that URL; S3 returns the media URL.</li>
+      <li>The app sends the chat message including the media URL to server A, which delivers it to B.</li>
+    </ol>
+    <h3>Download flow</h3>
+    <ol>
+      <li>B receives the message with the media URL; taps to view.</li>
+      <li>B's app requests a pre-signed download URL from chat server B.</li>
+      <li>Server B generates it via S3, S3 returns it, B forwards it to the app.</li>
+      <li>The app downloads either via <strong>CDN</strong> (scalable, cached near the user) or directly from S3 (simplest).</li>
+    </ol>
+    <p>Without this, one chat server handling 100k connections can be crushed by 100 users uploading small megabyte files. With it, chat servers only route small text+URL messages, and blob storage/CDN carry the heavy bandwidth. Media gets a TTL (e.g. 40 days) matching the message retention and is auto-deleted.</p>
+  </section>
+
+  <section>
+    <h2>7. Vocabulary</h2>
+    <ul>
+      <li><strong>Fan-out</strong> — one message delivered to many recipients/devices.</li>
+      <li><strong>Redis pub/sub</strong> — channels where servers publish and subscribers receive.</li>
+      <li><strong>Inbox</strong> — per-user queue of undelivered messages (Redis fast copy + database durable copy).</li>
+      <li><strong>Pre-signed URL</strong> — a temporary, signed upload/download link.</li>
+      <li><strong>Last write wins</strong> + version numbers — simple conflict resolution across devices.</li>
+      <li><strong>Incremental sync</strong> — fetch only recent history, older on demand.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Delivery vocabulary" viewBox="0 0 520 240">
+        <title>Delivery vocabulary</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="46" font-weight="bold">fan-out</text>
+          <text x="34" y="66" fill="var(--muted)">one message → many devices</text>
+          <rect x="270" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="46" font-weight="bold">pub/sub</text>
+          <text x="284" y="66" fill="var(--muted)">server-to-server routing</text>
+          <rect x="20" y="100" width="230" height="56" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="122" font-weight="bold">inbox</text>
+          <text x="34" y="142" fill="var(--muted)">Redis + DB for offline</text>
+          <rect x="270" y="100" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="122" font-weight="bold">pre-signed URL</text>
+          <text x="284" y="142" fill="var(--muted)">direct S3 upload/download</text>
+          <rect x="20" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="198" font-weight="bold">last write wins</text>
+          <text x="34" y="218" fill="var(--muted)">conflict resolution</text>
+          <rect x="270" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="198" font-weight="bold">incremental sync</text>
+          <text x="284" y="218" fill="var(--muted)">recent first, old on demand</text>
+        </g>
+      </svg>
+      <figcaption>The delivery and media vocabulary.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>8. Narrate one message end to end</h2>
+    <p>Practice saying the whole life of one message: WebSocket in → ID + ack → queue (persist) → Redis lookup → pub/sub to the receiver's server → WebSocket out → delivery ack → read receipt → fan-out to the sender's other devices. Add the offline branch (inbox + push) and the group branch (member list + fan-out).</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="One message, end to end" viewBox="0 0 520 240">
+        <title>One message, end to end</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">“A sends → ID + ack → queue → Redis lookup →</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">pub/sub → B's server → WS → delivery ack → read.”</text>
+        <path d="M60 132 q46 -26 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="60" y="172" fill="var(--muted)" font-size="12">then the branches: offline → inbox + push</text>
+        <text x="60" y="194" fill="var(--muted)" font-size="12">group → member list → fan-out</text>
+      </svg>
+      <figcaption>If you can narrate one message completely, you can narrate the system.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> List the five main tables/registries and which store each lives in, with the reason for the split.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Walk the online delivery flow step by step, including where Redis pub/sub and the message queue are used.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Walk the offline flow. What happens when the user reconnects, and which two stores are involved?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Describe multi-device sync for A (3 devices) and B (2 devices). What conflict-resolution and sync optimizations are used?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Explain the group message fan-out and why the message is stored only once.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>6.</strong> Why is the "wrong way" of handling media (through the chat server) bad, and how do pre-signed URLs fix it? Walk both upload and download.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="6" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Design a "collaborative notes" app's sync: users edit the same note from multiple devices. Write the data model, the sync protocol steps (like the multi-device flow), how conflicts are resolved, and how you'd sync only changes instead of the whole document.</p>
+      <ul class="checklist">
+        <li>Data model has entities, keys and the store choice with a reason.</li>
+        <li>The sync flow is step-by-step and uses a connection registry.</li>
+        <li>Conflict resolution is named (last write wins + version, or something stronger).</li>
+        <li>Incremental sync is explained (only changes, not the whole doc).</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

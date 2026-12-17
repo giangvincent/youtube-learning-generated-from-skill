@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11 · Search Autocomplete &amp; Elasticsearch — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 11 of 14</p>
+    <h1>Search Autocomplete, Elasticsearch &amp; the Indexing Pipeline</h1>
+    <p class="lede">Typeahead suggestions must return in milliseconds. The naive Postgres <code>ILIKE</code> query cannot use an index; the answer layers debouncing, CDN pre-warming and Elasticsearch, fed asynchronously by an event-driven indexing pipeline.</p>
+    <ul class="meta-pills">
+      <li>~20 min</li>
+      <li>Topics: typeahead · debounce · CDN · Elasticsearch · events</li>
+      <li>Consistency: search is eventually consistent</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The naive approach and why it fails</h2>
+    <p>As the user types, the page wants to show suggestions. A simple implementation sends the typed word to the backend and runs:</p>
+    <pre class="diagram">SELECT ... FROM products
+WHERE name ILIKE '%typed%' OR description ILIKE '%typed%';</pre>
+    <p>A leading wildcard (<code>%term</code>) prevents a normal B-tree index from being used, so the database falls back to scanning. On roughly 10 million products that can take on the order of ~1 second; at Amazon's ~600 million scale it is far worse. Autocomplete also fires very frequently, so this both feels slow and hammers the database.</p>
+  </section>
+
+  <section>
+    <h2>2. Layer 1: debounce</h2>
+    <p>Do not send a request on every keystroke. <strong>Debounce</strong>: wait until the user pauses typing — the video uses roughly <strong>50–100 ms</strong> — and only then issue the request. This cuts the number of calls dramatically while still feeling instant.</p>
+  </section>
+
+  <section>
+    <h2>3. Layers 2 and 3: CDN cache, then Elasticsearch</h2>
+    <pre class="diagram">user types -&gt; debounce ~100 ms -&gt; request suggestions
+                                   |
+                     CDN has this query cached? -- yes -&gt; return in under ~10 ms
+                                   | no (cache miss)
+                                   v
+                     search microservice -&gt; Elasticsearch
+                     top suggestions by popularity, under ~5 ms
+                                   |
+                     fill CDN cache, then return to user
+                     (next identical query is served from the CDN)</pre>
+    <ul>
+      <li><strong>CDN / edge cache for popular queries:</strong> common searches (e.g. “Halloween costume” around Halloween) can be pre-warmed at deploy time. The first/most-common suggestions then return from the edge in under ~10 ms.</li>
+      <li><strong>Elasticsearch on a cache miss:</strong> forward uncommon queries to the search microservice, which uses <strong>Elasticsearch</strong> instead of Postgres. It is built for full-text/typeahead and can return the top ~10 suggestions by popularity in under ~5 ms.</li>
+      <li>Results from Elasticsearch populate the CDN, so subsequent identical queries — from the same or other users — are served from the low-latency edge.</li>
+    </ul>
+    <div class="callout">
+      <p class="callout-title">The trade-off</p>
+      <p>Elasticsearch is best understood as an optimized <strong>read layer</strong> over the product data: extremely fast for search and availability, but its copy of the data is updated asynchronously, so it sacrifices immediate consistency (see the pipeline below).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. How data gets into Elasticsearch</h2>
+    <p>Elasticsearch is not the system of record. The write path stays with the product service and Postgres, and an event pipeline propagates changes:</p>
+    <pre class="diagram">merchant adds/updates product
+        |
+        v
+product microservice --&gt; write to primary Postgres
+        |
+        +--&gt; publish "product created/updated" event to stream
+                                      |
+                                      v
+                    indexer services (Lambda, async workers)
+                    consume the event and write/upsert into Elasticsearch</pre>
+    <ul>
+      <li>The product service persists to the primary Postgres database <em>and</em> publishes an event to the event stream.</li>
+      <li>Indexer services — the video describes them as Lambda-style asynchronous workers — consume those events and update Elasticsearch.</li>
+      <li>There is a delay between creating/updating a product and that change appearing in search/autocomplete. During that window the search index is stale, so <strong>search is eventually consistent</strong>. That is an acceptable trade-off for the search feature; strong consistency is reserved for places like inventory and orders (lesson 14).</li>
+    </ul>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> What is the naive autocomplete approach, and why does a leading-wildcard <code>ILIKE</code> query fail to use an index and scale poorly (10M / 600M products)?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> What is debouncing, what wait time does the speaker give, and which problem does it solve?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Describe the CDN + Elasticsearch layers: what is pre-warmed/cached, what happens on a cache miss, and the latency figures mentioned.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Why is Elasticsearch described as a read layer, and what consistency/availability trade-off does it make?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Describe the indexing pipeline: where a merchant's write is committed, what event is published, and who updates Elasticsearch.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>6.</strong> Why is search eventually consistent, and what is the practical effect on newly created or edited products?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="6" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Design the search/autocomplete feature end to end. Explain the request path (debounce, CDN hit/miss, Elasticsearch fallback, cache fill) with target latencies, and the write/indexing path (Postgres plus event plus async indexer). Justify why Elasticsearch is used instead of Postgres for typeahead, why the CDN is pre-warmed for popular queries, and why eventual consistency between the product database and the search index is acceptable here — and where it would not be.</p>
+      <ul class="checklist">
+        <li>Explains the leading-wildcard index problem and debounce (~50–100 ms).</li>
+        <li>CDN pre-warm/hit (~10 ms) and Elasticsearch miss path (~5 ms, top 10 by popularity), then cache fill.</li>
+        <li>Indexing pipeline: Postgres write + product event + Lambda/indexer to Elasticsearch.</li>
+        <li>States search is eventually consistent with an indexing delay; contrasts with strongly consistent inventory/orders.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="10"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

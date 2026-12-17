@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5 · Caching Layers: CDN &amp; Redis — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 5 of 14</p>
+    <h1>Caching Layers: CDN for Static Assets, Redis for Data</h1>
+    <p class="lede">Even a fast backend cannot fix slow, distant static assets. Add a CDN at the edge for images/fonts/JS, then a Redis cache in front of the database for hot query results — and understand why cache invalidation and TTL are the real trade-off.</p>
+    <ul class="meta-pills">
+      <li>~20 min</li>
+      <li>Topics: web performance · CDN · Redis · TTL</li>
+      <li>Completes the “mid-level” system</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Backend speed is not enough: latency in static assets</h2>
+    <p>The product and catalog pages are heavy with images, plus fonts and CSS. The requirement was a load time around <strong>100–200 ms</strong>. Two problems make assets slow:</p>
+    <ul>
+      <li>The files are large (especially product images).</li>
+      <li>They may be physically far from the user. A user on the east coast whose server/origin is in Virginia still pays a network round trip, and downloading a big asset over that distance is expensive.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. CDN: push assets to edge locations</h2>
+    <p>A <strong>Content Delivery Network (CDN)</strong> distributes static assets to many geographically close <strong>edge locations</strong>. The original files stay in blob/object storage; the CDN caches copies at the edge.</p>
+    <pre class="diagram">[ user ] -&gt; [ CDN edge near user ]
+                  |
+         asset cached? -- yes --&gt; return immediately (low latency)
+                  | no (cache miss)
+                  v
+        [ origin / blob storage ] -- asset --&gt; edge caches it --&gt; user
+                                                  |
+                                  next nearby user gets it from the edge</pre>
+    <ul>
+      <li>On the first request, the edge location fetches the asset from the origin/blob storage, returns it, and keeps a cached copy.</li>
+      <li>Subsequent users in that region get the resource from the nearby edge, not the distant origin.</li>
+      <li>Put product images, fonts, CSS and JavaScript on the CDN. This is one of the easiest and biggest web-performance wins.</li>
+    </ul>
+    <p>The updated architecture now has the CDN in front for static content: the browser loads the JS app and assets from the CDN, then API calls go to the load balancer and backend monolith, which reads/writes Postgres via the primary and read replicas, with indexes in place.</p>
+  </section>
+
+  <section>
+    <h2>3. Server-side caching with Redis</h2>
+    <p>The CDN is an edge/client-side cache for static files. The second caching layer is <strong>server-side</strong>: a <strong>Redis</strong> cache in front of the database.</p>
+    <p>Imagine Black Friday: Amazon promotes one product and emails millions of users. Suddenly a single product page gets a concentrated burst of reads. The read replicas could absorb some of it, but serving a cached answer is cheaper and faster.</p>
+    <pre class="diagram">[ backend ] -- check Redis for the query result --&gt; HIT: return cached response
+                    | MISS
+                    v
+             [ read replica / primary ] --&gt; run query, store result in Redis (with TTL), return</pre>
+    <ul>
+      <li>Redis is a very fast key-value store running close to the application servers.</li>
+      <li>Before querying the database, the backend checks the cache. On a <strong>cache hit</strong> it returns the stored response and the request never reaches the database.</li>
+      <li>On a miss it queries the database, stores the whole query response in Redis, and returns it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. The hard part: invalidation and freshness</h2>
+    <p>The hardest problem in caching is <strong>cache invalidation</strong> — deciding when cached data must be cleared because the underlying product changed.</p>
+    <table>
+      <thead><tr><th>Strategy</th><th>How it works</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Invalidate on write</td>
+          <td>Whenever a product is created/updated, application code deletes or updates the related cache entries.</td>
+          <td>Fresher data, but more application code to write and maintain; every write path must remember to invalidate, or stale data survives.</td>
+        </tr>
+        <tr>
+          <td>TTL (time to live)</td>
+          <td>Give each cached entry an expiry, e.g. 60 seconds; after the TTL it is considered stale and re-fetched.</td>
+          <td>Very simple, protects against traffic spikes, but data can be stale for up to the TTL. A longer TTL (e.g. 1 hour) reduces DB load further but increases inconsistency.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout callout--warn">
+      <p class="callout-title">Consistency trade-off</p>
+      <p>The longer something stays in the cache, the more stale/inconsistent it can be — a shopper may read an old price or description. Choose TTL vs active invalidation based on how often merchants edit the product and how much staleness the feature tolerates. This is the same availability-vs-consistency theme from CAP, now applied per feature.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. The “mid-level” system recap</h2>
+    <p>At this point the design includes: a CDN for static assets and the JS app, load balancing across stateless backend instances, database replication (primary + read replicas) with indexes, blob/static storage, and a Redis cache to shield the database during traffic spikes. That is a solid mid-level answer. Senior depth comes from the API/data model, pagination, sharding, rendering strategy, microservices and event-driven work in the following lessons.</p>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Why can't scaling the backend alone guarantee the sub-200 ms / fast-load target? What two things make static assets slow?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Describe the CDN flow: what happens on a cache miss vs a hit, where the origin lives, and why the next user in the same region benefits.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Where does Redis sit relative to the backend and database, what does it store, and what happens on a cache hit?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> What is cache invalidation? Compare write-triggered invalidation with TTL, including the maintenance and freshness trade-offs of each.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> List the components present in the “mid-level” architecture after these caching layers are added.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Design the caching strategy for this system in two parts: (1) product images, fonts and JavaScript, and (2) hot product-detail/search API responses. Explain where CDN and Redis each fit, the request flow on hit and miss, how you choose between active invalidation and a TTL (give an example TTL and what could go wrong if it is too long), and how the strategy protects the database during a Black Friday spike. Note which data can tolerate staleness and which cannot.</p>
+      <ul class="checklist">
+        <li>CDN for static assets with edge/origin/cache-fill flow; Redis for server-side query/response cache.</li>
+        <li>Cache-aside hit/miss flow described; database only touched on miss.</li>
+        <li>Invalidation vs TTL trade-off, with a concrete TTL and staleness risk.</li>
+        <li>Spike protection and per-feature freshness (images/description vs price/inventory).</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="9"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

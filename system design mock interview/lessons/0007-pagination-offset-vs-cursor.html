@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7 · Pagination: Offset vs Cursor — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 7 of 14</p>
+    <h1>Pagination: Offset vs Cursor</h1>
+    <p class="lede">A classic seniority question: how do you page through a product catalog? Offset pagination supports numbered pages but can duplicate or skip items when products are inserted during navigation; cursor/keyset pagination stays consistent under concurrent writes.</p>
+    <ul class="meta-pills">
+      <li>~18 min</li>
+      <li>Topic: API &amp; data consistency</li>
+      <li>Includes a caption-ambiguity note on the final recommendation</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The question on the table</h2>
+    <p>The catalog shows a grid of results plus a pager — first page, page numbers, jump to page 20. A very common interview question is whether to use <strong>offset pagination</strong> or <strong>cursor pagination</strong>, and how the API endpoint looks for each.</p>
+  </section>
+
+  <section>
+    <h2>2. Offset pagination</h2>
+    <p>The client sends a page number and a page size (limit). The backend skips the earlier rows and returns the next batch. Example: page 3 with 24 products per page means skip the first 48 and return the next 24.</p>
+    <pre class="diagram">page = 3, per page = 24
+OFFSET = (3 - 1) * 24 = 48
+
+SELECT * FROM products
+ORDER BY created_at DESC, id DESC
+LIMIT 24 OFFSET 48;</pre>
+    <p>The sort key does not have to be a simple timestamp — it can be a compound score such as relevance plus a tiebreaker. The mechanism is the same: <code>LIMIT/OFFSET</code> over an ordered result set.</p>
+
+    <h3>The insert-during-navigation problem</h3>
+    <p>Offset pagination assumes the ordered list is stable while the user pages through it. It is not, when new rows are inserted.</p>
+    <pre class="diagram">4 products per page, sorted newest-first by created_at
+
+Page 1:            [ a  b  c  d ]
+new product N is inserted and sorts to the TOP
+Page 1 becomes:    [ N  a  b  c ]   (d shifts down to page 2)
+
+user clicks "next page" -&gt; page 2 now starts with d
+=&gt; the user sees d twice and never sees N</pre>
+    <p>Because the offset is a positional count, inserting a row shifts every boundary. The user can see a product repeated and miss the newly added one. Deletes cause the opposite skip. This is an inconsistency window caused by paging with positions instead of a stable marker.</p>
+  </section>
+
+  <section>
+    <h2>3. Cursor (keyset) pagination</h2>
+    <p>In cursor pagination the items are treated as one continuous ordered list. Instead of a page number, the client remembers the <strong>cursor</strong> — typically the unique sort key / id of the last item it received — and asks for the next batch after that marker.</p>
+    <pre class="diagram">... ordered items, last seen id = X ...
+
+GET /products?after=X&amp;limit=24
+-&gt; the next 24 items strictly after X in the sort order
+
+If new items are inserted at the top, the items after X do not move,
+so paging forward remains consistent.</pre>
+    <ul>
+      <li>The cursor must be a stable, unique sort key (often the id plus the sort timestamp as a compound cursor).</li>
+      <li>Inserts or deletes <em>ahead of</em> the cursor do not shift the window the client is about to read.</li>
+      <li>This is sometimes called “keyset” or “after” pagination because the request means “give me the next items after this key.”</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. When to use which</h2>
+    <table>
+      <thead><tr><th></th><th>Offset pagination</th><th>Cursor pagination</th></tr></thead>
+      <tbody>
+        <tr><td>Best UX</td><td>Numbered pages, jump to page N, “Page 1 of 400”</td><td>Infinite scroll, lazy loading, “load more”, feeds</td></tr>
+        <tr><td>Stability under inserts</td><td>Can duplicate/skip rows as boundaries shift</td><td>Stable; forward paging is not disturbed by top inserts</td></tr>
+        <tr><td>Random access</td><td>Easy to jump to an arbitrary page</td><td>Forward/backward only; no cheap “jump to page 20”</td></tr>
+        <tr><td>Database cost</td><td>Large OFFSET still scans/skips rows</td><td>Keyset filter can use the index on the sort key</td></tr>
+      </tbody>
+    </table>
+    <p>The speaker's guidance: cursor pagination is especially good for infinite scroll / lazy-loaded feeds; offset pagination is usually better for a classic numbered product catalog where users jump between pages. Being able to explain this trade-off and show the endpoint/SQL shape for both is the actual seniority signal.</p>
+
+    <div class="callout callout--warn">
+      <p class="callout-title">Caption note — verify the final pick</p>
+      <p>The auto-captions garble the speaker's closing recommendation (“I would go with ‘after pagination’ here”), and his earlier API example used cursor-style pagination. The unambiguous teaching is the trade-off above: <strong>numbered catalog pages naturally fit offset; infinite-scroll/high-write feeds fit cursor</strong>. Many real systems use offset for page numbers and cursor/keyset for stable infinite scroll, or a hybrid. Confirm the exact final wording against the video rather than memorizing one dogmatic answer.</p>
+    </div>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Explain offset pagination using the page-3, 24-per-page example, including the <code>LIMIT/OFFSET</code> query shape and sort order.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Walk through the insert-during-navigation example: why does the user see a duplicate product and miss the newly inserted one?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> How does cursor/keyset pagination avoid that problem? What does the client store and send, and what does “after this key” mean?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Compare the two approaches for infinite scroll vs a numbered catalog with “jump to page N”. Which fits each, and why?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> What does the speaker identify as the seniority signal here, and what is uncertain about his final recommendation in the captions?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Write the pagination section of the design: give the offset endpoint and SQL, give the cursor endpoint and keyset predicate, explain the duplicate/skip anomaly with a small worked insert example, and recommend which style you would use for (a) numbered catalog pages and (b) infinite-scroll search suggestions/feeds. Note the trade-off in random page access and database cost, and flag the caption ambiguity rather than overstating one answer.</p>
+      <ul class="checklist">
+        <li>Correct LIMIT/OFFSET math and ORDER BY; correct cursor/keyset request and predicate.</li>
+        <li>Explains the insert-shift duplicate/miss anomaly and why cursors are stable.</li>
+        <li>Maps offset to numbered catalog/jump-to-page and cursor to infinite scroll/feeds.</li>
+        <li>Notes large-OFFSET scan cost vs index-friendly keyset, and the garbled final recommendation.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="10"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

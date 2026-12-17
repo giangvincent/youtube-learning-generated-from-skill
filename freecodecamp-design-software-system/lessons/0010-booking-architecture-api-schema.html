@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10 · Booking.com (2): Architecture, API &amp; Schema — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 10 of 14</p>
+    <h1>Booking.com (2): Architecture, API &amp; Schema</h1>
+    <p class="lede">Service-oriented architecture with a shared database for tightly coupled data, REST endpoints for hotels, rooms and reservations, and a schema where inventory is tracked per room type per day.</p>
+    <ul class="meta-pills">
+      <li>~17 min</li>
+      <li>Case study: hotel reservations</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. High-level architecture</h2>
+    <p>Start service-oriented with clear boundaries, but keep tightly coupled data in the same database.</p>
+    <ul>
+      <li><strong>Client</strong> (mobile/web) → <strong>CDN</strong> for static assets (JS, images, hotel photos) → <strong>API gateway</strong>: single entry point handling authentication, rate limiting, routing, and acting as a load balancer across service instances.</li>
+      <li><strong>Hotel service</strong>: hotel and room information — mostly static, heavily cacheable.</li>
+      <li><strong>Reservation service</strong>: booking logic, inventory checks, reservation creation and cancellation. This is where concurrency is handled.</li>
+      <li><strong>Rate service</strong>: room pricing per date, applying dynamic pricing by demand.</li>
+      <li><strong>Payment service</strong>: integrates Stripe, PayPal, Apple Pay, Google Pay…</li>
+      <li><strong>Notification service</strong>: talks to reservation and payment; sends emails and push notifications.</li>
+      <li><strong>Search service</strong>: backed by Elasticsearch for fast multi-filter hotel search (introduced below).</li>
+    </ul>
+    <p>Data layer: <strong>PostgreSQL</strong> (ACID guarantees for the transaction store), <strong>Redis</strong> for caching rarely-changing data, and a <strong>message queue</strong> (Kafka/RabbitMQ) to decouple services.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Booking service architecture" viewBox="0 0 520 240">
+        <title>Booking service architecture</title>
+        <rect x="12" y="96" width="64" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="20" y="120" fill="var(--ink)" font-size="11">client</text>
+        <path d="M76 116h18" stroke="var(--ink)" stroke-width="2"/><polygon points="102,116 92,111 92,121" fill="var(--ink)"/>
+        <rect x="102" y="96" width="78" height="40" rx="8" fill="var(--accent)"/>
+        <text x="112" y="114" fill="#fff" font-size="10">API</text>
+        <text x="112" y="128" fill="#fff" font-size="10">gateway</text>
+        <g fill="var(--accent)" font-size="10">
+          <rect x="214" y="24" width="92" height="30" rx="6"/><text x="224" y="43" fill="#fff">hotel</text>
+          <rect x="214" y="70" width="92" height="30" rx="6"/><text x="224" y="89" fill="#fff">reservation</text>
+          <rect x="214" y="116" width="92" height="30" rx="6"/><text x="224" y="135" fill="#fff">payment</text>
+          <rect x="214" y="162" width="92" height="30" rx="6"/><text x="224" y="181" fill="#fff">notification</text>
+        </g>
+        <path d="M180 116h34" stroke="var(--ink)" stroke-width="2"/><polygon points="214,116 204,111 204,121" fill="var(--ink)"/>
+        <rect x="342" y="30" width="160" height="34" rx="6" fill="var(--gold)"/>
+        <text x="354" y="52" fill="#0b1220" font-size="11">Elasticsearch (search)</text>
+        <rect x="342" y="84" width="160" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="354" y="106" fill="var(--ink)" font-size="11">PostgreSQL (bookings)</text>
+        <rect x="342" y="138" width="160" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="354" y="160" fill="var(--ink)" font-size="11">Redis (cache)</text>
+        <rect x="342" y="192" width="160" height="34" rx="6" fill="var(--gold-soft)" stroke="var(--gold)"/>
+        <text x="354" y="214" fill="var(--ink)" font-size="11">Kafka (events)</text>
+        <path d="M306 130h36" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <figcaption>Gateway in front, services behind, with PostgreSQL as the source of truth and Elasticsearch/Redis/Kafka around it.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Refining with Elasticsearch and a message queue</h2>
+    <p>1,000 reads/second is more than PostgreSQL can serve alone. <strong>Elasticsearch</strong> handles massive-scale search: full-text on hotel names and descriptions, geo-distance ("hotels within 5 km"), price range, ratings and other filters. It is much faster than SQL for this and is <strong>eventually consistent</strong> with the database.</p>
+    <p>To decouple services, publish events on a <strong>message queue</strong>: when a payment is processed, a message triggers the user/owner notification and updates the availability in search. Right after payment, search may still show the hotel as available, but booking re-checks the PostgreSQL truth, so nobody gets a double booking; search catches up shortly.</p>
+  </section>
+
+  <section>
+    <h2>3. Monolith vs microservices vs pragmatic split</h2>
+    <table>
+      <thead><tr><th>Option</th><th>Pros</th><th>Cons</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Monolith</strong></td><td>Simple transactions</td><td>Hard to scale/deploy independently with many developers</td></tr>
+        <tr><td><strong>Full microservices</strong> (DB per service)</td><td>Independent scale &amp; deploy</td><td>Distributed transactions and consistency problems</td></tr>
+        <tr><td><strong>Pragmatic</strong>: shared DB for tightly coupled data</td><td>Local ACID transactions, service-level separation at the app layer</td><td>Shared schema couples teams a bit</td></tr>
+      </tbody>
+    </table>
+    <p>The speaker picks the pragmatic option: reservations and hotel data stay in one database so you get local ACID transactions instead of distributed ones.</p>
+  </section>
+
+  <section>
+    <h2>4. API design (REST)</h2>
+    <pre class="diagram">GET    /hotels?location=...&amp;checkin=...&amp;checkout=...   (search via Elasticsearch)
+GET    /hotels/{id}
+POST   /hotels                        (admin)
+PUT    /hotels/{id}                   (admin)
+DELETE /hotels/{id}                   (admin)
+GET    /hotels/{id}/rooms
+POST   /hotels/{id}/rooms
+PUT    /hotels/{id}/rooms/{roomId}
+DELETE /hotels/{id}/rooms/{roomId}
+GET    /reservations                  (my history)
+GET    /reservations/{id}
+POST   /reservations                  { reservation_id (client UUID), hotel_id, room_type_id, dates }
+DELETE /reservations/{id}
+PUT    /reservations/{id}             (change dates)
+GET    /search?location=...&amp;checkin=...&amp;checkout=...&amp;guests=...&amp;priceMax=...</pre>
+    <p>Notes on the speaker's choices: users can browse anonymously but must log in to reserve. The client-generated <code>reservation_id</code> (a UUID) is the key to preventing one user from double-submitting. A failed duplicate request returns the existing reservation instead of booking again.</p>
+  </section>
+
+  <section>
+    <h2>5. Database schema</h2>
+    <p>Key insight: <strong>you book a room <em>type</em>, not a specific room</strong> (room numbers are assigned at check-in).</p>
+    <table>
+      <thead><tr><th>Table</th><th>Key columns</th><th>Relationship</th></tr></thead>
+      <tbody>
+        <tr><td><strong>hotels</strong></td><td>hotel_id (PK), name, address, location, description</td><td>1:N → room_types</td></tr>
+        <tr><td><strong>room_types</strong></td><td>room_type_id (PK), hotel_id (FK), name, capacity</td><td>1:N → room_type_rates, rooms</td></tr>
+        <tr><td><strong>room_type_rates</strong></td><td>rate_id (PK), room_type_id (FK), multiplier / price</td><td>1:N from room_types (basic / view / breakfast…)</td></tr>
+        <tr><td><strong>rooms</strong></td><td>room_id (PK), room_type_id (FK), hotel_id (FK), floor, number, status</td><td>Physical rooms assigned at check-in</td></tr>
+        <tr><td><strong>room_type_inventory</strong></td><td>hotel_id, room_type_id, date, total_inventory, total_reserved</td><td>One row per hotel · room type · day</td></tr>
+        <tr><td><strong>reservations</strong></td><td>reservation_id (PK), room_type_id, hotel_id, guest_id, start_date, end_date, status</td><td>1:N → transactions</td></tr>
+        <tr><td><strong>guests</strong></td><td>guest_id (PK), first_name, last_name, email</td><td>1:N → reservations</td></tr>
+        <tr><td><strong>transactions</strong></td><td>transaction_id (PK), reservation_id (FK), type (new/change/refund), amount (±)</td><td>Separate because one reservation can have many</td></tr>
+      </tbody>
+    </table>
+    <p>Inventory is tracked per hotel, per room type and per day so availability checks are a simple range query, bulk updates and overbooking logic stay simple. It is pre-populated for the next two years, with a daily cron job adding new dates as time moves forward.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Inventory row and availability check" viewBox="0 0 520 240">
+        <title>Inventory row and availability check</title>
+        <g font-size="11" fill="var(--ink)">
+          <rect x="20" y="24" width="480" height="26" rx="4" fill="var(--accent)"/>
+          <text x="32" y="42" fill="#fff">hotel_id | room_type_id | date | total_inventory | total_reserved</text>
+          <rect x="20" y="54" width="480" height="24" rx="4" fill="var(--accent-soft)"/>
+          <text x="32" y="71">h1 | basic | 2026-12-23 | 100 | 92</text>
+          <rect x="20" y="82" width="480" height="24" rx="4" fill="var(--accent-soft)"/>
+          <text x="32" y="99">h1 | basic | 2026-12-24 | 100 | 92</text>
+          <rect x="20" y="110" width="480" height="24" rx="4" fill="var(--accent-soft)"/>
+          <text x="32" y="127">h1 | basic | 2026-12-25 | 100 | 93</text>
+          <rect x="20" y="150" width="230" height="60" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="172" font-weight="bold">Check</text>
+          <text x="34" y="192">reserved + booking ≤ inventory</text>
+          <text x="34" y="206">92 + 1 ≤ 100 → allow</text>
+          <rect x="270" y="150" width="230" height="60" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="172" font-weight="bold">Overbooking factor</text>
+          <text x="284" y="192">allow up to 110 when 100 exist</text>
+          <text x="284" y="206">(cancellations expected)</text>
+        </g>
+      </svg>
+      <figcaption>Availability is one row range query plus an arithmetic check; overbooking adds a tolerance factor.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>6. Why SQL here</h2>
+    <ul>
+      <li>ACID guarantees, specifically consistency, to prevent double booking.</li>
+      <li>Read-heavy workload that relational databases handle well (combined with Elasticsearch for search).</li>
+      <li>Clear relationships between rooms, hotels, room types, reservations and transactions.</li>
+      <li>Complex queries: availability check, joins for inventory with pricing, date filters, aggregates.</li>
+    </ul>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Why SQL: requirement → capability" viewBox="0 0 520 240">
+        <title>Why SQL: requirement → capability</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Requirement → what SQL provides</text>
+        <g font-size="12" fill="var(--ink)">
+          <text x="20" y="60">no double booking</text><rect x="190" y="46" width="300" height="18" rx="4" fill="var(--accent)"/><text x="200" y="60" fill="#fff">ACID + isolation levels</text>
+          <text x="20" y="94">search at scale</text><rect x="190" y="80" width="300" height="18" rx="4" fill="var(--gold)"/><text x="200" y="94" fill="#0b1220">SQL + Elasticsearch</text>
+          <text x="20" y="128">many relationships</text><rect x="190" y="114" width="300" height="18" rx="4" fill="var(--accent)"/><text x="200" y="128" fill="#fff">joins</text>
+          <text x="20" y="162">complex reporting</text><rect x="190" y="148" width="300" height="18" rx="4" fill="var(--accent)"/><text x="200" y="162" fill="#fff">aggregates, filters</text>
+          <text x="20" y="196">1000 reads/s</text><rect x="190" y="182" width="300" height="18" rx="4" fill="var(--accent-soft)"/><text x="200" y="196" fill="var(--ink)">replicas + cache</text>
+        </g>
+      </svg>
+      <figcaption>Each requirement maps to a capability, which is why SQL is the base and Elasticsearch the search add-on.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>7. The availability query, in SQL</h2>
+    <pre class="diagram">SELECT date, total_inventory, total_reserved
+FROM room_type_inventory
+WHERE hotel_id = :h AND room_type_id = :rt
+  AND date BETWEEN :checkin AND :checkout;
+
+-- allow if, for every night:
+--   total_reserved + rooms_to_book &lt;= total_inventory * (1 + overbook_rate)</pre>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Saying the reservation contract" viewBox="0 0 520 240">
+        <title>Saying the reservation contract</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">“POST /reservations takes a client UUID plus room type</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">and dates; duplicates return the existing booking, not a new one.”</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--gold)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">method · path · payload · idempotent behavior · error cases</text>
+      </svg>
+      <figcaption>The reservation endpoint is only fully described when the idempotency rule is spoken.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> List the services in the architecture and one responsibility each. What does the API gateway do?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Compare monolith, full microservices and the pragmatic shared-database approach. Which does the speaker choose and why?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Why do we book a room <em>type</em> instead of a specific room, and how does that shape the schema?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Explain why transactions live in a separate table from reservations. Give a concrete scenario with two transactions.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Write the availability check logic (the row data it reads and the arithmetic condition), including how overbooking changes the threshold.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Design the API and schema for a restaurant reservation system (tables instead of rooms). Include endpoints for search, availability, booking, cancel and edit; tables for restaurants, table types, time-slot inventory, reservations and guests; and the availability check in pseudo-SQL.</p>
+      <ul class="checklist">
+        <li>Endpoints are RESTful with plural names and error cases.</li>
+        <li>Inventory is per restaurant · table type · time slot.</li>
+        <li>The availability condition is written explicitly.</li>
+        <li>You state why a relational database fits.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

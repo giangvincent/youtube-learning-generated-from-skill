@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3 · Steps 1–2: Requirements, Data Model &amp; API Contracts — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 3 of 14</p>
+    <h1>Steps 1–2: Requirements, Data Model &amp; API Contracts</h1>
+    <p class="lede">The first ten minutes decide the rest of the interview. Lock the scope with functional and non-functional requirements, then model what you store and how clients talk to it.</p>
+    <ul class="meta-pills">
+      <li>~14 min</li>
+      <li>Topic: requirements &amp; data/API layer</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Step 1: clarify requirements (≤10 min)</h2>
+    <p>You do not want to design anything before you understand the scope. Given "design Spotify", you can never design it fully in 60 minutes — real teams spend months or years. The goal is to agree on the <strong>main use cases</strong> and what is <strong>out of scope</strong>, and to clarify <strong>who the users are</strong> and what type of platform you are building.</p>
+    <h3>Functional requirements</h3>
+    <ul>
+      <li>Main use cases (what the system must let users do).</li>
+      <li>Explicitly out of scope (so the boundary is shared, not assumed).</li>
+      <li>Who the users are (end users? artists? admins?).</li>
+      <li>What type of platform (web, mobile, API-only…).</li>
+    </ul>
+    <h3>Non-functional requirements</h3>
+    <ul>
+      <li>Scale: how many daily or monthly active users.</li>
+      <li>Read-to-write ratio (it decides much of the architecture).</li>
+      <li>Latency requirements.</li>
+      <li>Acceptable downtime / availability target.</li>
+    </ul>
+    <div class="callout callout--good">
+      <p class="callout-title">Check in before moving on</p>
+      <p>At the end of each phase ask: <em>"Does this scope and these requirements make sense before I move to high-level design?"</em> If the interviewer says yes, you are aligned. If they hint at something, you probably missed a requirement — clarify it now, not 20 minutes later.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Step 2a: the data model</h2>
+    <p>Focus on the main entities first. For YouTube, that is videos and users; for a music app, songs, artists, users, playlists. Then map their relationships and decide:</p>
+    <ul>
+      <li>Primary keys, foreign keys and the key indexes you will need.</li>
+      <li>How big each record can get (it affects storage and pagination choices).</li>
+      <li>Which data needs <strong>strong consistency</strong> and where <strong>eventual consistency</strong> is acceptable.</li>
+    </ul>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Entity relationships for a music app" viewBox="0 0 520 240">
+        <title>Entity relationships for a music app</title>
+        <rect x="30" y="30" width="120" height="44" rx="8" fill="var(--accent)"/>
+        <text x="58" y="57" fill="#fff" font-size="14">users</text>
+        <rect x="200" y="30" width="120" height="44" rx="8" fill="var(--accent)"/>
+        <text x="228" y="57" fill="#fff" font-size="14">playlists</text>
+        <rect x="370" y="30" width="120" height="44" rx="8" fill="var(--gold)"/>
+        <text x="398" y="57" fill="#0b1220" font-size="14">songs</text>
+        <rect x="200" y="150" width="140" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="216" y="177" fill="var(--ink)" font-size="13">playlist_items</text>
+        <path d="M150 52h50" stroke="var(--ink)" stroke-width="2"/><polygon points="200,52 190,47 190,57" fill="var(--ink)"/>
+        <text x="152" y="44" fill="var(--muted)" font-size="11">1:N</text>
+        <path d="M320 52h50" stroke="var(--ink)" stroke-width="2"/><polygon points="370,52 360,47 360,57" fill="var(--ink)"/>
+        <text x="322" y="44" fill="var(--muted)" font-size="11">join</text>
+        <path d="M240 74v76" stroke="var(--ink)" stroke-width="2"/><polygon points="240,150 235,140 245,140" fill="var(--ink)"/>
+        <path d="M400 74v76h-60" stroke="var(--ink)" stroke-width="2"/><polygon points="340,150 350,145 350,155" fill="var(--ink)"/>
+      </svg>
+      <figcaption>Playlists and songs are joined through a playlist_items table carrying position.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Step 2b: API contracts</h2>
+    <p>Define the main endpoints with request and response formats, and mention the REST best practices you apply:</p>
+    <ul>
+      <li><strong>Pagination</strong> (limit/offset or cursor).</li>
+      <li><strong>Error handling</strong> (status codes and error bodies).</li>
+      <li><strong>Rate limiting</strong>.</li>
+      <li><strong>Versioning</strong> (e.g. <code>/v1/...</code>).</li>
+      <li>Consistent plural resource names (<code>/songs</code>, <code>/users/me/likes</code>).</li>
+    </ul>
+    <pre class="diagram">GET  /search?q=...&amp;type=song&amp;limit=20&amp;offset=0
+GET  /songs/{id}              -&gt; metadata + signed streaming URL
+GET  /playlists/{id}?include=songs
+POST /playlists               { "name": ..., "public": true }
+PUT  /playlists/{id}/songs    { "song_ids": [...], "position": 5 }
+POST /songs/{id}/like
+GET  /users/me/playlists?limit=20&amp;offset=0</pre>
+  </section>
+
+  <section>
+    <h2>4. Database choice with justification</h2>
+    <p>This is where you name PostgreSQL, DynamoDB, MongoDB… and explain <em>why</em>, given the requirements, and walk through the trade-offs of what you considered but did not pick. A choice without a reason reads as a habit, and the interviewer will assume you don't know.</p>
+    <table>
+      <thead><tr><th>Signal from requirements</th><th>Leads toward</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Many relationships &amp; joins (playlists↔songs, bookings)</td><td>Relational (PostgreSQL, MySQL)</td><td>Joins, transactions, ACID</td></tr>
+        <tr><td>Massive write volume, simple lookups by key</td><td>NoSQL (Cassandra, DynamoDB)</td><td>High write throughput, easy partition by key</td></tr>
+        <tr><td>Flexible documents, evolving schema</td><td>Document (MongoDB)</td><td>Schema flexibility per document</td></tr>
+        <tr><td>Strong consistency on money/bookings</td><td>Relational</td><td>ACID guarantees, isolation levels</td></tr>
+      </tbody>
+    </table>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Where the first ten minutes go" viewBox="0 0 520 240">
+        <title>Where the first ten minutes go</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Requirements phase: rough split of effort</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="68">functional use cases</text>
+          <rect x="190" y="52" width="150" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="108">non-functional targets</text>
+          <rect x="190" y="92" width="150" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="148">scope boundary</text>
+          <rect x="190" y="132" width="110" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="188">check-in with interviewer</text>
+          <rect x="190" y="172" width="50" height="20" rx="4" fill="var(--accent-soft)"/>
+        </g>
+      </svg>
+      <figcaption>Most of the requirement time goes to use cases and NFRs; the check-in is small but decisive.</figcaption>
+    </figure>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Data layer vocabulary" viewBox="0 0 520 240">
+        <title>Data layer vocabulary</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="46" font-weight="bold">primary key / foreign key</text>
+          <text x="34" y="66" fill="var(--muted)">uniqueness · relationships</text>
+          <rect x="270" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="46" font-weight="bold">index</text>
+          <text x="284" y="66" fill="var(--muted)">fast lookups on hot columns</text>
+          <rect x="20" y="100" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="122" font-weight="bold">strong consistency</text>
+          <text x="34" y="142" fill="var(--muted)">everyone sees the latest write</text>
+          <rect x="270" y="100" width="230" height="56" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="122" font-weight="bold">eventual consistency</text>
+          <text x="284" y="142" fill="var(--muted)">replicas converge shortly after</text>
+          <rect x="20" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="198" font-weight="bold">pagination</text>
+          <text x="34" y="218" fill="var(--muted)">limit/offset vs cursor</text>
+          <rect x="270" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="198" font-weight="bold">rate limiting</text>
+          <text x="284" y="218" fill="var(--muted)">protect the API from abuse</text>
+        </g>
+      </svg>
+      <figcaption>The data &amp; API vocabulary you are expected to use fluently.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>5. Reading an API like an interviewer</h2>
+    <p>When you write an endpoint, say its method, path, parameters, response shape and error cases out loud. <code>GET /songs/{id}</code> is not just "get a song" — it returns metadata plus a short-lived signed URL, and returns <code>401</code> if the JWT is invalid, <code>404</code> if the song is gone. That level of precision is what "technical judgment" looks like on paper.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Say the contract out loud" viewBox="0 0 520 240">
+        <title>Say the contract out loud</title>
+        <rect x="20" y="28" width="480" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="34" y="54" fill="var(--ink)" font-size="13">“GET /songs/{id} returns metadata plus a signed URL,</text>
+        <text x="34" y="74" fill="var(--ink)" font-size="13">401 on bad JWT, 404 if the song is missing.”</text>
+        <path d="M90 120 q50 -26 100 0 t100 0 t100 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="90" y="160" fill="var(--muted)" font-size="12">method · path · params · response · errors</text>
+        <text x="90" y="182" fill="var(--muted)" font-size="12">say every part, every endpoint</text>
+      </svg>
+      <figcaption>An API contract is complete only when the error cases are spoken too.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Why should you clarify requirements before designing anything, and what are the four non-functional items the speaker lists?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> What exactly do you ask the interviewer at the end of the requirements phase, and why?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> For the data model, name the five things you should decide (entities, relationships, keys, size, consistency).</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Which REST concerns should you mention beyond the endpoints themselves?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Why does choosing SQL "without explaining why" count against you even when SQL is obviously right?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Design the data model and the core API for a "bookmarks" app (users save URLs with tags). List the entities with their keys and relationships, decide strong vs eventual consistency per entity, write five endpoints with request/response shapes and error codes, and justify your database choice with one trade-off.</p>
+      <ul class="checklist">
+        <li>Entities: users, bookmarks, tags (and a join table if needed) with PK/FK.</li>
+        <li>At least one index choice is explained.</li>
+        <li>Every endpoint names method, path, params, response and at least one error case.</li>
+        <li>The database choice has a "why" and a rejected alternative.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

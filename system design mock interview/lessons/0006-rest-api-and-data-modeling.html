@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 · REST API Design &amp; Data Modeling — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 6 of 14</p>
+    <h1>REST API Design &amp; Data Modeling</h1>
+    <p class="lede">Interviews have you write the API to prove you can program to interfaces. Model the catalog as REST resources with the right verbs and status codes, then turn the product page screenshot into tables, foreign keys and relationships.</p>
+    <ul class="meta-pills">
+      <li>~22 min</li>
+      <li>Topics: REST · endpoints · entities · relationships</li>
+      <li>Key skill: extract entities and explain relationships</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Why the API declaration matters</h2>
+    <p>After the high-level design, interviewers often ask you to write the API. They want to see that you can <strong>program to interfaces</strong> and go deeper than drawing boxes — defining how components actually communicate. For listing products and reading product details, a <strong>REST API</strong> is the natural, simple choice.</p>
+  </section>
+
+  <section>
+    <h2>2. REST conventions</h2>
+    <ul>
+      <li>Resources are <strong>nouns</strong>, usually <strong>plural</strong>: products, reviews, offers.</li>
+      <li>Use stable URLs rooted at the resource: <code>/products</code>, <code>/products/{id}</code>.</li>
+      <li>The HTTP verb states the operation:</li>
+    </ul>
+    <table>
+      <thead><tr><th>Verb</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET</code></td><td>Read/list records</td><td><code>GET /products</code>, <code>GET /products/{id}</code></td></tr>
+        <tr><td><code>POST</code></td><td>Create a record</td><td><code>POST /products</code> with the product in the body → <strong>201 Created</strong></td></tr>
+        <tr><td><code>PATCH</code> / <code>PUT</code></td><td>Update a record</td><td><code>PATCH /products/{id}</code> (partial) or <code>PUT /products/{id}</code> (full replace)</td></tr>
+        <tr><td><code>DELETE</code></td><td>Remove a record</td><td><code>DELETE /products/{id}</code></td></tr>
+      </tbody>
+    </table>
+    <p>Resources can be <strong>nested</strong> to express ownership:</p>
+    <pre class="diagram">GET  /products                 list products (pagination: see lesson 7)
+GET  /products/{id}            one product
+GET  /products/{id}/offers     offers for that product
+GET  /products/{id}/reviews    reviews for that product
+POST /products                 merchant creates a product -&gt; 201 Created
+PATCH /products/{id}           update product fields</pre>
+    <div class="callout">
+      <p class="callout-title">Know PATCH vs PUT</p>
+      <p><code>PATCH</code> applies a partial update; <code>PUT</code> replaces the resource. The video does not dwell on the difference, but expects you to know it. List endpoints also need pagination, which is its own deep-dive in the next lesson.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Data modeling: turn the screenshot into entities</h2>
+    <p>Data modeling means identifying the entities in the system and how they relate. Reading the product page like a data model:</p>
+    <ul>
+      <li><strong>Product:</strong> several images, title, subtitle, description, a brand/store link, reviews, price, and more.</li>
+      <li><strong>SKUs / variations:</strong> the selectable variations of a product (the “S keys” in the captions). Each variation has its own image, price and options (e.g. size/color/style).</li>
+      <li><strong>Brand / store:</strong> the brand the product belongs to (the page shows a “Visit the … store” link). Many products share one brand.</li>
+      <li><strong>Attributes / specs:</strong> compatible devices, recommended use, included items, and other labels — a collection of structured or semi-structured attributes.</li>
+      <li><strong>Reviews:</strong> associated with the product (and typically a reviewer).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Tables, keys and relationships</h2>
+    <p>A normalized first-pass schema:</p>
+    <pre class="diagram">brands
+  id (PK)
+  name
+
+products
+  id (PK)
+  title
+  description
+  brand_id (FK -&gt; brands.id)
+
+skus                         (product variations)
+  id (PK)
+  product_id (FK -&gt; products.id)
+  code
+  options   (JSONB: size, color, style, ...)
+  price
+  in_stock</pre>
+    <ul>
+      <li><strong>brands</strong> is its own table because many products share the same brand — repeating the brand name/info on every product row would duplicate data and risk inconsistency.</li>
+      <li><strong>products.brand_id</strong> is a foreign key to <strong>brands.id</strong>: a many-to-one relationship (many products, one brand).</li>
+      <li><strong>skus.product_id</strong> is a foreign key to <strong>products.id</strong>: one product has many SKUs (one-to-many). Variation options are naturally stored as structured <strong>JSONB</strong>.</li>
+      <li>Reviews are another one-to-many: one product has many reviews.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Relationship</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>One-to-one</td><td>A product's detailed specs record, if split out 1:1.</td></tr>
+        <tr><td>One-to-many</td><td>One brand → many products; one product → many SKUs / reviews.</td></tr>
+        <tr><td>Many-to-many</td><td>Products ↔ categories/tags, or products ↔ compatible devices (needs a join table).</td></tr>
+      </tbody>
+    </table>
+    <p>Start <strong>normalized</strong> to separate entities and avoid duplication. The speaker notes this may change when optimizing reads — you might later denormalize or add read-optimized stores — but for the initial model, correct relationships matter most. You are not expected to be a SQL expert; you must extract the entities and explain their relationships.</p>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> State the REST conventions the speaker emphasizes: how resources are named, what makes a stable URL, and which HTTP verb maps to read/create/update/delete.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Write the product-related endpoints, including nested offers/reviews and the create/update operations with their success status codes.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Identify the main entities and their fields that you can derive from the product page screenshot (include product variations and brand).</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Describe the products / brands / SKUs tables: columns, foreign keys, the JSONB options field, and why brand is a separate table.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Give examples of one-to-one, one-to-many and many-to-many relationships in this model, and explain when you might later denormalize.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Produce two artifacts for the catalog/product system: (1) the REST API surface — list and detail endpoints, nested resources, create/update verbs and the 201 response; and (2) the data model — table definitions with columns, primary/foreign keys, JSONB variation options, and the relationships between products, brands, SKUs, reviews and categories. Briefly justify the normalization choices and note where a many-to-many join table is needed.</p>
+      <ul class="checklist">
+        <li>Endpoints use plural nouns, correct verbs, nesting, and 201 Created on POST.</li>
+        <li>Entities cover product, brand, SKU/variation, review, and category/attribute.</li>
+        <li>Foreign keys and 1:M / M:M relationships are explicit; brand is normalized into its own table.</li>
+        <li>Mentions JSONB for SKU options and that read optimization may later justify denormalization.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="10"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 13 · Micro-Frontends, IaC &amp; Availability — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 13 of 14</p>
+    <h1>Micro-Frontends, Infrastructure as Code &amp; Availability</h1>
+    <p class="lede">Apply service boundaries to the frontend so independent full-stack teams own vertical slices, manage cloud resources declaratively with Terraform, and understand the cost/scope of active-passive disaster recovery.</p>
+    <ul class="meta-pills">
+      <li>~22 min</li>
+      <li>Topics: micro-frontends · design systems · IaC · DR</li>
+      <li>Theme: scale teams and operations, not just servers</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The frontend coordination problem</h2>
+    <p>The backend was split into microservices with independent teams, but the frontend often remains a single large application. As features and people are added, everyone coordinates in one codebase and delivery slows. The same microservice logic can be applied to the UI: <strong>micro-frontends</strong>.</p>
+    <pre class="diagram">[ shell application: shared layout / navigation ]
+   +-- product-info micro-frontend
+   +-- price micro-frontend (updates via SSE)
+   +-- stock / buy-box micro-frontend
+   +-- search / typeahead / top-bar micro-frontend</pre>
+    <ul>
+      <li>A thin <strong>shell</strong> hosts many independently developed and deployed frontend applications, each rendering an isolated part of the page.</li>
+      <li>Example domains: product information; the live price region (server-sent events); the stock/buy box; and the search bar with typeahead.</li>
+      <li>The buy box is often owned by one focused team because it is business-critical and sensitive; that team can change it and run A/B tests without coordinating with the team that renders static product content.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Cohesion, design systems and vertical teams</h2>
+    <p>Independent frontends must still look like one product. A central platform team builds and maintains a <strong>design system</strong> — shared components, tokens and patterns — that every micro-frontend consumes. Product engineers assemble features from those components; the platform team owns the system itself.</p>
+    <p>The speaker notes, as a current-industry aside, that full-stack product engineers increasingly assemble features with coding agents connected to the design system (for example via MCP), while frontend-specialized engineers focus on the design system and UI infrastructure. This is an observation about tooling trends, not a core architecture requirement.</p>
+    <div class="callout callout--good">
+      <p class="callout-title">Vertical slices, not silos</p>
+      <p>The end state is <strong>full-stack product teams</strong> owning a vertical slice end to end. The team that owns search, for example, owns the search micro-frontend (input + typeahead), its section of the BFF, and the search microservice. There is no separate frontend/backend/DBA silo disconnected from users; the micro-frontend + BFF + API layers keep the whole system coherent while teams deliver independently.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Infrastructure as Code</h2>
+    <p>Provisioning and changing hundreds of cloud resources by hand is slow, error-prone and undocumented. <strong>Infrastructure as Code (IaC)</strong> declares the desired infrastructure in config files, and the tooling reconciles reality to match.</p>
+    <pre class="diagram">declarative config (desired state)
+        |
+        v
+Terraform plan  -&gt; diff: add / change / remove vs current cloud state
+        |
+        v
+Terraform apply -&gt; execute the changes in the cloud account</pre>
+    <ul>
+      <li>Tools such as <strong>Terraform</strong> compare the declaration against what actually exists, compute a plan (additions, changes, deletions), and apply it.</li>
+      <li>This makes infrastructure reproducible, reviewable and version-controlled, and is especially valuable at hundreds of resources. The video flags IaC as a large topic deserving its own deep dive.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Availability and disaster recovery: active-passive</h2>
+    <p>One of the strongest availability patterns is <strong>active-passive</strong> multi-site deployment:</p>
+    <pre class="diagram">Region A (active)  &lt;== continuous replication ==  Region B (passive standby)
+        |                                              |
+        +-------- DNS-level failover switch -----------+
+                  if region A is lost (e.g. disaster)</pre>
+    <ul>
+      <li>Replicate the entire infrastructure and data in a second availability zone or region. If a disaster takes out the primary data center, switch traffic at the DNS level to the standby region.</li>
+      <li><strong>Cost:</strong> you must keep the two sites synchronized and effectively pay double for infrastructure, and failover/runbook complexity increases. It gives the highest confidence of staying up and is typical for critical systems such as finance.</li>
+      <li>For e-commerce like Amazon, the speaker would apply full active-passive only to the small subset of services that truly cannot go down, rather than the entire stack — because it duplicates cost and complicates deployment and maintenance. Minimize complexity unless the availability requirement justifies it.</li>
+    </ul>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> What coordination problem do micro-frontends solve, and what is the shell-plus-independent-apps structure?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Give examples of UI domains split into micro-frontends. Why is the buy/stock box often isolated and owned by one team?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> How is visual and technical cohesion maintained across micro-frontends, and what is the vertical-slice / full-stack team ownership model?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> What is infrastructure as code, and how do Terraform plan and apply reconcile declarative config with real cloud state?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Explain active-passive disaster recovery: replication, DNS failover, and the main cost/complexity trade-off.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>6.</strong> Why would an e-commerce system limit full multi-region active-passive to a critical subset of services rather than apply it everywhere?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="6" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Explain the three scaling dimensions in this lesson as a senior candidate closing the design: (1) how micro-frontends plus a design system and vertical full-stack teams scale <em>people and delivery</em>; (2) how infrastructure as code / Terraform scales <em>operations</em>; and (3) how active-passive DR scales <em>availability</em>, including its cost and why only critical services justify it. For each, state the problem, the mechanism, and the trade-off, and note when the simpler approach is better.</p>
+      <ul class="checklist">
+        <li>Micro-frontend shell + domains, design-system cohesion, vertical team ownership (search MFE + BFF + service).</li>
+        <li>IaC declarative config, plan/diff, apply; reproducible infrastructure.</li>
+        <li>Active-passive replication and DNS failover; double cost/sync/runbook complexity; critical-service-only scope for e-commerce.</li>
+        <li>Consistent theme: avoid over-engineering; match complexity to requirements.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="11"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

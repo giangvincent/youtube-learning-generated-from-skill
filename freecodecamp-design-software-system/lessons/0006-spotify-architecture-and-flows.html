@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 · Spotify (2): Architecture &amp; Read/Write Flows — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 6 of 14</p>
+    <h1>Spotify (2): Architecture &amp; Read/Write Flows</h1>
+    <p class="lede">From the baseline diagram to the exact path of a play request and an upload: load balancer, API servers, SQL metadata, blob storage and signed URLs.</p>
+    <ul class="meta-pills">
+      <li>~15 min</li>
+      <li>Case study: music streaming</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. High-level architecture</h2>
+    <ul>
+      <li><strong>Client</strong> (mobile or web): UI, search, playback controls, playlist management; makes HTTP calls to the REST APIs.</li>
+      <li><strong>Load balancer</strong>: distributes traffic across API servers using <strong>round robin</strong> or <strong>least connections</strong>, and health-checks the servers.</li>
+      <li><strong>API layer</strong> (RESTful): validates JWTs, queries song metadata and URLs. Backed by an <strong>SQL database</strong> for metadata.</li>
+      <li><strong>Blob storage</strong> (e.g. AWS S3): audio files, accessed via <strong>generated signed URLs</strong> — one-time URLs that expire, so audio is never openly accessible.</li>
+    </ul>
+    <p>Why blob storage: it offers virtually unlimited scalability, built-in durability and cost effectiveness for large files. Audio is the biggest portion of the system, so it gets the specialized storage.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Spotify high-level architecture" viewBox="0 0 520 240">
+        <title>Spotify high-level architecture</title>
+        <rect x="14" y="96" width="76" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="24" y="122" fill="var(--ink)" font-size="11">mobile/web</text>
+        <path d="M90 118h20" stroke="var(--ink)" stroke-width="2"/><polygon points="118,118 108,113 108,123" fill="var(--ink)"/>
+        <rect x="118" y="96" width="80" height="44" rx="8" fill="var(--accent)"/>
+        <text x="128" y="115" fill="#fff" font-size="11">load</text>
+        <text x="128" y="131" fill="#fff" font-size="11">balancer</text>
+        <path d="M198 118h20" stroke="var(--ink)" stroke-width="2"/><polygon points="226,118 216,113 216,123" fill="var(--ink)"/>
+        <rect x="226" y="96" width="92" height="44" rx="8" fill="var(--accent)"/>
+        <text x="236" y="115" fill="#fff" font-size="11">API server</text>
+        <text x="236" y="131" fill="#fff" font-size="11">(REST + JWT)</text>
+        <path d="M318 110h28v-30h24" stroke="var(--ink)" stroke-width="2"/><polygon points="378,80 368,75 368,85" fill="var(--ink)"/>
+        <path d="M318 126h28v30h24" stroke="var(--ink)" stroke-width="2"/><polygon points="378,156 368,151 368,161" fill="var(--ink)"/>
+        <rect x="378" y="58" width="126" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="392" y="85" fill="var(--ink)" font-size="12">SQL metadata</text>
+        <rect x="378" y="134" width="126" height="44" rx="8" fill="var(--gold)"/>
+        <text x="392" y="161" fill="#0b1220" font-size="12">blob storage</text>
+      </svg>
+      <figcaption>Clients hit the load balancer; API servers read metadata from SQL and hand out signed URLs to blob storage.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Read flow: a user plays a song</h2>
+    <ol>
+      <li>User taps <strong>play</strong>; the app sends something like <code>GET /songs/{id}</code>.</li>
+      <li>The request hits the <strong>load balancer</strong>, which routes it to an API server.</li>
+      <li>The API server <strong>validates the JWT</strong>. If invalid, return an authentication error and stop.</li>
+      <li>It queries <strong>song metadata</strong> from the SQL database (title, artist, duration, file reference…).</li>
+      <li>It <strong>generates a signed URL</strong> for the audio file.</li>
+      <li>It returns <strong>metadata + signed URL</strong> to the app.</li>
+      <li>The app makes <strong>range requests</strong> for audio chunks to blob storage using the signed URL; blob storage <strong>streams the audio</strong> back.</li>
+      <li>For analytics, the app also sends <code>POST /songs/{id}/play</code> with the metadata to record the play.</li>
+    </ol>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Play request timeline" viewBox="0 0 520 240">
+        <title>Play request timeline</title>
+        <line x1="30" y1="120" x2="490" y2="120" stroke="var(--rule)" stroke-width="3"/>
+        <g font-size="12" fill="var(--ink)">
+          <circle cx="70" cy="120" r="8" fill="var(--accent)"/><text x="42" y="100">play tap</text>
+          <circle cx="160" cy="120" r="8" fill="var(--accent)"/><text x="126" y="150">JWT check</text>
+          <circle cx="250" cy="120" r="8" fill="var(--accent)"/><text x="212" y="100">SQL metadata</text>
+          <circle cx="340" cy="120" r="8" fill="var(--gold)"/><text x="308" y="150">signed URL</text>
+          <circle cx="440" cy="120" r="8" fill="var(--accent)"/><text x="400" y="100">stream audio</text>
+        </g>
+        <text x="30" y="46" fill="var(--muted)" font-size="12">Fast path: never stream audio through the API server</text>
+        <rect x="30" y="58" width="460" height="24" rx="6" fill="var(--accent-soft)"/>
+        <text x="44" y="75" fill="var(--ink)" font-size="12">API server does metadata + auth only; blob storage does the heavy bytes</text>
+      </svg>
+      <figcaption>The API server stays light: auth, metadata, signed URL. Bytes flow client↔blob storage.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Write flow: an artist uploads a song</h2>
+    <ol>
+      <li>The app sends <code>POST /songs</code> with the audio and metadata; the load balancer forwards it to an API server.</li>
+      <li>The API server <strong>validates file format and size</strong>. Invalid → reject with "unsupported format/size".</li>
+      <li>It stores the <strong>audio file in blob storage</strong>.</li>
+      <li>It extracts <strong>audio metadata</strong> (duration, bitrate) and combines it with the body metadata (title, artist…).</li>
+      <li>It <strong>inserts the metadata row</strong> into the SQL database.</li>
+      <li>Optional: organize the file hierarchically (artist ID / album ID / song ID) in the blob storage. Object stores have no real folders — it is an illusion, but a useful one.</li>
+      <li>If a CDN caches content, trigger a <strong>CDN invalidation</strong> for artist/album/song pages so users see updates right away.</li>
+      <li>Return a success response to the app.</li>
+    </ol>
+    <div class="callout callout--warn">
+      <p class="callout-title">Order matters</p>
+      <p>Upload the file before writing the metadata row: a metadata row pointing to a missing file is a broken song. A file with no metadata row is just garbage that a cleanup job can remove later.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Why signed URLs</h2>
+    <p>A signed URL is a temporary, tamper-proof link carrying an expiry and a signature. Benefits: you never expose the storage bucket publicly; access is per-request and time-boxed; and the API server can decide per user whether to hand one out. The cost is one extra round trip (metadata request → signed URL → stream), which is tiny compared to the bandwidth saved.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Blob storage + signed URL vocabulary" viewBox="0 0 520 240">
+        <title>Blob storage + signed URL vocabulary</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="46" font-weight="bold">blob / object storage</text>
+          <text x="34" y="66" fill="var(--muted)">S3 · durable · unlimited</text>
+          <rect x="270" y="24" width="230" height="56" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="46" font-weight="bold">signed URL</text>
+          <text x="284" y="66" fill="var(--muted)">expires · grants temporary access</text>
+          <rect x="20" y="100" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="122" font-weight="bold">range request</text>
+          <text x="34" y="142" fill="var(--muted)">fetch audio in chunks for streaming</text>
+          <rect x="270" y="100" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="122" font-weight="bold">CDN invalidation</text>
+          <text x="284" y="142" fill="var(--muted)">clear stale cached pages</text>
+          <rect x="20" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="198" font-weight="bold">JWT</text>
+          <text x="34" y="218" fill="var(--muted)">auth token validated per request</text>
+          <rect x="270" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="198" font-weight="bold">egress</text>
+          <text x="284" y="218" fill="var(--muted)">bandwidth leaving the provider</text>
+        </g>
+      </svg>
+      <figcaption>Terms you'll use while walking the flows: blob storage, signed URL, range request, JWT.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>5. Walk it out loud</h2>
+    <p>The value of these two flows is in narrating them step by step to the interviewer, naming each component and the data that crosses it. A trick: trace one request in each direction (read, write) and at each hop ask "what could fail or be slow here?" That's how you bridge naturally into the scale/failure step.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Narrating a request path" viewBox="0 0 520 240">
+        <title>Narrating a request path</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">“Play → load balancer → API validates JWT →</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">SQL metadata → signed URL → blob streams chunks.”</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">one hop at a time · name the component · name the data</text>
+        <text x="80" y="190" fill="var(--muted)" font-size="12">at each hop: “what could fail or be slow here?”</text>
+      </svg>
+      <figcaption>Narrating the flow hop by hop is what turns a diagram into a design discussion.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Walk the read flow (play a song) from tap to audio streaming, naming each component.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Walk the write flow (artist uploads a song). Why is file validation done before storing anything?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> What is a signed URL? Give two benefits and one cost.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Why is blob storage chosen for audio instead of the SQL database, and what two load-balancing algorithms are suggested?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> What is CDN invalidation for, and when is it triggered in the upload flow?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Design the read/write flows for a podcast platform: listeners play episodes, creators upload them. Draw the components in words and step through both flows, deciding where audio lives, how access is granted, and what analytics you record.</p>
+      <ul class="checklist">
+        <li>Components named: client, load balancer, API servers, metadata DB, blob storage (and cache/CDN if used).</li>
+        <li>Read flow: auth → metadata → signed URL → streaming.</li>
+        <li>Write flow: validate → store file → store metadata → invalidate cache.</li>
+        <li>One failure point per flow is mentioned.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

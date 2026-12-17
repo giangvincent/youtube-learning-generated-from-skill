@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11 · Indexes &amp; Full-Text Search — System Design Knowledge</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Knowledge · Lesson 11 of 14</p>
+    <h1>Indexes &amp; Full-Text Search</h1>
+    <p class="lede">Trading space for read speed — and flipping documents into an inverted index for search.</p>
+    <ul class="meta-pills">
+      <li>~8 min</li>
+      <li>Topic: optimization</li>
+      <li>Source: YouTube video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Indexes</h2>
+    <p>An index maps a column value straight to its row: Anna's email → row 1. Variants: primary key, secondary, composite, covering. The biggest SQL performance lever.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Index: value → row" viewBox="0 0 520 240">
+        <title>Index: value → row</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Index: value → row</text>
+      </svg>
+      <figcaption>Space traded for faster reads.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Inverted index</h2>
+    <p>Elasticsearch flips 'document → words' into 'word → documents'. Finding all docs containing 'cat' becomes a lookup, not a full scan.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="cat → docs 0,2,4" viewBox="0 0 520 240">
+        <title>cat → docs 0,2,4</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">cat → docs 0,2,4</text>
+      </svg>
+      <figcaption>The inverted index.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. When to reach for it</h2>
+    <p>Use DB indexes for structured columns, Elasticsearch for full-text/autocomplete. Neither replaces the other.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Structured vs full-text" viewBox="0 0 520 240">
+        <title>Structured vs full-text</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Structured vs full-text</text>
+      </svg>
+      <figcaption>Index vs inverted index.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Search is a lookup" viewBox="0 0 520 240">
+        <title>Search is a lookup</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Search is a lookup</text>
+      </svg>
+      <figcaption>Avoid scanning every document.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> What does an index trade, and list four variants.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> How does an inverted index work?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> When do you need Elasticsearch instead of a normal DB?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Why is a full scan too slow for full-text search?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> What would you index for a user-email lookup?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Design search for a product catalog: structured filters plus keyword search. Name the tool for each.</p>
+      <ul class="checklist">
+        <li>DB index for filters.</li>
+        <li>Elasticsearch for text.</li>
+        <li>Reason for each.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview / Foundational Concepts”</em>
+    (<a href="https://www.youtube.com/watch?v=ViFC4lhO55c" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

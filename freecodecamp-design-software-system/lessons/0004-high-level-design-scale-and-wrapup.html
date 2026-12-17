@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 · Steps 3–5: High-Level Design, Scale &amp; Wrap-Up — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 4 of 14</p>
+    <h1>Steps 3–5: High-Level Design, Scale &amp; Wrap-Up</h1>
+    <p class="lede">Draw the boxes, walk the request path, then break your own design on purpose: bottlenecks, failure modes and the trade-offs you close with.</p>
+    <ul class="meta-pills">
+      <li>~14 min</li>
+      <li>Topic: HLD, reliability &amp; wrap-up</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Step 3: high-level architecture (15–20 min)</h2>
+    <p>This is where you spend a big portion of the time: drawing the components and showing how data flows through them. If nothing comes to mind, start from the four components present in almost every system:</p>
+    <ol>
+      <li><strong>API servers</strong> — accept the requests.</li>
+      <li><strong>Load balancer</strong> — distributes traffic between them.</li>
+      <li><strong>Database</strong> — persists the data.</li>
+      <li><strong>Cache layer</strong> (optional) — caches commonly fetched data.</li>
+    </ol>
+    <p>Then map the user journey from frontend (web, mobile or desktop app) to API gateway/load balancer, to API servers, to cache and database and back. Walk through <strong>read and write operations</strong> separately. If you use caching, state the <strong>TTL</strong> and the <strong>invalidation mechanism</strong>. For different parts of the system, discuss <strong>CAP</strong> choices: not every component needs the same balance of consistency, availability and partition tolerance.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Baseline high-level architecture" viewBox="0 0 520 240">
+        <title>Baseline high-level architecture</title>
+        <rect x="20" y="95" width="80" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="34" y="121" fill="var(--ink)" font-size="12">client</text>
+        <path d="M100 117h22" stroke="var(--ink)" stroke-width="2"/><polygon points="130,117 120,112 120,122" fill="var(--ink)"/>
+        <rect x="130" y="95" width="92" height="44" rx="8" fill="var(--accent)"/>
+        <text x="140" y="114" fill="#fff" font-size="11">load</text>
+        <text x="140" y="130" fill="#fff" font-size="11">balancer</text>
+        <path d="M222 117h22" stroke="var(--ink)" stroke-width="2"/><polygon points="252,117 242,112 242,122" fill="var(--ink)"/>
+        <rect x="252" y="60" width="90" height="40" rx="8" fill="var(--accent)"/>
+        <text x="262" y="85" fill="#fff" font-size="11">API server</text>
+        <rect x="252" y="132" width="90" height="40" rx="8" fill="var(--accent)"/>
+        <text x="262" y="157" fill="#fff" font-size="11">API server</text>
+        <path d="M342 80h28v-16h24" stroke="var(--ink)" stroke-width="2"/><polygon points="402,64 392,59 392,69" fill="var(--ink)"/>
+        <path d="M342 152h28v16h24" stroke="var(--ink)" stroke-width="2"/><polygon points="402,168 392,163 392,173" fill="var(--ink)"/>
+        <rect x="402" y="42" width="96" height="44" rx="8" fill="var(--gold)"/>
+        <text x="418" y="69" fill="#0b1220" font-size="12">cache</text>
+        <rect x="402" y="146" width="96" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="418" y="173" fill="var(--ink)" font-size="12">database</text>
+      </svg>
+      <figcaption>Start from the baseline: client → load balancer → API servers → cache/database.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Step 4: bottlenecks, scale &amp; reliability (5–10 min)</h2>
+    <p>Show that you can think about what breaks under heavy load, not just the happy path. The speaker calls this one of the clearest signals separating mid-level from senior candidates.</p>
+    <ul>
+      <li><strong>Single points of failure</strong> — find them and propose fixes.</li>
+      <li><strong>Fallbacks</strong> — a slower but functional path when something fails.</li>
+      <li><strong>Redundancy</strong> — multi-AZ replicas, auto-scaling app servers across AZs, distributed caching with replication.</li>
+      <li><strong>Observability</strong> — monitoring, logging, alerting; API latency, error rates and thresholds, which alerts you would set. Often overlooked, but a strong senior signal.</li>
+    </ul>
+    <p>And check in with the interviewer: are there specific failure scenarios they want addressed? Same question applies to the HLD, the database and the API design.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Where resilience work pays off" viewBox="0 0 520 240">
+        <title>Where resilience work pays off</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Signals of seniority in step 4 (relative weight)</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="64">SPOF analysis</text>
+          <rect x="180" y="48" width="210" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="104">Fallbacks</text>
+          <rect x="180" y="88" width="170" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="144">Redundancy / multi-AZ</text>
+          <rect x="180" y="128" width="240" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="184">Observability</text>
+          <rect x="180" y="168" width="130" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="224">Capacity plan</text>
+          <rect x="180" y="208" width="190" height="20" rx="4" fill="var(--accent)"/>
+        </g>
+      </svg>
+      <figcaption>Failure thinking is what interviewers use to separate senior from mid-level.</figcaption>
+    </figure>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Reliability vocabulary" viewBox="0 0 520 240">
+        <title>Reliability vocabulary</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="46" font-weight="bold">SPOF</text>
+          <text x="34" y="66" fill="var(--muted)">one failure takes it all down</text>
+          <rect x="270" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="46" font-weight="bold">fallback</text>
+          <text x="284" y="66" fill="var(--muted)">slower but functional path</text>
+          <rect x="20" y="100" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="122" font-weight="bold">redundancy / multi-AZ</text>
+          <text x="34" y="142" fill="var(--muted)">copies in several zones</text>
+          <rect x="270" y="100" width="230" height="56" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="122" font-weight="bold">observability</text>
+          <text x="284" y="142" fill="var(--muted)">latency · errors · alerts</text>
+          <rect x="20" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="198" font-weight="bold">CAP choice</text>
+          <text x="34" y="218" fill="var(--muted)">per component, not globally</text>
+          <rect x="270" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="198" font-weight="bold">trade-off</text>
+          <text x="284" y="218" fill="var(--muted)">every gain has a cost</text>
+        </g>
+      </svg>
+      <figcaption>The words that make the scale &amp; reliability step sound senior.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Step 5: trade-offs &amp; extensions</h2>
+    <p>Often open-ended: "What would you improve?" Summarize the key decisions, what you prioritized, and what you sacrificed — and be explicit about <em>why</em>. Then propose extensions: if load scaled 10× or you had more time, what would you add? You cannot propose a perfect design in 60 minutes; the goal is to show you could extend it.</p>
+    <pre class="diagram">Wrap-up template
+  Key decisions:    object storage for audio, SQL for metadata, signed URLs
+  Prioritized:      fast reads (CDN), simple writes
+  Sacrificed:       analytics freshness, multi-region writes
+  With more time:    sharding, recommendation service, multi-region</pre>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Wrapping up out loud" viewBox="0 0 520 240">
+        <title>Wrapping up out loud</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">“I optimized reads with a CDN and sacrificed analytics freshness;</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">at 10× load I would shard and add a recommendation service.”</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--gold)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">decisions · sacrifices and why · what you would extend</text>
+      </svg>
+      <figcaption>The wrap-up is a 30-second answer you should be able to say without notes.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Do and don't during the interview</h2>
+    <table>
+      <thead><tr><th>Do</th><th>Don't</th></tr></thead>
+      <tbody>
+        <tr><td>Ask clarifying questions before designing.</td><td>Jump to a solution before understanding scope (a red flag).</td></tr>
+        <tr><td>Talk through decisions and invite the interviewer's opinion.</td><td>Stay silent and draw, or talk nonstop and fill every silence.</td></tr>
+        <tr><td>Suggest multiple approaches before committing.</td><td>Pick SQL/NoSQL/Kafka without explaining why (they'll assume you don't know).</td></tr>
+        <tr><td>Explain trade-offs for every technology choice.</td><td>Skip trade-offs and treat a choice as obvious.</td></tr>
+        <tr><td>Check in at each major step.</td><td>Move to the next phase without confirming the previous one.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <p class="callout-title">Treat the interviewer as a colleague</p>
+      <p>This is a conversation between two engineers working on a solution together — not a monologue, and not a take-home assessment where you work silently. After each major decision, confirm you are giving them what they wanted from that phase.</p>
+    </div>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Name the four "almost always present" components of a high-level design and what each does.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> What should you state whenever you introduce a cache, and why does CAP theorem come up per component?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> List four things to cover in the scale &amp; reliability step, and explain why observability is called a "strong senior signal".</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> What four items should a wrap-up cover? Why is it OK that the design is not perfect?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> From the do/don't table, pick the two mistakes you are most likely to make and how you will avoid them.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Take the URL shortener from the previous lesson's writing task (or invent a small design) and write its steps 3–5: the HLD diagram in words, three failure scenarios with fixes, and a wrap-up paragraph naming two trade-offs and one extension.</p>
+      <ul class="checklist">
+        <li>The request path for one read and one write is walked end-to-end.</li>
+        <li>Cache TTL and invalidation are stated if a cache appears.</li>
+        <li>Three failures are concrete (e.g. Redis down, DB replica lag, hot key) with a fix each.</li>
+        <li>The wrap-up names what you sacrificed and one 10× extension.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

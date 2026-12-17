@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 · Replication, CAP &amp; Indexes — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 4 of 14</p>
+    <h1>Database Replication, the CAP Theorem &amp; Indexes</h1>
+    <p class="lede">Scaling the app tier moves the bottleneck to the database. Exploit the read/write asymmetry with primary–replica replication, understand the CAP consistency/availability choice, and speed up lookups with B-tree indexes.</p>
+    <ul class="meta-pills">
+      <li>~22 min</li>
+      <li>Topics: replication · CAP · indexing</li>
+      <li>Key trade-off: availability vs consistency</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The bottleneck moves to the database</h2>
+    <p>After load balancing the backend, the application tier can scale horizontally — but all those instances still talk to a single database. As traffic grows, that one database becomes the next bottleneck and requests queue on it.</p>
+    <p>The key observation is the <strong>read/write asymmetry</strong>: in a product catalog, <strong>reads vastly outnumber writes</strong>. A merchant updates a product only occasionally, while many shoppers view that same product every second.</p>
+  </section>
+
+  <section>
+    <h2>2. Primary–replica replication</h2>
+    <p>Because reads dominate, scale the read path with replication:</p>
+    <pre class="diagram">                        writes (INSERT/UPDATE)
+[ backend ] --&gt; [ PRIMARY database ]  (single source of truth for writes)
+                    |  replicates / propagates changes
+                    v
+             [ read-only replica 1 ] &lt;-- reads
+             [ read-only replica 2 ] &lt;-- reads
+[ backend ] reads from the replicas; writes go to primary</pre>
+    <ul>
+      <li>There is <strong>one primary</strong> that handles all writes.</li>
+      <li>Changes propagate to <strong>read-only replicas</strong>, and the backend sends read traffic to them.</li>
+      <li><strong>Replication lag:</strong> it takes time for a new or updated product to appear on every replica. Until propagation finishes, a replica can serve slightly stale data.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. The CAP theorem</h2>
+    <p>The lag in replication is the entry point for the <strong>CAP theorem</strong> — one of the most important mental models in system design. In a distributed system you can strongly guarantee only two of:</p>
+    <ul>
+      <li><strong>Consistency (C):</strong> every read returns the most recent write (or an error).</li>
+      <li><strong>Availability (A):</strong> every request gets a non-error response, even if some data is not the latest.</li>
+      <li><strong>Partition tolerance (P):</strong> the system keeps working despite network partitions / lost messages between nodes.</li>
+    </ul>
+    <p>Because the database nodes are distributed across the network, <strong>partition tolerance is already required</strong> — network partitions will happen. That leaves a real choice between consistency and availability.</p>
+
+    <div class="callout">
+      <p class="callout-title">The choice this design makes: availability</p>
+      <p>The replicated setup is <strong>available</strong>: if a copy goes down, data is still present, and a read-only replica can be promoted to primary. The cost is that the system is only <strong>eventually consistent</strong> — for a short window (the speaker uses ~200 ms as an illustration, not a guarantee), a read may return stale, old data rather than the latest value. Presenting this trade-off — availability and partition tolerance now, eventual consistency rather than strong consistency — is what demonstrates senior-level understanding.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Indexes: avoid full table scans</h2>
+    <p>Replication handles traffic volume, but not data volume. As merchants add millions of products, finding one row by scanning the whole table gets slower and slower.</p>
+    <ul>
+      <li>Without an index, the database does a <strong>full table scan</strong>: it examines every record. Time complexity is <strong>O(N)</strong> — in the worst case, all N rows (the speaker gives examples like 7 million lookups for a large table; Amazon has roughly <strong>600 million</strong> live products).</li>
+      <li>Creating an <strong>index</strong> makes the database build an additional data structure for that table. In Postgres the underlying structure is a <strong>B-tree</strong> (“B3” in the auto-captions).</li>
+      <li>B-tree lookups are logarithmic: for ~10 million records, a full scan may touch ~10 million rows, while an indexed lookup touches on the order of <strong>~23</strong>. The exact number depends on tree depth and fill factor, but the point is the dramatic, logarithmic reduction.</li>
+    </ul>
+    <pre class="diagram">No index:  scan row 1, 2, 3, ... N        -&gt; O(N)
+B-tree index: navigate tree depth ~ log N -&gt; ~23 steps for 10M rows</pre>
+    <p>Indexes are a clear example where algorithms and data-structure knowledge directly improves a system design answer. The trade-off (not emphasized in the video but worth knowing): indexes speed reads but add storage and slow writes slightly, so you index the columns used in filters, joins and lookups — not every column blindly.</p>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> After load balancing the application tier, where does the bottleneck move, and what underlying trend causes it?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Explain the read/write asymmetry in this product catalog and how primary–replica replication exploits it. Which node handles writes, and which handle reads?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> What is replication lag, and what might a shopper observe during that window?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> State the CAP theorem and explain why a distributed database effectively already has partition tolerance. What does this system choose, what consistency model results, and what failover action is possible?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Why do indexes help, what data structure does Postgres use, and what do the 10-million / 600-million-product numbers illustrate about lookup complexity?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Explain, as if to the interviewer, how the data layer scales for the Amazon catalog: draw or describe the primary-plus-replicas topology, explain why reads and writes are split this way, walk through the CAP choice and its eventual-consistency consequence (including replica promotion on failure), and then explain why B-tree indexes are still needed even after adding replicas. Note one cost of adding indexes.</p>
+      <ul class="checklist">
+        <li>Primary handles writes; read-only replicas handle reads; replication lag acknowledged.</li>
+        <li>CAP: P is given by the network; chooses A; eventual consistency and stale reads; promote replica on failure.</li>
+        <li>Full table scan O(N) vs B-tree logarithmic lookup; 600M products context.</li>
+        <li>Mentions an index cost (storage / write overhead) and that indexes target read/filter columns.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="9"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

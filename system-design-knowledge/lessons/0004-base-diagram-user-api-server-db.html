@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 · The Base Diagram: User → API → Server → DB — System Design Knowledge</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Knowledge · Lesson 4 of 14</p>
+    <h1>The Base Diagram: User → API → Server → DB</h1>
+    <p class="lede">Every interview — Amazon, Uber, a bank, LeetCode — starts from the same four boxes.</p>
+    <ul class="meta-pills">
+      <li>~8 min</li>
+      <li>Topic: architecture</li>
+      <li>Source: YouTube video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Four boxes</h2>
+    <p>Users make HTTP requests (usually REST APIs); the request hits an API endpoint; an application server holds the logic; a database persists data. For a feed: a <code>/post</code> endpoint and a <code>/feed</code> endpoint, one app server, one DB.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="User → API → Server → DB" viewBox="0 0 520 240">
+        <title>User → API → Server → DB</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">User → API → Server → DB</text>
+      </svg>
+      <figcaption>The universal level-1 diagram.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. You don't need to code it</h2>
+    <p>We care that a server sits between user and request processing, not the actual method bodies. Draw the boxes, then explain them when the interviewer asks.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Explain each box on demand" viewBox="0 0 520 240">
+        <title>Explain each box on demand</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Explain each box on demand</text>
+      </svg>
+      <figcaption>The interview tests understanding, not setup.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Why a database</h2>
+    <p>Application state does not persist in memory. The DB gives persistence and efficient queries. Get to this diagram fast — do not spend 30 minutes on requirements.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Persistence + efficient queries" viewBox="0 0 520 240">
+        <title>Persistence + efficient queries</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Persistence + efficient queries</text>
+      </svg>
+      <figcaption>What the database adds.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Requirements remove ambiguity" viewBox="0 0 520 240">
+        <title>Requirements remove ambiguity</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Requirements remove ambiguity</text>
+      </svg>
+      <figcaption>Confirm scope, then draw quickly.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> List the four base components in order.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> What two API endpoints does the feed example use?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Why is a database needed instead of in-memory state?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Why does the speaker say not to spend 30 minutes on requirements?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> What does the interviewer actually test when you draw the diagram?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Draw the level-1 diagram for a bank transfer system and explain each box in a sentence.</p>
+      <ul class="checklist">
+        <li>Four boxes named.</li>
+        <li>Each explained.</li>
+        <li>Fast-to-design principle stated.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview / Foundational Concepts”</em>
+    (<a href="https://www.youtube.com/watch?v=ViFC4lhO55c" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

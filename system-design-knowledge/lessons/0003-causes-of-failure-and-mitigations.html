@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3 · What Makes Software Fail — and How to Mitigate It — System Design Knowledge</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Knowledge · Lesson 3 of 14</p>
+    <h1>What Makes Software Fail — and How to Mitigate It</h1>
+    <p class="lede">Hardware faults, software bugs and human error — plus the production mitigations that keep systems alive.</p>
+    <ul class="meta-pills">
+      <li>~10 min</li>
+      <li>Topic: reliability</li>
+      <li>Source: YouTube video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Hardware failures</h2>
+    <p>Disks crash, power fails, cables are unplugged (even nibbled by sharks), operators flip the wrong switch, and upgrades break things. These cause real-world outages like grounded flights.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Hardware faults" viewBox="0 0 520 240">
+        <title>Hardware faults</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Hardware faults</text>
+      </svg>
+      <figcaption>Disks, power, cables and upgrades.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Software failures</h2>
+    <p>Bugs: null pointers, infinite loops, untested edge cases. Mitigate with tests, isolating/modularizing components, and good telemetry, monitoring and observability (servers emit queryable logs and metrics).</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Tests · isolation · observability" viewBox="0 0 520 240">
+        <title>Tests · isolation · observability</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Tests · isolation · observability</text>
+      </svg>
+      <figcaption>The software-fault mitigation stack.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Human error</h2>
+    <p>Typos push wrong configs to prod. Mitigate with staging environments, gradual rollouts (5% → 10% → …), and fast rollbacks. Big tech combines all of these.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Staging → gradual rollout → rollback" viewBox="0 0 520 240">
+        <title>Staging → gradual rollout → rollback</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Staging → gradual rollout → rollback</text>
+      </svg>
+      <figcaption>The deploy safety net.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="One-button rollback" viewBox="0 0 520 240">
+        <title>One-button rollback</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">One-button rollback</text>
+      </svg>
+      <figcaption>Fast rollback is a real production tool.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> List three hardware failure examples from the video.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> What mitigations address software bugs?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> What does observability mean in the speaker's terms?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> How do staging and gradual rollout catch human error?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Why is a fast rollback valuable?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>For a config change, describe a deploy path that catches a typo before all users see it, and how you'd recover if it slips through.</p>
+      <ul class="checklist">
+        <li>Staging named.</li>
+        <li>Gradual rollout named.</li>
+        <li>Rollback named.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview / Foundational Concepts”</em>
+    (<a href="https://www.youtube.com/watch?v=ViFC4lhO55c" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

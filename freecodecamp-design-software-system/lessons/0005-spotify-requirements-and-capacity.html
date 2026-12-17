@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5 · Spotify (1): Requirements &amp; Capacity Planning — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 5 of 14</p>
+    <h1>Spotify (1): Requirements &amp; Capacity Planning</h1>
+    <p class="lede">First full design of the course. Lock the requirements for a music streaming platform, then estimate storage and bandwidth with back-of-the-envelope math.</p>
+    <ul class="meta-pills">
+      <li>~16 min</li>
+      <li>Case study: music streaming</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Requirements for the Spotify-like platform</h2>
+    <p><strong>Scale given:</strong> about <strong>500,000 users</strong> and over <strong>40 million songs</strong>.</p>
+    <h3>Functional requirements</h3>
+    <ul>
+      <li>Artists can <strong>upload</strong> songs.</li>
+      <li>Users can <strong>search</strong> and <strong>play</strong> songs.</li>
+      <li>Users can <strong>create and manage playlists</strong> on their accounts.</li>
+      <li>Users have a <strong>profile</strong> (needed to own playlists).</li>
+      <li>Basic <strong>monitoring and observability</strong>: health checks for servers, performance metrics.</li>
+    </ul>
+    <h3>Audio formats &amp; quality tiers</h3>
+    <table>
+      <thead><tr><th>Tier</th><th>Bitrate</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>Mobile data saving</td><td>64 kbps</td><td>Minimize data use</td></tr>
+        <tr><td>Standard quality</td><td>128 kbps</td><td>Default; ~3 MB per song on average</td></tr>
+        <tr><td>Premium</td><td>320 kbps</td><td>Highest quality, paid users</td></tr>
+      </tbody>
+    </table>
+    <p>Formats are OGG and AAC: compressed audio that keeps quality while taking less space. The speaker notes the average file size and listen time are assumptions to clarify with the interviewer before moving on.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="What belongs in song and user metadata" viewBox="0 0 520 240">
+        <title>What belongs in song and user metadata</title>
+        <rect x="20" y="24" width="230" height="120" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="34" y="48" fill="var(--ink)" font-size="13" font-weight="bold">song metadata (~100 B)</text>
+        <text x="34" y="72" fill="var(--ink)" font-size="12">title · artist ref · duration</text>
+        <text x="34" y="92" fill="var(--ink)" font-size="12">file URL · bitrate · album</text>
+        <text x="34" y="112" fill="var(--muted)" font-size="11">points to the audio in blob storage</text>
+        <rect x="270" y="24" width="230" height="120" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+        <text x="284" y="48" fill="var(--ink)" font-size="13" font-weight="bold">user metadata (~1 KB)</text>
+        <text x="284" y="72" fill="var(--ink)" font-size="12">profile · preferences</text>
+        <text x="284" y="92" fill="var(--ink)" font-size="12">playlists · subscription</text>
+        <text x="284" y="112" fill="var(--muted)" font-size="11">small, but read on every request</text>
+        <rect x="20" y="160" width="480" height="52" rx="8" fill="var(--accent)"/>
+        <text x="36" y="183" fill="#fff" font-size="12">audio bytes live in object storage; metadata lives in SQL</text>
+        <text x="36" y="202" fill="#fff" font-size="12">the two are joined by the file URL</text>
+      </svg>
+      <figcaption>Split the world into small queryable metadata and big immutable bytes.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Capacity planning</h2>
+    <h3>Song storage</h3>
+    <p>3 MB (average song) × 40 million songs = <strong>120,000,000 MB = 120 TB</strong> of raw audio at 128 kbps. (The transcript rounds this to "90 TB on average"; the math gives 120 TB, so treat ~90–120 TB as the order of magnitude.) This excludes <strong>replicas across regions</strong> and <strong>versioning overhead</strong> when artists re-upload. Estimate 2–3× higher for the real footprint.</p>
+    <h3>Song metadata</h3>
+    <p>~100 bytes per song (title, artist reference, duration, file URL…) × 40 million = <strong>4 GB</strong> (the speaker says ~3 GB). Negligible next to the audio.</p>
+    <h3>User metadata</h3>
+    <p>~1 KB per user profile (preferences, playlist data) × 500,000 users = <strong>500 MB</strong> (the speaker says "half a gigabyte"). Also negligible.</p>
+    <h3>Daily bandwidth</h3>
+    <p>Average listen time ~3.5 min, 128–160 kbps ≈ 3–4 MB per stream, and 10–15 songs per user daily. Multiply out and the egress volume is large. <strong>Egress costs</strong> are what cloud providers charge when data leaves their network to reach users.</p>
+    <div class="callout callout--good">
+      <p class="callout-title">The key insight</p>
+      <p>Audio dominates both storage and bandwidth. Metadata is a rounding error. That single conclusion drives the whole architecture: put audio in <strong>object storage</strong> and serve it through a CDN, keep metadata in a normal database.</p>
+    </div>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Storage by data type" viewBox="0 0 520 240">
+        <title>Storage by data type</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Storage share (log idea: audio dwarfs everything)</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">Audio (40M songs)</text>
+          <rect x="170" y="50" width="330" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="106">Song metadata</text>
+          <rect x="170" y="90" width="8" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="146">User profiles</text>
+          <rect x="170" y="130" width="6" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="186">Daily egress</text>
+          <rect x="170" y="170" width="240" height="20" rx="4" fill="var(--accent-soft)"/>
+        </g>
+      </svg>
+      <figcaption>Audio dominates storage and bandwidth; metadata is negligible.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Key vocabulary</h2>
+    <ul>
+      <li><strong>Bitrate</strong> — bits per second of audio; higher = better quality, bigger files.</li>
+      <li><strong>Object / blob storage</strong> — store large files (S3, Azure Blob); virtually unlimited, durable, cheap per GB.</li>
+      <li><strong>Egress</strong> — data leaving the cloud provider's network; typically the expensive direction.</li>
+      <li><strong>Replica</strong> — a copy of data in another region/zone for durability and locality.</li>
+      <li><strong>Back-of-the-envelope (BOTE)</strong> — rough estimate to size the system before designing it.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Audio file size funnel" viewBox="0 0 520 240">
+        <title>Audio file size funnel</title>
+        <rect x="30" y="30" width="460" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="46" y="58" fill="var(--ink)" font-size="13">raw upload (WAV/FLAC) · hundreds of MB</text>
+        <rect x="90" y="94" width="340" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="106" y="122" fill="var(--ink)" font-size="13">encoded 320 kbps · ~8 MB / song</text>
+        <rect x="140" y="158" width="240" height="44" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+        <text x="156" y="186" fill="var(--ink)" font-size="13">128 kbps · ~3 MB / song</text>
+        <text x="140" y="226" fill="var(--muted)" font-size="12">transcoding shrinks the file without changing the song</text>
+      </svg>
+      <figcaption>Encoding tiers reduce size: 320 kbps ≈ 8 MB, 128 kbps ≈ 3 MB per song.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Reading the numbers like an engineer</h2>
+    <p>When you present capacity numbers, say the conclusion first, then the math: <em>"Audio storage dominates at ~90–120 TB before replicas; metadata is under a gigabyte. So the main storage decision is object storage, not the database."</em> An interviewer cares less about exact arithmetic than about whether you draw the right architectural conclusion from it.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Say the estimate out loud" viewBox="0 0 520 240">
+        <title>Say the estimate out loud</title>
+        <rect x="20" y="40" width="480" height="56" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">“3 MB × 40M songs ≈ 120 TB of audio,</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">metadata is a few GB. So: object storage for audio.”</text>
+        <path d="M100 130 q40 -24 80 0 t80 0 t80 0 t80 0" fill="none" stroke="var(--gold)" stroke-width="3"/>
+        <text x="100" y="172" fill="var(--muted)" font-size="12">conclusion first · then the math · then the design implication</text>
+      </svg>
+      <figcaption>Interviewers hear your reasoning: conclusion, math, implication.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> List the functional requirements for the Spotify-like platform and the scale numbers given.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Compute the raw audio storage: 40M songs × 3 MB. Why should you estimate 2–3× more in practice?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Why are song metadata and user metadata almost irrelevant to the architecture?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> What are egress costs, and why do they matter for a streaming app?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> What is the key insight from capacity planning, and which architecture decision does it drive?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Do the capacity planning for a video platform: 2 million videos, 200 MB average at 720p, 1 KB metadata per video, 100k users with 2 KB profiles, and each user watching 5 videos daily. State storage for media and metadata, daily egress, and the one architectural conclusion you draw.</p>
+      <ul class="checklist">
+        <li>All four estimates are computed with units.</li>
+        <li>You say whether replicas/versioning change the answer.</li>
+        <li>One clear conclusion maps to one architecture decision.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

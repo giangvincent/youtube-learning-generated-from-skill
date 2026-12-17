@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8 · Sharding &amp; Consistent Hashing — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 8 of 14</p>
+    <h1>Sharding &amp; Consistent Hashing</h1>
+    <p class="lede">When a single primary database is no longer enough, split data across shards behind a router — but first check whether you truly need it. Sharding adds routing, resharding and consistency complexity; consistent hashing reduces the data movement when the cluster changes.</p>
+    <ul class="meta-pills">
+      <li>~18 min</li>
+      <li>Topic: database scaling</li>
+      <li>Key nuance: Amazon's catalog might fit one well-tuned Postgres</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Motivation: data volume vs single-instance limits</h2>
+    <p>Replication scales <em>read traffic</em>, but it does not split the <em>data volume</em>. As the product table grows, the primary database can run out of storage or become operationally limited. <strong>Sharding</strong> means splitting the dataset into subsets (<strong>shards</strong>) stored on separate database instances.</p>
+
+    <div class="callout callout--good">
+      <p class="callout-title">Reality check from the video</p>
+      <p>Postgres is efficient and scales well. An Amazon product record is roughly <strong>10–20 KB</strong>, mostly text. A single Postgres instance can store on the order of <strong>~1 billion products</strong>, while Amazon lists around <strong>600 million</strong> products. So with an efficient read layer (replicas + cache + search), Amazon's catalog could plausibly run on a single primary. Sharding is a tool for when volume or write throughput genuinely exceeds that — not an automatic requirement.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. How sharding works: router and shard keys</h2>
+    <p>Instead of the backend writing directly to one database, a <strong>router</strong> component decides which shard owns the record, using a shard key such as the product id.</p>
+    <pre class="diagram">[ backend ] -&gt; [ router ] --&gt; shard 1: ids 1 .. 10M
+                          --&gt; shard 2: ids 10M .. 20M
+                          --&gt; shard 3: ids 20M .. ...</pre>
+    <ul>
+      <li><strong>Range-based sharding:</strong> divide the key space into ranges (e.g. id intervals) and map each range to a shard. The router looks at the id and forwards the read/write to the correct shard.</li>
+      <li>Other strategies (not detailed in the video) include hash-based sharding; the principle is the same — a deterministic mapping from key to shard.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. CAP and the cost of the extra hop</h2>
+    <p>Distributing data across shards revisits <strong>CAP</strong>. A sharded system is distributed over the network, so partition tolerance is a given; you again choose between consistency and availability. The speaker notes the design leans toward <strong>availability</strong>, and that writes can take longer because they must go through the router and reach the correct shard (and any replicas of that shard).</p>
+  </section>
+
+  <section>
+    <h2>4. Resharding is expensive</h2>
+    <p>The hard operational problem appears when you add or remove a shard. With naive range or modulo mapping, changing the number of shards re-maps many keys:</p>
+    <ul>
+      <li>Records must be physically moved between shards.</li>
+      <li>Read-only replicas attached to the old/new shards are affected.</li>
+      <li>Caches in front of moved data must be invalidated or back-filled, and routing metadata updated.</li>
+    </ul>
+    <p>This migration and backfill is complex and risky, which is why teams avoid resharding unless necessary.</p>
+  </section>
+
+  <section>
+    <h2>5. Consistent hashing</h2>
+    <p><strong>Consistent hashing</strong> is a mapping technique that minimizes how many keys move when shards are added or removed. In naive modulo hashing, changing the shard count remaps almost everything; with consistent hashing, only the keys whose ownership sits between the old and new node are reassigned. The video mentions it as the standard answer to “how do you avoid massive reshuffling?” but defers a full explanation to a dedicated video.</p>
+    <div class="callout">
+      <p class="callout-title">Seniority signal</p>
+      <p>You do not have to implement consistent hashing in the interview, but you should be able to: explain the router and shard key, note the CAP/availability trade-off, describe why adding shards is costly, and name consistent hashing as the way to limit data movement. Equally important is the judgment that <strong>most systems do not need sharding at this scale</strong> — over-sharding adds complexity for no benefit.</p>
+    </div>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> What problem does sharding address, and what capacity reality check suggests Amazon might not strictly need it for the product catalog?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Explain the router and range-based sharding by product id. What is the router's responsibility on each read/write?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> How does CAP apply to sharded data, and why might writes be slower in a sharded topology?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Why is adding a new shard operationally expensive? List what has to move, clear or be rebuilt.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> How does consistent hashing help, and what is the overall “should you shard?” conclusion the speaker emphasizes?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Present the sharding deep-dive as you would in the interview: start with the capacity numbers (product size, ~1B per instance vs ~600M products) and conclude whether sharding is immediately necessary; then describe the router, shard key and range mapping; discuss the CAP/availability and write-latency implications; explain the cost of resharding (data movement, replicas, cache invalidation/backfill); and finish with how consistent hashing limits key movement. State clearly when you would introduce sharding and when you would not.</p>
+      <ul class="checklist">
+        <li>Uses the 10–20 KB / ~1B / 600M figures and the “single well-tuned primary may suffice” nuance.</li>
+        <li>Router + shard key + range sharding described; reads and writes routed correctly.</li>
+        <li>CAP/availability choice and extra write hop/latency noted.</li>
+        <li>Resharding cost and consistent hashing's minimal-movement benefit explained; avoids over-engineering.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="10"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

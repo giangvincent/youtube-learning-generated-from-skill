@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 · Database Types: SQL vs NoSQL — System Design Knowledge</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Knowledge · Lesson 6 of 14</p>
+    <h1>Database Types: SQL vs NoSQL</h1>
+    <p class="lede">Relational, NoSQL, graph, analytical — and the practical decision rule between SQL and NoSQL.</p>
+    <ul class="meta-pills">
+      <li>~10 min</li>
+      <li>Topic: databases</li>
+      <li>Source: YouTube video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The landscape</h2>
+    <p>Options include SQL/relational, graph, analytical and NoSQL (MongoDB, Firebase, DynamoDB, Cassandra). Each has pros and cons; picking the right tool is an interview skill.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="SQL vs NoSQL" viewBox="0 0 520 240">
+        <title>SQL vs NoSQL</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">SQL vs NoSQL</text>
+      </svg>
+      <figcaption>Two dominant families.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. The Facebook profile example</h2>
+    <p>A profile (name, city, workplace) maps cleanly to one JSON document in NoSQL. But 100 friends means duplicating their data 100 times — one name change forces 100 updates. SQL uses IDs, joins and normalization: update once.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Document duplication vs joins" viewBox="0 0 520 240">
+        <title>Document duplication vs joins</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Document duplication vs joins</text>
+      </svg>
+      <figcaption>Why joins matter.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. The decision rule</h2>
+    <p>SQL when you need many joins, complex data and strong consistency (banking, inventory, tickets). NoSQL by default otherwise — cleaner and scales.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Joins · complexity · consistency" viewBox="0 0 520 240">
+        <title>Joins · complexity · consistency</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Joins · complexity · consistency</text>
+      </svg>
+      <figcaption>The three decision factors.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Default to NoSQL" viewBox="0 0 520 240">
+        <title>Default to NoSQL</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Default to NoSQL</text>
+      </svg>
+      <figcaption>Unless SQL is demanded.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Name four database types and one NoSQL product.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Why is a profile clean in NoSQL but awkward with 100 friends?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Give two scenarios where SQL is clearly better.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> What does the decision rule boil down to?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> When is NoSQL the default?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Choose SQL or NoSQL for a movie-ticket seat reservation system and justify with joins and consistency.</p>
+      <ul class="checklist">
+        <li>Choice stated.</li>
+        <li>Joins referenced.</li>
+        <li>Consistency referenced.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview / Foundational Concepts”</em>
+    (<a href="https://www.youtube.com/watch?v=ViFC4lhO55c" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

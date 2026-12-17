@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7 · ACID &amp; the ATM Race Condition — System Design Knowledge</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Knowledge · Lesson 7 of 14</p>
+    <h1>ACID &amp; the ATM Race Condition</h1>
+    <p class="lede">Why correctness needs atomicity, consistency, isolation and durability — shown through a double-withdrawal scenario.</p>
+    <ul class="meta-pills">
+      <li>~9 min</li>
+      <li>Topic: transactions</li>
+      <li>Source: YouTube video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The race</h2>
+    <p>ATM and online user both read $1,500. ATM withdraws $200 → balance $1,300. Online user, acting on stale $1,500, withdraws everything. Weak isolation lets it through, producing negative money.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="ATM + online race" viewBox="0 0 520 240">
+        <title>ATM + online race</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">ATM + online race</text>
+      </svg>
+      <figcaption>Two readers, two withdrawals.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. ACID</h2>
+    <p><strong>Atomicity</strong>: all writes happen or none. <strong>Consistency</strong>: balance never negative. <strong>Isolation</strong>: concurrent transactions don't step on each other. <strong>Durability</strong>: committed data survives a crash.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="A · C · I · D" viewBox="0 0 520 240">
+        <title>A · C · I · D</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">A · C · I · D</text>
+      </svg>
+      <figcaption>The four guarantees.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Isolation &amp; consistency levels</h2>
+    <p>Databases offer tunable levels: stronger prevents anomalies but costs throughput. Strict for money, looser for feeds.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Tunable isolation levels" viewBox="0 0 520 240">
+        <title>Tunable isolation levels</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Tunable isolation levels</text>
+      </svg>
+      <figcaption>Correctness vs performance.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Durability = persistence" viewBox="0 0 520 240">
+        <title>Durability = persistence</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Durability = persistence</text>
+      </svg>
+      <figcaption>Committed data must survive crashes.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Describe the ATM race condition in three steps.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Define atomicity, consistency, isolation and durability.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Which ACID property primarily prevents the double withdrawal?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Why don't we always use the strongest isolation level?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> What does durability give you after a crash?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Design the transaction rules for a bank transfer and name the isolation level you'd choose and why.</p>
+      <ul class="checklist">
+        <li>All four ACID letters defined.</li>
+        <li>Isolation level named.</li>
+        <li>Reason given.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview / Foundational Concepts”</em>
+    (<a href="https://www.youtube.com/watch?v=ViFC4lhO55c" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

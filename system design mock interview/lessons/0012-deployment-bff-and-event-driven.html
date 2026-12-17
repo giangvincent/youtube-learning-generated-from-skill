@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 12 · Deployment, BFF &amp; Event-Driven Architecture — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 12 of 14</p>
+    <h1>Deployment, BFF &amp; Event-Driven Architecture</h1>
+    <p class="lede">Three platform patterns for scaling microservices: package and run them as containers (ECS/Kubernetes), aggregate data per client with a Backend-for-Frontend (often GraphQL), and decouple services through an event stream (Kafka-like).</p>
+    <ul class="meta-pills">
+      <li>~24 min</li>
+      <li>Topics: Docker · ECS/K8s · BFF/GraphQL · Kafka/events</li>
+      <li>Theme: standardize deployment and remove direct coupling</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Containerize every service</h2>
+    <p>With many load-balanced microservices, deploying each one ad hoc is painful. The standard answer is to <strong>Dockerize</strong> each service. Every service — frontend or backend — gets a build pipeline that runs code-quality checks, type checking and unit tests, then packages the result into a Docker image containing the code, runtime and base OS image.</p>
+    <pre class="diagram">source -&gt; CI: lint + typecheck + tests -&gt; Docker image (code + runtime + base)
+image -&gt; container registry -&gt; orchestrator pulls and runs it</pre>
+    <ul>
+      <li>Deployment becomes one standardized problem: “how do I deploy a container image?” — the same answer for every service.</li>
+      <li>Push images to a <strong>container registry</strong>; any machine with Docker can pull and run the exact, immutable artifact.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Orchestration: ECS vs Kubernetes</h2>
+    <p>You still need something to run and scale the containers. Managed services such as AWS <strong>ECS (Elastic Container Service)</strong> let you define a task/service attached to an image; ECS pulls the image, runs it, gives it a stable address, and scales it based on the requirements you declare — e.g. start on two 1 GB instances and elastically scale out to eight under load.</p>
+    <ul>
+      <li><strong>ECS:</strong> managed, less to learn and operate; can be more expensive at scale but saves needing dedicated Kubernetes expertise/headcount, which the speaker notes can be cheaper overall.</li>
+      <li><strong>Kubernetes:</strong> the popular open-source container orchestrator; powerful and portable, but more complex to operate and staff for.</li>
+    </ul>
+    <p>Either way, containers plus a registry plus an orchestrator standardize both system scaling and deployment/operations.</p>
+  </section>
+
+  <section>
+    <h2>3. Backend for Frontend (BFF)</h2>
+    <p>Desktop web and mobile apps fetch and shape data differently. Instead of forcing every client to call many microservices and stitch the results together, add a <strong>Backend for Frontend</strong> — an intermediate aggregation layer per client platform (one BFF for web, one for mobile).</p>
+    <pre class="diagram">[ web app ]    -&gt; web BFF    --+--&gt; product service
+[ mobile app ] -&gt; mobile BFF --+--&gt; pricing service
+                               +--&gt; inventory / reviews ...
+BFF fans out, gathers responses, and returns ONE tailored payload</pre>
+    <ul>
+      <li>Client developers make one or a few requests to the BFF; the BFF decides which microservices to call and stitches the data into a single response shaped for that screen.</li>
+      <li>Because this aggregation fits a flexible query graph well, <strong>GraphQL</strong> is a common BFF choice — but the senior point is to choose the best tool for the use case, not to use GraphQL or REST dogmatically. The video references a dedicated GraphQL-vs-REST comparison.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Event-driven architecture</h2>
+    <p>Instead of services calling each other synchronously for every side effect, they can publish and subscribe to an <strong>event hub / streams</strong>. When something happens, a service publishes an event; interested services react independently.</p>
+    <pre class="diagram">product service: "product created" -&gt; product stream
+image-resize service consumes -&gt; optimize PNG-&gt;WebP, make thumbnails
+image-resize service: "media ready" -&gt; media stream
+merchant app consumes media-ready -&gt; show upload/thumbnails complete</pre>
+    <ul>
+      <li>The producer does not call every dependent service or invalidate every cache itself; it just publishes <code>product created</code>. Consumers react in isolation and may publish their own events (e.g. image optimization finishing with a <code>media ready</code> event).</li>
+      <li>This removes direct coupling and many request/response chains; teams and services can evolve independently.</li>
+      <li>A log-based platform such as <strong>Kafka</strong> (“CFKA” in the captions) retains events. A new consumer — for example an analytics service — can attach and replay the full event history from the beginning without changing producer code.</li>
+    </ul>
+    <div class="callout">
+      <p class="callout-title">The team/API mandate</p>
+      <p>The video ties this to Amazon's famous internal mandate: teams communicate through APIs (and, by extension, event contracts) rather than ad-hoc emails or meetings — “show me the API.” Independent teams owning clear contracts is what lets a large microservice/event-driven system move quickly without top-down coordination.</p>
+    </div>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Why containerize each service, and what does the CI pipeline put into a Docker image? What deployment problem does standardization solve?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> What do a container registry and an orchestrator like ECS provide, and what is the ECS-vs-Kubernetes trade-off the speaker gives?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> What is a Backend for Frontend, what client problem does it solve, and how does it aggregate microservice data?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Why is GraphQL a common fit for a BFF, and what does “choose the best tool for the use case” mean instead of dogmatic API choices?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Explain event-driven decoupling using the product-created / image-resize / media-ready example. What does the producer avoid doing directly?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>6.</strong> What does a retained event log like Kafka enable for a new consumer such as analytics, and what is the Amazon API/team communication mandate?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="6" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Explain the three platform patterns as they appear in the scaled Amazon design: (1) how services are packaged and orchestrated (Docker, registry, ECS/Kubernetes, elasticity); (2) how web and mobile clients reach data through per-platform BFFs that aggregate microservices, often with GraphQL; and (3) how event-driven streams decouple producers from consumers, using the product-upload/image-processing flow and Kafka-style replay. For each, note the benefit and the added complexity/trade-off, and state when you would NOT introduce the pattern.</p>
+      <ul class="checklist">
+        <li>Containers: CI image contents, registry, ECS/K8s scaling and the managed-vs-self-hosted trade-off.</li>
+        <li>BFF: per-client aggregation/fan-out, one tailored response, GraphQL as a fit not a mandate.</li>
+        <li>Events: product-created/media-ready flow, no direct producer-to-consumer calls, Kafka retention/replay, team API contracts.</li>
+        <li>Names trade-offs (operational complexity, eventual consistency, over-engineering) and when to stay simpler.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="11"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

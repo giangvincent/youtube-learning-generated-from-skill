@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 13 · Encoding &amp; Backward Compatibility — System Design Knowledge</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Knowledge · Lesson 13 of 14</p>
+    <h1>Encoding &amp; Backward Compatibility</h1>
+    <p class="lede">Why old versions must read new data, and how text and binary formats differ.</p>
+    <ul class="meta-pills">
+      <li>~9 min</li>
+      <li>Topic: encoding</li>
+      <li>Source: YouTube video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Backward compatibility</h2>
+    <p>Multiple code versions coexist in production. You can't upgrade client and server simultaneously, so new code must still process old data while handling new data. Encoding is how this is made possible.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Old code reads new data" viewBox="0 0 520 240">
+        <title>Old code reads new data</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Old code reads new data</text>
+      </svg>
+      <figcaption>Backward compatibility.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Text formats</h2>
+    <p>JSON (from a Python dict) is most common; CSV and XML exist. Limits: large numbers lose precision past 2^53 in JS, binary must be base64, CSV has no schema, JSON is ~81 bytes per record.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="JSON ~81 bytes" viewBox="0 0 520 240">
+        <title>JSON ~81 bytes</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">JSON ~81 bytes</text>
+      </svg>
+      <figcaption>Verbose but readable.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Binary formats</h2>
+    <p>Protobuf/Avro use ~33 bytes — roughly half the size and faster to parse, but not human-readable. Chosen where milliseconds matter.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Protobuf / Avro ~33 bytes" viewBox="0 0 520 240">
+        <title>Protobuf / Avro ~33 bytes</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Protobuf / Avro ~33 bytes</text>
+      </svg>
+      <figcaption>Compact binary.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Precision & base64 limits" viewBox="0 0 520 240">
+        <title>Precision & base64 limits</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Precision & base64 limits</text>
+      </svg>
+      <figcaption>JSON's weak spots.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> What is backward compatibility and why does it matter?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Name three text formats mentioned.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> List two limitations of JSON.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> How do Protobuf/Avro compare to JSON in size?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> When would you accept losing human readability?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Choose an encoding for a public mobile API vs an internal high-throughput pipeline and justify each.</p>
+      <ul class="checklist">
+        <li>JSON for public.</li>
+        <li>Binary for internal.</li>
+        <li>Backward compatibility mentioned.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview / Foundational Concepts”</em>
+    (<a href="https://www.youtube.com/watch?v=ViFC4lhO55c" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

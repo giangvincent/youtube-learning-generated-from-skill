@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 12 · WhatsApp (1): Requirements, Architecture &amp; WebSockets — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 12 of 14</p>
+    <h1>WhatsApp (1): Requirements, Architecture &amp; WebSockets</h1>
+    <p class="lede">A messaging app forces you to handle stateful connections, offline delivery and multi-device sync. Estimate billions of messages, sketch the first architecture, and learn why WebSockets beat polling.</p>
+    <ul class="meta-pills">
+      <li>~16 min</li>
+      <li>Case study: messaging</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Requirements</h2>
+    <h3>Functional</h3>
+    <ul>
+      <li>One-on-one messaging (send and receive).</li>
+      <li>Group chats up to 100 participants.</li>
+      <li>Delivery when users are online <em>and</em> offline.</li>
+      <li>Media attachments (images, video, audio/voice notes).</li>
+      <li>Message statuses: sent, delivered, read.</li>
+      <li>Online/offline presence and last seen.</li>
+    </ul>
+    <h3>Non-functional</h3>
+    <ul>
+      <li>Low latency: under 500 ms delivery when online.</li>
+      <li>Guaranteed delivery: messages cannot silently disappear.</li>
+      <li>Scale: billions of users, high throughput.</li>
+      <li>Manageable storage: don't keep messages on servers longer than needed.</li>
+      <li>Resilience: if one component fails, the message eventually arrives.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Back-of-the-envelope estimates</h2>
+    <p>Inputs at scale: 1B registered users, 500M DAU, 50M concurrent connections at peak, 10–20 messages per user per day.</p>
+    <pre class="diagram">daily messages = 500M DAU × 20       = 10B messages / day
+average rate   = 10B / 86,400 s      = ~115,000 messages / s
+peak (3–5×)    = ~350,000–500,000    writes / s
+storage        = 10B × 1 KB         = 10 TB / day
+annual         = 10 TB × 365        = ~3.6 PB / year
+bandwidth      = 50M conns × 10 KB/s = 500 GB / s</pre>
+    <p>Each message is ~1 KB (text, sender/receiver, timestamp, status). The saving grace: most messages are delivered and cleared from the server within seconds, because devices keep their own copy and users back up. Only undelivered messages need a 40-day retention, and only ~10% of users keep history on servers. That is why WhatsApp runs on minimal infrastructure.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Message load estimates" viewBox="0 0 520 240">
+        <title>Message load estimates</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Load profile at scale</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="60">avg writes/s</text>
+          <rect x="160" y="44" width="120" height="20" rx="4" fill="var(--accent)"/>
+          <text x="290" y="60" fill="var(--muted)" font-size="12">115k</text>
+          <text x="20" y="100">peak writes/s</text>
+          <rect x="160" y="84" width="320" height="20" rx="4" fill="var(--gold)"/>
+          <text x="490" y="100" fill="var(--muted)" font-size="12">500k</text>
+          <text x="20" y="140">storage/day</text>
+          <rect x="160" y="124" width="180" height="20" rx="4" fill="var(--accent)"/>
+          <text x="350" y="140" fill="var(--muted)" font-size="12">10 TB</text>
+          <text x="20" y="180">storage/year</text>
+          <rect x="160" y="164" width="260" height="20" rx="4" fill="var(--accent)"/>
+          <text x="430" y="180" fill="var(--muted)" font-size="12">3.6 PB</text>
+          <text x="20" y="220">peak bandwidth</text>
+          <rect x="160" y="204" width="300" height="20" rx="4" fill="var(--accent-soft)"/>
+          <text x="470" y="220" fill="var(--muted)" font-size="12">500 GB/s</text>
+        </g>
+      </svg>
+      <figcaption>Hundreds of thousands of writes per second at peak: this is a write-heavy system, unlike Booking.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Initial high-level design</h2>
+    <ul>
+      <li><strong>Mobile app</strong>: maintains the connection, UI, local message storage, retries.</li>
+      <li><strong>Load balancer</strong>: routes traffic across chat servers.</li>
+      <li><strong>Chat servers</strong>: hold WebSocket connections, route messages between users, track who is online, persist messages.</li>
+      <li><strong>Message queue</strong> (Kafka/RabbitMQ): decouples message writing from delivery and enables failure handling. The chat server acknowledges "sent" immediately, then asynchronously pushes the message to the queue.</li>
+      <li><strong>Message storage</strong>: consumes the queue and persists messages. NoSQL (Cassandra/DynamoDB) for high write throughput and simple query patterns (fetch by user, conversation, timestamp).</li>
+      <li><strong>User connection cache</strong> (Redis): who is online, which chat server they're on, last activity. Microseconds vs milliseconds from a database.</li>
+      <li><strong>Blob storage + CDN</strong>: media files in S3/GCS, cached at edge locations near users.</li>
+      <li><strong>Notification service</strong>: APNs / FCM for offline users.</li>
+      <li><strong>Presence service</strong>: receives heartbeats, updates Redis, publishes presence changes to subscribers.</li>
+    </ul>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Initial messaging architecture" viewBox="0 0 520 240">
+        <title>Initial messaging architecture</title>
+        <g font-size="10" fill="var(--ink)">
+          <rect x="10" y="96" width="66" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="22" y="120">mobile</text>
+          <rect x="90" y="96" width="60" height="40" rx="6" fill="var(--accent)"/><text x="100" y="114" fill="#fff">load</text><text x="100" y="128" fill="#fff">balancer</text>
+          <rect x="164" y="96" width="70" height="40" rx="6" fill="var(--accent)"/><text x="176" y="114" fill="#fff">chat</text><text x="176" y="128" fill="#fff">servers</text>
+          <rect x="248" y="96" width="70" height="40" rx="6" fill="var(--gold)"/><text x="260" y="120" fill="#0b1220">queue</text>
+          <rect x="332" y="96" width="80" height="40" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="342" y="114">message</text><text x="342" y="128">storage</text>
+          <rect x="426" y="30" width="84" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="436" y="51">Cassandra</text>
+          <rect x="426" y="96" width="84" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="436" y="117">Redis</text>
+          <rect x="426" y="160" width="84" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="436" y="181">blob+CDN</text>
+          <rect x="248" y="160" width="70" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="256" y="181">presence</text>
+          <rect x="90" y="160" width="60" height="34" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="98" y="181">push</text>
+          <path d="M76 116h14" stroke="var(--ink)" stroke-width="2"/><path d="M150 116h14" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M234 116h14" stroke="var(--ink)" stroke-width="2"/><path d="M318 116h14" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M412 110h14" stroke="var(--ink)" stroke-width="2"/><path d="M412 116h14v-70h0" stroke="var(--ink)" stroke-width="2" opacity="0"/>
+        </g>
+      </svg>
+      <figcaption>Client → load balancer → chat servers → queue → storage, with Redis, blob/CDN, presence and push around it.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Polling vs long polling vs WebSockets</h2>
+    <table>
+      <thead><tr><th>Approach</th><th>How it works</th><th>Problem</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Short polling</strong></td><td>Client asks the server every N seconds for new messages.</td><td>Wastes bandwidth; adds latency up to the polling interval; millions of empty requests burn resources.</td></tr>
+        <tr><td><strong>Long polling</strong></td><td>The server holds the request open until a message arrives or a timeout.</td><td>Still opens/closes connections constantly; each message needs a full HTTP handshake; idle connections consume memory and thread slots.</td></tr>
+        <tr><td><strong>WebSocket</strong></td><td>HTTP handshake, then one persistent, bidirectional connection.</td><td>Needs load balancers that support it (L4 instead of L7); more memory per connection. Worth it for real-time low-latency messaging.</td></tr>
+      </tbody>
+    </table>
+    <p>With a WebSocket, the server can push a new message to user B the moment it exists, and the client can send or acknowledge anytime without opening a new connection.</p>
+  </section>
+
+  <section>
+    <h2>5. Managing chat servers with service discovery</h2>
+    <p>Chat servers crash, deploy and scale up/down. The load balancer must know which are healthy. Use a service registry (Consul, AWS Cloud Map): each server registers itself when it boots, the registry health-checks it (e.g. every 10 s), and the load balancer queries the registry for the healthy list and updates its routing table. An unhealthy server simply disappears from routing.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Messaging vocabulary" viewBox="0 0 520 240">
+        <title>Messaging vocabulary</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="46" font-weight="bold">WebSocket</text>
+          <text x="34" y="66" fill="var(--muted)">persistent bidirectional channel</text>
+          <rect x="270" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="46" font-weight="bold">presence</text>
+          <text x="284" y="66" fill="var(--muted)">online/offline via heartbeats</text>
+          <rect x="20" y="100" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="122" font-weight="bold">message queue</text>
+          <text x="34" y="142" fill="var(--muted)">decouple write from delivery</text>
+          <rect x="270" y="100" width="230" height="56" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="122" font-weight="bold">service discovery</text>
+          <text x="284" y="142" fill="var(--muted)">who is healthy right now</text>
+          <rect x="20" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="198" font-weight="bold">push notification</text>
+          <text x="34" y="218" fill="var(--muted)">APNs / FCM for offline users</text>
+          <rect x="270" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="198" font-weight="bold">CDN</text>
+          <text x="284" y="218" fill="var(--muted)">media cached near users</text>
+        </g>
+      </svg>
+      <figcaption>The core words for a messaging design.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>6. Why this system is write-heavy</h2>
+    <p>Unlike Booking (1,000 reads vs 17 writes), messaging produces ~115k writes/second on average and ~500k at peak. That flips the design priorities: the database must absorb writes (NoSQL, batching, queues), and reads are cheap because they hit local device copies first.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Saying the estimate with its consequence" viewBox="0 0 520 240">
+        <title>Saying the estimate with its consequence</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">“500M DAU × 20 messages = 10B/day, ~115k writes/s,</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">500k at peak. So: queue + batching + NoSQL writes.”</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--gold)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">number · interpretation · design change</text>
+        <text x="80" y="190" fill="var(--muted)" font-size="12">write-heavy: optimize the write path first</text>
+      </svg>
+      <figcaption>State the load, then let it justify the architecture.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> List the functional and non-functional requirements for the messaging app.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Recompute the estimates from the inputs and explain why most messages don't need long-term server storage.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Name every component of the initial architecture and one responsibility each.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Compare short polling, long polling and WebSockets: how each works and its main problem.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> How does a service registry keep the load balancer routing only to healthy chat servers?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Design the first version of a "live comments" system for a video platform: comments appear in real time under a playing video. Requirements, estimates (assume 2M concurrent viewers, 10 comments per viewer per hour), architecture, and the connection method with justification against the alternatives.</p>
+      <ul class="checklist">
+        <li>Functional and non-functional requirements are explicit.</li>
+        <li>Writes/s is computed with units.</li>
+        <li>Architecture names each component and its job.</li>
+        <li>WebSocket (or another choice) is justified against polling.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

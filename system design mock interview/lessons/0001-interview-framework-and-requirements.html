@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 · Interview Framework &amp; Requirements — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 1 of 14</p>
+    <h1>Interview Framework &amp; Functional Requirements</h1>
+    <p class="lede">How to lead a system design interview, structure your time, and agree with the interviewer on exactly what is in and out of scope — using the Amazon catalog and product pages as the example.</p>
+    <ul class="meta-pills">
+      <li>~18 min</li>
+      <li>Topic: requirements &amp; scoping</li>
+      <li>Source: theSeniorDev mock interview</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The goal: design Amazon's catalog and product pages</h2>
+    <p>The exercise is to design <strong>Amazon.com</strong>, focused on two screens:</p>
+    <ul>
+      <li>The <strong>catalog / search results page</strong> — rendering a list of products, searching, and paging through results.</li>
+      <li>The <strong>product detail page</strong> — rendering images, title, description, price, variations, and the add-to-cart control.</li>
+    </ul>
+    <p>The video is aimed at mid/senior engineers and uses the example to demonstrate the core system-design mental models: load balancing, microservices, event-driven architecture, the CAP theorem, and consistent hashing. The very first thing to learn, though, is <em>how the interview itself should flow</em>.</p>
+  </section>
+
+  <section>
+    <h2>2. You are expected to lead the interview</h2>
+    <p>A system design interview is open-ended. You cannot wait for instructions at every step — you are expected to drive it. To do that effectively, keep a mental structure so you always know what phase you are in and what comes next.</p>
+
+    <pre class="diagram">Requirements  -&gt;  High-level design  -&gt;  API + data model
+      -&gt;  state management + web performance
+      -&gt;  Deep dives (architecture, database, ...)
+      -&gt;  Architecture review: wrap-up + future work</pre>
+
+    <ol>
+      <li><strong>Requirements first.</strong> Clarify functional and non-functional requirements and agree on scope.</li>
+      <li><strong>High-level design.</strong> Sketch the basic components and start scaling them. The speaker stresses: get here as fast as possible — do not spend 30 minutes talking only about requirements.</li>
+      <li><strong>API, data modeling, state and web performance.</strong> Define how clients talk to the system, the entities and relationships, and how the UI stays fast.</li>
+      <li><strong>Deep dives.</strong> Go deeper into the architecture, the database, caching, and other hard parts. Coordinate with the interviewer on which deep dives to take — they will signal what they want to probe.</li>
+      <li><strong>Architecture review.</strong> Wrap up the design, restate the trade-offs, and mention future work you would add to scale further.</li>
+    </ol>
+
+    <div class="callout">
+      <p class="callout-title">Why move quickly to the design</p>
+      <p>Requirements exist to remove ambiguity, not to consume the whole session. Long requirement discussions leave no time for the scaling, trade-off and deep-dive work that senior-level interviews are actually scored on. State your assumptions, confirm scope, and move.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Functional requirements = what the system does</h2>
+    <p><strong>Functional requirements</strong> describe what users (and other actors) will be able to do with the system. The natural output is a set of <strong>user stories</strong>. When the interviewer gives you a screenshot, you can derive these stories directly from what is visible on the page.</p>
+    <p>Equally important is deciding — <em>with the interviewer</em> — what is <strong>in scope</strong> and what is <strong>out of scope</strong>. A real product like Amazon has enormous surface area; trying to design everything at once produces a shallow answer. Explicitly drawing the boundary shows seniority.</p>
+  </section>
+
+  <section>
+    <h2>4. Scope decisions for this exercise</h2>
+    <table>
+      <thead>
+        <tr><th>Area</th><th>Decision</th><th>Reason / note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Product search</td><td><strong>In scope</strong></td><td>Users can search for products; search must be fast.</td></tr>
+        <tr><td>Catalog / results rendering</td><td><strong>In scope</strong></td><td>Render the list of matching products.</td></tr>
+        <tr><td>Pagination / pages</td><td><strong>In scope</strong></td><td>Show results across multiple pages.</td></tr>
+        <tr><td>Product detail page</td><td><strong>In scope</strong></td><td>Render images, description, price, variations; the add-to-cart button can be shown/clicked.</td></tr>
+        <tr><td>Cart and checkout logic</td><td>Out of scope</td><td>Interesting (especially multi-device carts), but set aside for a future video. Only the button is in scope, not cart behavior.</td></tr>
+        <tr><td>Orders</td><td>Out of scope</td><td>Not part of the catalog/product-page exercise.</td></tr>
+        <tr><td>Ads / sponsored placements</td><td>Out of scope</td><td>The ad slots visible on the page are ignored.</td></tr>
+        <tr><td>Sorting and most filters</td><td>Out of scope (for now)</td><td>Kept simple so the core search/render/pagination flow is clear; could be added later.</td></tr>
+        <tr><td>Search suggestions / autocomplete</td><td>Deferred</td><td>Not in the initial simple scope, though it is revisited as an advanced deep dive later in the interview.</td></tr>
+        <tr><td>Merchant add/modify products</td><td>Optional</td><td>A "nice to have" — cover it only if time remains.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout--good">
+      <p class="callout-title">The three core stories</p>
+      <ul>
+        <li>A <strong>shopper</strong> can search for products.</li>
+        <li>A <strong>shopper</strong> can view a product detail page.</li>
+        <li>A <strong>merchant</strong> can add and modify products (optional, if time permits).</li>
+      </ul>
+    </div>
+
+    <p>The discipline here is to keep the initial design focused: make search fast, render results, support paging, and render the product page. Everything else is explicitly acknowledged and parked rather than silently ignored.</p>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> List the phases of the recommended interview structure in order. Why does the speaker warn against spending 30 minutes on requirements?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> What is a functional requirement, and how do user stories and the page screenshot help you identify them?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Which features and pages are explicitly IN scope for this Amazon design?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Which features are deliberately OUT of scope, and what reasons does the speaker give for setting them aside?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> State the three actor/user stories for the system. Which one is treated as optional, and why?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Imagine the interviewer has shared the Amazon catalog page and product page screenshots. Write the functional requirements as a short set of user stories, then produce an in-scope / out-of-scope table. End with 2–3 clarifying questions you would ask before moving to high-level design.</p>
+      <ul class="checklist">
+        <li>User stories cover search, viewing the catalog, and viewing a product.</li>
+        <li>The scope boundary is explicit, with parked features named (cart, orders, ads, filters, suggestions).</li>
+        <li>The merchant story is marked optional.</li>
+        <li>Clarifying questions hint at scale, traffic peaks, and performance targets (covered next lesson).</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

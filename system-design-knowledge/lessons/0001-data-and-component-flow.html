@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 · Data &amp; the Component Flow — System Design Knowledge</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Knowledge · Lesson 1 of 14</p>
+    <h1>Data &amp; the Component Flow</h1>
+    <p class="lede">System design is fundamentally about data: its creation, flow and storage — drawn as a simple graph of components.</p>
+    <ul class="meta-pills">
+      <li>~8 min</li>
+      <li>Topic: fundamentals</li>
+      <li>Source: YouTube video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. System design is about data</h2>
+    <p>At a high level there are just three layers. The first is <strong>data</strong>: its channel, flow, creation and storage. ChatGPT ingests the internet; Facebook holds user data; banks hold balances. The universal challenge is organizing and manipulating a lot of data.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Data: create → flow → store" viewBox="0 0 520 240">
+        <title>Data: create → flow → store</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Data: create → flow → store</text>
+      </svg>
+      <figcaption>Everything a system does is in service of data.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. The component graph</h2>
+    <p>Every system is drawn as a flow: <code>User → Application code → Database → back</code>. As it grows you add caching (CDN/Redis), a search database (Elasticsearch), and a message queue (Kafka). ~90% of an interview is this base flow plus scaling and failure handling.</p><pre class="diagram">User  -&gt;  App  -&gt;  DB
+User  &lt;-  App  &lt;-  DB</pre>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Base flow with add-ons" viewBox="0 0 520 240">
+        <title>Base flow with add-ons</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Base flow with add-ons</text>
+      </svg>
+      <figcaption>Cache, search and queue attach to the base flow.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Learning the patterns</h2>
+    <p>If you learn ~10 different problems, you have seen most patterns. The three layers — data, diagram, failure — are the frame for every round.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Three layers: data / diagram / failure" viewBox="0 0 520 240">
+        <title>Three layers: data / diagram / failure</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Three layers: data / diagram / failure</text>
+      </svg>
+      <figcaption>The mental frame for all interviews.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Failure handling is layer three" viewBox="0 0 520 240">
+        <title>Failure handling is layer three</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Failure handling is layer three</text>
+      </svg>
+      <figcaption>The third layer is what interviewers probe.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> In one sentence, what is system design fundamentally about? Give two video examples.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Draw the simplest component flow in words. What is appended as the system grows?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> What are the three high-level layers of system design?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Why does the speaker say ~90% of an interview is the base flow plus scaling and failure handling?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Name each advanced component and the problem it solves.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Sketch the component flow for a 'post to feed' feature. Label where cache, search and a queue would plug in, with one line each.</p>
+      <ul class="checklist">
+        <li>Base flow user → API → app → DB → back.</li>
+        <li>Cache/search/queue each named.</li>
+        <li>Failure handling mentioned.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview / Foundational Concepts”</em>
+    (<a href="https://www.youtube.com/watch?v=ViFC4lhO55c" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

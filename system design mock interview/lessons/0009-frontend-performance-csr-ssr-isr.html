@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9 · Frontend Performance: CSR, SSR &amp; ISR — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 9 of 14</p>
+    <h1>Frontend Performance: CSR, SSR &amp; Incremental Static Regeneration</h1>
+    <p class="lede">CDN plus client-side rendering still misses the 200 ms goal. Compare the real request lifecycles of CSR and SSR, add streaming price updates with SSE, and go further with pre-rendered static pages plus incremental static regeneration.</p>
+    <ul class="meta-pills">
+      <li>~22 min</li>
+      <li>Topics: web performance · hydration · SSE · ISR</li>
+      <li>Based on the Lighthouse numbers in the video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The measured problem</h2>
+    <p>Even with a CDN and client-side rendering, the video reports a Lighthouse audit of amazon.com with roughly <strong>LCP 2.9 s</strong> and <strong>FCP 1.3 s</strong> (the captions say “largest contentful paint 2.9, first contentful paint 1.3”), a low performance score. Results vary with network and location, but the direction is clear: the CSR lifecycle leaves the user looking at an empty page for too long.</p>
+  </section>
+
+  <section>
+    <h2>2. CSR lifecycle: why content arrives late</h2>
+    <pre class="diagram">browser -&gt; CDN: GET /products/{uuid}
+CDN -&gt; browser: empty index.html (an empty &lt;div&gt;; app is client-rendered)
+browser: download + parse JS bundle, render app shell
+browser -&gt; backend: GET product data
+backend -&gt; database: SELECT product ... ; returns JSON
+browser: finally paint real content   (~2.5 s to meaningful content)</pre>
+    <p>The browser first gets an empty HTML shell, must download and execute JavaScript, and only then fetches the product data. Loading skeletons/spinners can make perceived performance feel earlier, but the actual product information is painted only after the data round-trip.</p>
+  </section>
+
+  <section>
+    <h2>3. SSR: server-side rendering (e.g. Next.js)</h2>
+    <pre class="diagram">browser -&gt; Next.js server: GET product
+Next.js -&gt; backend -&gt; database   (co-located, fast internal calls)
+Next.js pre-renders a FULL HTML page and returns it
+browser: shows meaningful content sooner (plain HTML, not an empty div)
+... then downloads JS and HYDRATES the page to make it interactive</pre>
+    <ul>
+      <li>The first meaningful paint is faster because the response is real HTML with content, not an empty container plus a bundle.</li>
+      <li>The HTML is not interactive immediately: the browser still needs JavaScript and <strong>hydration</strong> before handlers and dynamic widgets work.</li>
+    </ul>
+    <h3>Live updates with server-sent events</h3>
+    <p>To update prices without a refresh, the page can open an <strong>SSE (server-sent events)</strong> stream. The initial price comes from the backend; if the price changes server-side, the backend pushes the update over the open stream and the UI updates live. (The add-to-cart/inventory widgets are the most dynamic parts and are largely out of the initial scope.)</p>
+  </section>
+
+  <section>
+    <h2>4. Go further: static generation + incremental static regeneration</h2>
+    <p>For an e-commerce catalog, most product content (images, title, description, reviews summary) changes rarely. At deploy/CI time, pre-render the most popular products — the video uses the top <strong>~10,000</strong> products — as static HTML and push those pages to the CDN.</p>
+    <pre class="diagram">deploy/CI: pre-render top ~10k product pages -&gt; static HTML on CDN
+user requests a popular product -&gt; CDN serves pre-rendered HTML immediately
+FCP under ~150 ms; then hydrate for interactivity
+
+product updated -&gt; "product updated" event -&gt; revalidate that page
+-&gt; Next.js re-renders just that product -&gt; new version pushed to CDN
+(SSE continues to stream highly dynamic values like price)</pre>
+    <ul>
+      <li>Most requests never hit the backend or trigger server rendering; they are served from the edge.</li>
+      <li>When a product changes, an update event triggers <strong>revalidation / incremental static regeneration (ISR)</strong>: only that page is re-rendered and the new version is pushed to the CDN — no full redeploy needed.</li>
+      <li><strong>Trade-off:</strong> more build/revalidation complexity and longer deploys, in exchange for the fastest possible reads and much lower render compute.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. What cannot be pre-rendered</h2>
+    <p>On the product page, the parts that must stay dynamic are the highly volatile ones:</p>
+    <ul>
+      <li>The <strong>price</strong>, which can change frequently (handled live, e.g. via SSE).</li>
+      <li>The <strong>add-to-cart / inventory widget</strong>, which depends on live stock and user/session state.</li>
+      <li>Sponsored/ads slots are out of scope for this exercise and also depend on real-time data.</li>
+    </ul>
+    <p>Everything static — images, descriptions, attributes, marketing content — can be pre-rendered and cached. This split is the core web-performance decision: static at the edge by default, dynamic only where freshness or personalization truly requires it.</p>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> What LCP/FCP numbers does the video report for amazon.com, and why are CDN plus client-side rendering still insufficient for the 200 ms goal?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Describe the client-side rendering request lifecycle from the initial empty HTML to the painted product, and explain why meaningful content appears late.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> How does server-side rendering with a framework like Next.js change the lifecycle, and what is the hydration caveat?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> How can live price updates be delivered without page refresh? Name the mechanism and the initial-vs-update flow.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Explain static generation plus incremental static regeneration: what is pre-rendered, where it is served from, how updates revalidate, the FCP result, and the trade-off.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>6.</strong> Which parts of the product page should remain dynamic, and why can't they be statically cached?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="6" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Write the frontend-performance section of the design. Compare CSR, SSR and static + ISR for the product page using the request lifecycles, then propose the production approach: pre-render popular products to the CDN, hydrate on the client, revalidate changed pages via product-update events, and stream live price/inventory where needed. State the measured targets (sub-200 ms load, ~1.5 s LCP, ~150 ms FCP for cached static pages), the complexity/deploy trade-off, and exactly which widgets stay dynamic.</p>
+      <ul class="checklist">
+        <li>Accurately contrasts CSR empty-shell-then-fetch with SSR full-HTML and hydration.</li>
+        <li>Describes ISR: top products pre-rendered, CDN-served, event-driven revalidation.</li>
+        <li>Includes SSE for live price and identifies price/inventory/cart as dynamic exceptions.</li>
+        <li>States performance numbers and the complexity/freshness trade-off without over-claiming.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="10"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

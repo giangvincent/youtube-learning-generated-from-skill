@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 · Why System Design Feels Hard &amp; What Is Evaluated — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 1 of 14</p>
+    <h1>Why System Design Feels Hard &amp; What Is Evaluated</h1>
+    <p class="lede">System design is the one interview with vague inputs and no single right answer. Before memorizing architectures, understand the four formats you may face and the five dimensions interviewers actually score.</p>
+    <ul class="meta-pills">
+      <li>~14 min</li>
+      <li>Topic: interview foundations</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Why companies ask this at all</h2>
+    <p>Most software engineering roles today require system design knowledge, whether for the job itself or for interviews. Senior and staff positions treat it as a deciding factor, and with AI writing more of the implementation, companies increasingly want to know whether you understand the bigger picture: how components talk to each other, how to design solutions from scratch, and how to discuss trade-offs. The depth expected differs by level, but mid-level engineers are now expected to be prepared too.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Coding is a small part; planning and design come first" viewBox="0 0 520 240">
+        <title>Coding is a small part; planning and design come first</title>
+        <polygon points="260,18 330,120 190,120" fill="var(--gold)"/>
+        <text x="222" y="86" fill="#0b1220" font-size="13" font-weight="bold">Planning</text>
+        <polygon points="260,84 372,180 148,180" fill="var(--accent)"/>
+        <text x="205" y="156" fill="#fff" font-size="13" font-weight="bold">Tech stack</text>
+        <polygon points="260,144 412,226 108,226" fill="var(--accent-soft)"/>
+        <text x="236" y="208" fill="var(--ink)" font-size="13" font-weight="bold">Coding</text>
+      </svg>
+      <figcaption>The design pyramid: planning is the widest part, coding the narrowest.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Four formats, not just the whiteboard</h2>
+    <p>The most familiar format is the <strong>whiteboarding design</strong>: design a full system or feature from scratch in a session. But the speaker names three more: discussing <strong>bottlenecks in your company's existing infrastructure</strong> and suggesting solutions, <strong>walking through your past projects</strong> to check you understand the architecture of what you built, and <strong>conceptual questions</strong> that test the depth of your knowledge. All four reward the same skill: structured thinking about trade-offs.</p>
+  </section>
+
+  <section>
+    <h2>3. Why it feels harder than coding interviews</h2>
+    <p>A live-coding round has clear inputs and outputs: a function with typed arguments and an expected return value. You can run it, or trace test cases by hand, and know if your solution works. System design is the opposite. Requirements are <strong>vague</strong> and it is your job to clarify them and lock the scope, and there is <strong>no single right answer</strong>. The interview tests <em>how you think</em>, not just what you know.</p>
+    <table>
+      <thead><tr><th>Aspect</th><th>Coding interview</th><th>System design interview</th></tr></thead>
+      <tbody>
+        <tr><td>Input</td><td>Typed arguments, exact spec</td><td>Vague prompt like "design Spotify"</td></tr>
+        <tr><td>Output</td><td>One function that passes tests</td><td>An architecture proposal, no single answer</td></tr>
+        <tr><td>Correctness check</td><td>Run it; tests pass or fail</td><td>Trade-off reasoning, defended choices</td></tr>
+        <tr><td>What is judged</td><td>The solution</td><td>How you think and communicate</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>4. The five evaluation dimensions</h2>
+    <p>Most candidates prepare by memorizing a few architectures (Spotify, WhatsApp…) and think they are evaluated only on the system they draw. The speaker stresses that this is <strong>one dimension out of five</strong>:</p>
+    <ol>
+      <li><strong>Communication &amp; collaboration</strong> — do you ask clarifying questions and validate assumptions, or do you assume and build? Interviewers test whether you are easy to work with, as a manager would ask "if things are unclear, do you build on assumptions and waste time, or clarify first?"</li>
+      <li><strong>Structured thinking</strong> — can you break a vague problem into explicit steps, instead of jumping back and forth between design phases?</li>
+      <li><strong>Technical judgment</strong> — when you pick a SQL database, a cache or a message queue, can you explain <em>why</em>, from the requirements rather than habit? (You know Kafka, but was it the best fit?)</li>
+      <li><strong>Practical depth</strong> — do you think about failure modes and scale? This is what separates engineers who shipped production systems from those who only learned theory.</li>
+      <li><strong>Time management</strong> — can you cover requirements, design, scale and wrap-up in 45–60 minutes without getting stuck in one area?</li>
+    </ol>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Five scoring dimensions" viewBox="0 0 520 240">
+        <title>Five scoring dimensions</title>
+        <text x="20" y="26" fill="var(--muted)" font-size="12">What interviewers score you on</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">Communication</text>
+          <rect x="150" y="50" width="280" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="106">Structure</text>
+          <rect x="150" y="90" width="280" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="146">Technical judgment</text>
+          <rect x="150" y="130" width="280" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="186">Practical depth</text>
+          <rect x="150" y="170" width="280" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="226">Time management</text>
+          <rect x="150" y="210" width="280" height="20" rx="4" fill="var(--gold)"/>
+        </g>
+      </svg>
+      <figcaption>All five dimensions are weighted; the drawn system is only the first.</figcaption>
+    </figure>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="The five scoring dimensions" viewBox="0 0 520 240">
+        <title>The five scoring dimensions</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="49">communication &amp; collaboration</text>
+          <rect x="270" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="49">structured thinking</text>
+          <rect x="20" y="76" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="101">technical judgment</text>
+          <rect x="270" y="76" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="101">practical depth</text>
+          <rect x="20" y="128" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="153">time management</text>
+          <rect x="270" y="128" width="230" height="40" rx="8" fill="var(--bad-soft)" stroke="var(--bad)"/>
+          <text x="284" y="153">red flag: jump to solution</text>
+        </g>
+      </svg>
+      <figcaption>The vocabulary of the rubric: five dimensions plus the most common red flag.</figcaption>
+    </figure>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="How to answer aloud" viewBox="0 0 520 240">
+        <title>How to answer aloud</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">“Before I design, let me clarify the scope and the</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">non-functional targets, then walk you through my plan.”</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">short sentences · state assumptions · invite the interviewer in</text>
+      </svg>
+      <figcaption>Saying the plan out loud is itself one of the scored behaviors.</figcaption>
+    </figure>
+    <div class="callout">
+      <p class="callout-title">Every dimension maps to real work</p>
+      <p>If you cannot manage 60 minutes in an interview, you likely cannot manage your time on a project. If you have no practical depth, you will not ship confidently on theory alone. Interviewers are scoring how you would work, not trivia.</p>
+    </div>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Why are companies asking system design questions even for mid-level roles now?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Name the four interview formats the speaker mentions and one sentence each on what they test.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Contrast a live-coding interview with a system design interview on inputs, outputs and how correctness is checked.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> List the five evaluation dimensions. For each, give one behavior that would score well and one that would score badly.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Why does memorizing "Spotify" and "WhatsApp" architectures cover only a fifth of the evaluation?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>You are 10 minutes into an interview and the interviewer said: "Design a URL shortener." Write what you would say and do next, showing the first three steps you'd take and which of the five dimensions each step demonstrates.</p>
+      <ul class="checklist">
+        <li>You clarify functional and non-functional requirements before drawing anything.</li>
+        <li>You state a plan/outline so the structure of the session is visible.</li>
+        <li>You name the trade-off you will discuss (e.g. SQL vs NoSQL for mappings, read-heavy workload).</li>
+        <li>Each step is mapped to at least one of the five dimensions.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

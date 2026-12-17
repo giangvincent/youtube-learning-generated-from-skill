@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 12 · Time-Series &amp; Analytics Databases — System Design Knowledge</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Knowledge · Lesson 12 of 14</p>
+    <h1>Time-Series &amp; Analytics Databases</h1>
+    <p class="lede">Specialized stores for telemetry, metrics, satellites and analytical queries.</p>
+    <ul class="meta-pills">
+      <li>~9 min</li>
+      <li>Topic: analytics</li>
+      <li>Source: YouTube video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Time-series</h2>
+    <p>Metrics like CPU/memory, satellite readings or Waymo car data are timestamped. Time-series DBs (InfluxDB, Druid) answer 'what happened at time T?' without a B-tree scan.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Time-series DB" viewBox="0 0 520 240">
+        <title>Time-series DB</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Time-series DB</text>
+      </svg>
+      <figcaption>Timestamped metrics.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Column-based analytics</h2>
+    <p>Instead of recomputing 'how many people have &gt;$500 in Nebraska?' every time, a column-based DB stores pre-aggregated answers so the query is a direct read.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Pre-aggregated column store" viewBox="0 0 520 240">
+        <title>Pre-aggregated column store</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Pre-aggregated column store</text>
+      </svg>
+      <figcaption>Answer stored, not recomputed.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Domain interviews</h2>
+    <p>These appear at observability, metrics, satellite and autonomous-vehicle companies — they test domain knowledge, not generic CRUD.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Domain-specific DBs" viewBox="0 0 520 240">
+        <title>Domain-specific DBs</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Domain-specific DBs</text>
+      </svg>
+      <figcaption>Know when they come up.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="80/20 worth knowing" viewBox="0 0 520 240">
+        <title>80/20 worth knowing</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">80/20 worth knowing</text>
+      </svg>
+      <figcaption>Not the main unlock, but testable.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> What kind of data is a time-series DB built for?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Name two time-series DBs from the video.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> How does a column-based DB speed up analytics?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Name two interview domains where these appear.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Why does the speaker call these 80/20 knowledge?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Design metrics storage for a service dashboard: pick a DB and justify with the query pattern.</p>
+      <ul class="checklist">
+        <li>Time-series DB named.</li>
+        <li>Query pattern given.</li>
+        <li>Justification present.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview / Foundational Concepts”</em>
+    (<a href="https://www.youtube.com/watch?v=ViFC4lhO55c" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

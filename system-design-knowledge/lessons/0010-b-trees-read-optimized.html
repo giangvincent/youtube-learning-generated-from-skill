@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10 · B-Trees (Read-Optimized) — System Design Knowledge</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Knowledge · Lesson 10 of 14</p>
+    <h1>B-Trees (Read-Optimized)</h1>
+    <p class="lede">How PostgreSQL and SQLite store pages in a balanced tree — and why reads are fast.</p>
+    <ul class="meta-pills">
+      <li>~9 min</li>
+      <li>Topic: storage engines</li>
+      <li>Source: YouTube video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Pages in a tree</h2>
+    <p>A B-tree keeps data in fixed-size pages, each holding a range of keys (e.g. root 30–60, children 10–20 / 30–50 / 60–80). Binary-search down the tree to find a key or range.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="B-tree pages with key ranges" viewBox="0 0 520 240">
+        <title>B-tree pages with key ranges</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">B-tree pages with key ranges</text>
+      </svg>
+      <figcaption>Fixed-size pages, sorted keys.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Writes &amp; recovery</h2>
+    <p>Writes update pages and append to a write-ahead log for crash recovery. Pages can end up partly empty after splits.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="WAL + page updates" viewBox="0 0 520 240">
+        <title>WAL + page updates</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">WAL + page updates</text>
+      </svg>
+      <figcaption>Recovery via log replay.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. The decision</h2>
+    <p>B-trees read faster than LSM trees but write slower. Read-heavy → B-tree (Postgres/SQLite). Write-heavy → LSM. Indexes trade space for read speed.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Read-heavy → B-tree" viewBox="0 0 520 240">
+        <title>Read-heavy → B-tree</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Read-heavy → B-tree</text>
+      </svg>
+      <figcaption>Postgres, SQLite.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Write-heavy → LSM" viewBox="0 0 520 240">
+        <title>Write-heavy → LSM</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Write-heavy → LSM</text>
+      </svg>
+      <figcaption>Cassandra.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> What is a page in a B-tree?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> How does a B-tree support range queries?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> What role does the WAL play?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Why can pages become partly empty?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> When do you pick B-tree over LSM?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Pick a storage engine for a read-mostly product catalog and justify with the read path.</p>
+      <ul class="checklist">
+        <li>B-tree chosen.</li>
+        <li>Read path explained.</li>
+        <li>Trade-off acknowledged.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview / Foundational Concepts”</em>
+    (<a href="https://www.youtube.com/watch?v=ViFC4lhO55c" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

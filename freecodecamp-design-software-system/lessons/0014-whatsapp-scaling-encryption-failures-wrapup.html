@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 14 · WhatsApp (3): Batching, Encryption, Sharding &amp; Failure Modes — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 14 of 14</p>
+    <h1>WhatsApp (3): Batching, Encryption, Sharding &amp; Failure Modes</h1>
+    <p class="lede">The engineering depth: Kafka consumers with batch writes, Signal-protocol end-to-end encryption, rate limiting, sharding trade-offs, Redis and Kafka failure handling, regions, feature flags, and how to close the interview.</p>
+    <ul class="meta-pills">
+      <li>~19 min</li>
+      <li>Case study: messaging at scale</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Scaling the storage pipeline with Kafka + batching</h2>
+    <p>Multiple stateless message-storage instances consume Kafka partitions (instance 1: partitions 0–9, instance 2: 10–19, instance 3: 20–29). Each instance:</p>
+    <ol>
+      <li>Polls a batch (e.g. 500 messages) every ~100 ms.</li>
+      <li>Processes the batch in parallel (thread pool, e.g. 20 workers).</li>
+      <li>Per message: validate schema → check metadata (file size limit) → enrich (message hash for dedup, extract @mentions, detect links for previews, build indexes).</li>
+      <li>Accumulates into a batch writer (e.g. 1,000 messages / 5 s), sorts and groups by conversation, prepares inserts.
+      <li>Atomic batch insert into the database cluster, then updates indexes, then marks processed.</li>
+      <li>On failure: retry with timeout; still failing → <strong>dead letter queue</strong> for later processing.
+    </ol>
+    <div class="callout callout--good">
+      <p class="callout-title">Why batching wins</p>
+      <p>A single insert costs ~5 ms, so 1,000 inserts ≈ 5 s. One batched insert of 1,000 messages costs ~50 ms: roughly a 100× throughput improvement. That is what makes millions of concurrent writes feasible.</p>
+    </div>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Individual vs batched inserts" viewBox="0 0 520 240">
+        <title>Individual vs batched inserts</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Time to write 1,000 messages</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="70">1 by 1</text>
+          <rect x="150" y="54" width="340" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="120">batched</text>
+          <rect x="150" y="104" width="8" height="20" rx="4" fill="var(--accent)"/>
+          <text x="170" y="120" fill="var(--muted)" font-size="12">≈ 50 ms (~100× faster)</text>
+          <text x="150" y="70" fill="var(--muted)" font-size="12">≈ 5 s</text>
+          <text x="20" y="180" fill="var(--muted)" font-size="12">5 ms per insert × 1,000 = 5,000 ms vs one 1,000-row batch ≈ 50 ms.</text>
+        </g>
+      </svg>
+      <figcaption>Fewer round trips to the database: the same 1,000 rows, 100× faster.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. End-to-end encryption &amp; key management</h2>
+    <p>Messages are encrypted on the sender's device and decrypted only on the recipient's device: even the chat servers cannot read them. The mechanism is the <strong>Signal protocol</strong>:</p>
+    <ol>
+      <li>At registration, each user generates an <strong>identity key pair</strong>. The public key is uploaded to the key server; the private key never leaves the device.</li>
+      <li>Each user also uploads <strong>pre-keys</strong> (e.g. 100 signed pre-keys) that the server stores for future initiators.</li>
+      <li>To message B, A fetches B's identity key plus one pre-key.
+      <li>A performs a <strong>key exchange</strong>, establishing a session: both sides now derive the same shared keys.
+      <li>Messages are encrypted with the session keys, plus a per-message <strong>counter</strong> that changes with every message. Even if a session key is stolen, decrypting individual messages stays hard.</li>
+    </ol>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="E2E key exchange" viewBox="0 0 520 240">
+        <title>E2E key exchange</title>
+        <g font-size="11" fill="var(--ink)">
+          <rect x="20" y="40" width="140" height="70" rx="8" fill="var(--accent)"/>
+          <text x="36" y="64" fill="#fff">user A device</text>
+          <text x="36" y="84" fill="#fff">private key (never leaves)</text>
+          <text x="36" y="100" fill="#fff">public key ↑</text>
+          <rect x="190" y="40" width="140" height="70" rx="8" fill="var(--gold)"/>
+          <text x="206" y="64" fill="#0b1220">key server</text>
+          <text x="206" y="84" fill="#0b1220">public keys</text>
+          <text x="206" y="100" fill="#0b1220">pre-keys</text>
+          <rect x="360" y="40" width="140" height="70" rx="8" fill="var(--accent)"/>
+          <text x="376" y="64" fill="#fff">user B device</text>
+          <text x="376" y="84" fill="#fff">private key (never leaves)</text>
+          <text x="376" y="100" fill="#fff">public key ↑</text>
+          <path d="M160 75h30" stroke="var(--ink)" stroke-width="2"/><path d="M330 75h30" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="20" y="140" width="480" height="50" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="36" y="162" fill="var(--ink)">session keys derived on both devices → encrypt with counter → decrypt on B</text>
+          <text x="36" y="180" fill="var(--muted)">chat servers only see ciphertext</text>
+        </g>
+      </svg>
+      <figcaption>Public keys and pre-keys are exchanged through the server; private keys stay on devices.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Rate limiting &amp; abuse prevention</h2>
+    <p>Without limits, scrapers and DDoS attacks win. Per action type, apply a <strong>token bucket</strong>:</p>
+    <ul>
+      <li><strong>Send message</strong>: e.g. 100 per minute. Exceeded → block, notify, optionally require a captcha.
+      <li><strong>Create group</strong>: e.g. 5 per hour.
+      <li><strong>Upload media</strong>: e.g. 10–100 files per minute.
+      <li><strong>Connection attempts</strong>: e.g. 5 logins from different IPs in a minute → suspicious.
+      <li><strong>Group invites</strong>: own counter and limit.
+    </ul>
+    <p>Enforcement escalates: warning → restriction (1 h) → longer restriction (24 h) → account deactivated for human review (possibly tagged as suspicious, then permanently deleted). The counters live in a <strong>centralized store</strong> like Redis (kept up to 24 h) with atomic operations, so a user cannot bypass limits by hopping between chat servers.</p>
+    <pre class="diagram">class TokenBucket:
+    def __init__(capacity, refill_rate): ...
+    def allow():                       # per request
+        if tokens &gt;= 1: tokens -= 1; return True
+        return False                    # → block action, notify, maybe captcha</pre>
+  </section>
+
+  <section>
+    <h2>4. Sharding the message database</h2>
+    <table>
+      <thead><tr><th>Shard key</th><th>Upside</th><th>Downside</th></tr></thead>
+      <tbody>
+        <tr><td><strong>user_id</strong></td><td>All of a user's messages on one shard; single-shard reads</td><td>Hot users create imbalanced shards</td></tr>
+        <tr><td><strong>message_id</strong></td><td>Even distribution</td><td>Fetching a user's history hits every shard, then aggregates</td></tr>
+        <tr><td><strong>timestamp-based</strong></td><td>Good for time-ordered reads</td><td>Same cross-shard concern for per-user history</td></tr>
+      </tbody>
+    </table>
+    <p>The speaker's pick: shard by <strong>user_id and duplicate writes</strong> into the recipient's shard (each conversation stored on both users' shards). This doubles write volume but makes reads blazingly fast: each user reads only their own shard. Replicate each shard too (primary for writes, replicas for reads). Trade-off: clarify early whether reads or writes matter more.</p>
+    <p>Rule of thumb: <strong>sharding scales writes; replication scales reads.</strong></p>
+  </section>
+
+  <section>
+    <h2>5. Cleanup infrastructure</h2>
+    <p>Garbage accumulates: expired media, old undelivered messages, stale connections. Build a job scheduler (Airflow or cron, daily/weekly) → a job queue (separate from the message queue) → a containerized worker pool that executes cleanup tasks, re-queues failures, and reports results to monitoring. The trade-off is operational complexity, but letting garbage accumulate costs more later.</p>
+  </section>
+
+  <section>
+    <h2>6. Failure modes</h2>
+    <h3>Redis goes down</h3>
+    <p>Every undelivered message is written to Redis (fast) <em>and</em> backed up to the database (durable). On read, try Redis first; on error, log and fall back to a slower database query. When Redis recovers, a background job syncs the inbox from the database (<code>SELECT * FROM inbox WHERE delivered IS NULL</code>) and normal delivery resumes.</p>
+    <h3>Kafka broker or cluster goes down</h3>
+    <ul>
+      <li><strong>A broker dies:</strong> replace it and rejoin; Kafka rebalances partitions over time.</li>
+      <li><strong>The whole cluster dies:</strong> chat servers cannot publish → messages are not persisted → potential data loss. Mitigation: buffer locally in the chat server (bounded, e.g. 100,000 messages, dropping oldest if full), wait for Kafka to spin up (know the recovery time, e.g. 2 s), then republish. If the chat server also dies, persist the buffer to an append-only local log and replay it on recovery, deleting it after successful publish.</li>
+      <li><strong>After recovery:</strong> query processed messages from the database, find what was not published, republish from memory/disk, then resume normal consumption.</li>
+    </ul>
+    <h3>Regions</h3>
+    <p>Users connect to the nearest region (DNS lookup → nearest IP → regional load balancer → chat server). Each region has a full stack: chat servers, Redis, database shards. Presence in Redis tells a server in one region where a user in another region is connected, so messages cross regions transparently.</p>
+  </section>
+
+  <section>
+    <h2>7. Feature flags</h2>
+    <p>New features roll out gradually: a feature flag store (LaunchDarkly or the cloud provider's native solution) holds key/value pairs such as <code>new_theme_enabled</code>, true or false per environment. Enable on staging first, then production for 20% of users, watch the failure logs, then enable for everyone. Chat servers read supported features per user/group and strip unsupported fields for older client versions.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Scale and failure vocabulary" viewBox="0 0 520 240">
+        <title>Scale and failure vocabulary</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="46" font-weight="bold">dead letter queue</text>
+          <text x="34" y="66" fill="var(--muted)">park failed messages</text>
+          <rect x="270" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="46" font-weight="bold">Signal protocol</text>
+          <text x="284" y="66" fill="var(--muted)">E2E encryption + pre-keys</text>
+          <rect x="20" y="100" width="230" height="56" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="122" font-weight="bold">token bucket</text>
+          <text x="34" y="142" fill="var(--muted)">rate limiting primitive</text>
+          <rect x="270" y="100" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="122" font-weight="bold">hot shard</text>
+          <text x="284" y="142" fill="var(--muted)">imbalance from a shard key</text>
+          <rect x="20" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="198" font-weight="bold">local buffer / WAL</text>
+          <text x="34" y="218" fill="var(--muted)">survive Kafka outage</text>
+          <rect x="270" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="198" font-weight="bold">feature flag</text>
+          <text x="284" y="218" fill="var(--muted)">gradual rollout</text>
+        </g>
+      </svg>
+      <figcaption>The advanced vocabulary: DLQ, E2E, token bucket, hot shard, buffering, flags.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>8. Closing the interview: the repeatable approach</h2>
+    <ol>
+      <li>Clarify requirements, then estimate (sizes decide storage and whether you need Kafka at all).
+      <li>Start simple (a few thousand users), then grow with the interviewer.
+      <li>Identify bottlenecks (Kafka down, rate limits, database down) <em>after</em> the main components are stable.
+      <li>Discuss trade-offs for every decision (WebSockets use more memory than HTTP but deliver real time).
+      <li>Be ready for back-of-the-envelope calculations.
+      <li>Say your thinking out loud; the interviewer will steer you.
+    </ol>
+    <p>You are not expected to design a perfect system in one hour. Interviewers want to see how you think and whether you discuss trade-offs or just pick what you like.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="The interview loop" viewBox="0 0 520 240">
+        <title>The interview loop</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">“Requirements → estimate → simple design → bottleneck</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">→ trade-off → repeat. Let me think out loud…”</text>
+        <path d="M60 132 q46 -26 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="60" y="172" fill="var(--muted)" font-size="12">clarity first · numbers next · simplicity before complexity</text>
+        <text x="60" y="194" fill="var(--muted)" font-size="12">trade-offs always · failures last</text>
+      </svg>
+      <figcaption>The loop you repeat for any system, not a script to memorize.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Describe the Kafka consumer pipeline: batch size, poll interval, parallel processing, validation/enrichment, batch writer, and failure handling (retry, DLQ).</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Why is batching ~100× faster? Use the 5 ms per insert number.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Explain the Signal-protocol key exchange: identity keys, pre-keys, session establishment and the per-message counter.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> List the rate-limited actions with example limits, the escalation ladder, and why the counters must be centralized.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Compare the three sharding options (user_id, message_id, timestamp). Which does the speaker pick and what is the trade-off?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>6.</strong> Describe the Redis-down fallback and the Kafka-down buffer strategy (memory, disk, replay). What data-loss scenario remains?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="6" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>You are designing a notification service for 100M users (email + push). Write the requirements, estimates, architecture, and then one failure scenario per component (queue, worker, database, provider outage) with a mitigation for each. Finish with a 3-sentence wrap-up naming trade-offs.</p>
+      <ul class="checklist">
+        <li>Requirements, numbers, then architecture, in that order.</li>
+        <li>Each component has a failure + mitigation (fallback, DLQ, retry, idempotency).</li>
+        <li>The wrap-up names what you sacrificed and one extension.</li>
+        <li>The whole answer could be said out loud as one coherent story.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

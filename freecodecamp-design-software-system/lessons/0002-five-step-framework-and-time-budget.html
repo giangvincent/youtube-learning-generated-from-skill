@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 · The Five-Step Framework &amp; the 60-Minute Budget — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 2 of 14</p>
+    <h1>The Five-Step Framework &amp; the 60-Minute Budget</h1>
+    <p class="lede">A repeatable structure for any whiteboard system design interview: five steps, a time budget for each, and the goal of staying organized while showing how you think.</p>
+    <ul class="meta-pills">
+      <li>~12 min</li>
+      <li>Topic: interview framework</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Why a framework at all</h2>
+    <p>Even if you know every concept, you still need a way to navigate a 45–60 minute discussion and make the most of the time. The speaker's framework is a <strong>repeatable structure you can apply to any problem</strong>. 60 minutes is more common than 45 because there is a lot to cover. The goal is not to fill every minute, but to stay organized and make your thinking visible to the interviewer.</p>
+  </section>
+
+  <section>
+    <h2>2. The five steps</h2>
+    <ol>
+      <li><strong>Clarify requirements</strong> (5–10 min). Functional and non-functional requirements, in scope and out of scope, before designing anything. This is "the most common mistake candidates make" — skipping it.</li>
+      <li><strong>Data &amp; API layer</strong> <em>or</em> <strong>high-level design</strong> (15–20 min each, order is your choice). You may start with the data model and API contracts, or with the architecture diagram. The speaker usually starts with high-level design, but sometimes with data and API. Pick whichever makes the story easier to tell.</li>
+      <li><strong>High-level architecture</strong> (the other half of step 2). Components and how data flows through them.</li>
+      <li><strong>Bottlenecks, scale &amp; reliability</strong> (5–10 min). What breaks under load: single points of failure, fallbacks, redundancy, monitoring.</li>
+      <li><strong>Wrap-up: trade-offs &amp; extensions</strong> (last few minutes). Summarize key decisions, what you sacrificed and why, and what you would improve with more time.</li>
+    </ol>
+
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Five steps with their time budget" viewBox="0 0 520 240">
+        <title>Five steps with their time budget</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="30" width="92" height="60" rx="8" fill="var(--accent)"/>
+          <text x="34" y="54" fill="#fff">1 Requirements</text>
+          <text x="34" y="74" fill="#fff" font-size="11">5–10 min</text>
+          <path d="M116 60h18" stroke="var(--ink)" stroke-width="2"/><polygon points="138,60 128,55 128,65" fill="var(--ink)"/>
+          <rect x="142" y="30" width="92" height="60" rx="8" fill="var(--accent)"/>
+          <text x="156" y="54" fill="#fff">2 Data/API</text>
+          <text x="156" y="74" fill="#fff" font-size="11">15–20 min</text>
+          <path d="M238 60h18" stroke="var(--ink)" stroke-width="2"/><polygon points="260,60 250,55 250,65" fill="var(--ink)"/>
+          <rect x="264" y="30" width="92" height="60" rx="8" fill="var(--accent)"/>
+          <text x="278" y="54" fill="#fff">3 High-level</text>
+          <text x="278" y="74" fill="#fff" font-size="11">15–20 min</text>
+          <path d="M360 60h18" stroke="var(--ink)" stroke-width="2"/><polygon points="382,60 372,55 372,65" fill="var(--ink)"/>
+          <rect x="386" y="30" width="112" height="60" rx="8" fill="var(--gold)"/>
+          <text x="400" y="54" fill="#0b1220">4 Scale &amp; edges</text>
+          <text x="400" y="74" fill="#0b1220" font-size="11">5–10 min</text>
+          <rect x="20" y="130" width="478" height="52" rx="8" fill="var(--accent-soft)"/>
+          <text x="36" y="153" fill="var(--ink)">5 Wrap-up</text>
+          <text x="36" y="172" fill="var(--ink)" font-size="11">Summarize decisions · trade-offs · what you would extend with more time</text>
+        </g>
+      </svg>
+      <figcaption>Steps 2 and 3 can swap order; steps 1 and 5 are fixed bookends.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. The time budget</h2>
+    <p>Assuming 60 minutes, the speaker's split is roughly: requirements ~10%, data/API and high-level design ~25% each, scale and edge cases ~10–15%, wrap-up the rest. Time management is one of the five scoring dimensions, so it is worth asking the interviewer early where they want to focus, or proposing a focus yourself, and getting alignment.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Time budget for a 60-minute interview" viewBox="0 0 520 240">
+        <title>Time budget for a 60-minute interview</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">60-minute interview</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="64">Requirements</text>
+          <rect x="170" y="48" width="80" height="22" rx="4" fill="var(--accent)"/><text x="258" y="64" fill="var(--muted)" font-size="12">~8 min</text>
+          <text x="20" y="104">Data &amp; API</text>
+          <rect x="170" y="88" width="140" height="22" rx="4" fill="var(--accent)"/><text x="318" y="104" fill="var(--muted)" font-size="12">15–20 min</text>
+          <text x="20" y="144">High-level design</text>
+          <rect x="170" y="128" width="140" height="22" rx="4" fill="var(--accent)"/><text x="318" y="144" fill="var(--muted)" font-size="12">15–20 min</text>
+          <text x="20" y="184">Scale &amp; reliability</text>
+          <rect x="170" y="168" width="70" height="22" rx="4" fill="var(--gold)"/><text x="248" y="184" fill="var(--muted)" font-size="12">5–10 min</text>
+          <text x="20" y="224">Wrap-up</text>
+          <rect x="170" y="208" width="50" height="22" rx="4" fill="var(--accent-soft)"/><text x="228" y="224" fill="var(--muted)" font-size="12">~5 min</text>
+        </g>
+      </svg>
+      <figcaption>The middle two steps consume most of the interview; requirements and wrap-up are bookends.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Key vocabulary</h2>
+    <p>These terms recur throughout the course; get comfortable using them precisely.</p>
+    <ul>
+      <li><strong>Functional requirement</strong> — what the system does (main use cases, users of the system).</li>
+      <li><strong>Non-functional requirement (NFR)</strong> — constraints: scale (DAU/MAU), read-to-write ratio, latency, acceptable downtime / availability.</li>
+      <li><strong>In scope / out of scope</strong> — an explicit boundary; you cannot design all of Spotify in an hour.</li>
+      <li><strong>High-level design (HLD)</strong> — boxes for components and arrows showing how data flows.</li>
+      <li><strong>Single point of failure (SPOF)</strong> — a component whose failure takes the system down.</li>
+      <li><strong>Trade-off</strong> — every gain costs something; a senior answer names both sides.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Requirements board: functional, non-functional, scope" viewBox="0 0 520 240">
+        <title>Requirements board: functional, non-functional, scope</title>
+        <rect x="20" y="28" width="150" height="184" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="54" fill="var(--ink)" font-size="13" font-weight="bold">Functional</text>
+        <text x="36" y="80" fill="var(--ink)" font-size="11">upload songs</text>
+        <text x="36" y="100" fill="var(--ink)" font-size="11">search &amp; play</text>
+        <text x="36" y="120" fill="var(--ink)" font-size="11">playlists</text>
+        <text x="36" y="140" fill="var(--ink)" font-size="11">user profile</text>
+        <text x="36" y="160" fill="var(--ink)" font-size="11">health checks</text>
+        <rect x="186" y="28" width="150" height="184" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="202" y="54" fill="var(--ink)" font-size="13" font-weight="bold">Non-functional</text>
+        <text x="202" y="80" fill="var(--ink)" font-size="11">500k users</text>
+        <text x="202" y="100" fill="var(--ink)" font-size="11">read ≫ write</text>
+        <text x="202" y="120" fill="var(--ink)" font-size="11">latency targets</text>
+        <text x="202" y="140" fill="var(--ink)" font-size="11">availability</text>
+        <text x="202" y="160" fill="var(--ink)" font-size="11">40M songs</text>
+        <rect x="352" y="28" width="148" height="184" rx="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/>
+        <text x="368" y="54" fill="var(--ink)" font-size="13" font-weight="bold">Scope</text>
+        <text x="368" y="80" fill="var(--ink)" font-size="11">IN: streaming</text>
+        <text x="368" y="100" fill="var(--ink)" font-size="11">IN: playlists</text>
+        <text x="368" y="120" fill="var(--ink)" font-size="11">OUT: payments</text>
+        <text x="368" y="140" fill="var(--ink)" font-size="11">OUT: social feed</text>
+        <text x="368" y="160" fill="var(--ink)" font-size="11">OUT: recommendations</text>
+      </svg>
+      <figcaption>A requirements board: what it does, what constrains it, and what you will not build.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>5. Say the plan out loud</h2>
+    <p>A strong opening sentence before you draw anything: <em>"Let me clarify requirements first, then I'll sketch a high-level design, define the API and data model, and finish with scale and failure modes. Does that structure work for you?"</em> This signals structure and time management in ten seconds, and lets the interviewer redirect you if they want a different focus.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Opening script for the interview" viewBox="0 0 520 240">
+        <title>Opening script for the interview</title>
+        <rect x="20" y="30" width="480" height="64" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="56" fill="var(--ink)" font-size="13">“Let me clarify requirements first, then sketch the</text>
+        <text x="36" y="76" fill="var(--ink)" font-size="13">high-level design, API and data model, and scale.”</text>
+        <rect x="20" y="114" width="480" height="44" rx="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/>
+        <text x="36" y="141" fill="var(--ink)" font-size="13">“Does that structure work for you, or do you want to focus somewhere else?”</text>
+        <path d="M120 186 q40 -22 80 0 t80 0 t80 0 t80 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="120" y="218" fill="var(--muted)" font-size="12">steady pace · short sentences · check in after each block</text>
+      </svg>
+      <figcaption>Your first ten seconds set the tone: state the plan, ask for alignment, then execute it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Why is 60 minutes more common than 45 for this type of interview, and what is the goal of using a framework?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Name the five steps in order and the recommended time for each.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Which steps can be swapped in order, and what does the speaker personally prefer?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Define functional requirement, non-functional requirement and scope, and give an example of each from the Spotify requirements later in the course.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Write the "opening script" you would say in the first ten seconds of an interview, and explain what it demonstrates.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>The interviewer says: "Design a ride-sharing app like Uber." Write your 60-minute plan: which requirements you'd clarify, what you'd design first, and where you'd spend the scale/failure time. Keep it to a short agenda the interviewer could agree with.</p>
+      <ul class="checklist">
+        <li>A time budget is stated for each step.</li>
+        <li>Functional and non-functional requirement examples are specific to ride-sharing (e.g. matching latency, location updates).</li>
+        <li>You propose checking in with the interviewer at least at two points.</li>
+        <li>You say what you'd explicitly leave out of scope.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9 · LSM Trees &amp; SSTables (Write-Optimized) — System Design Knowledge</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Knowledge · Lesson 9 of 14</p>
+    <h1>LSM Trees &amp; SSTables (Write-Optimized)</h1>
+    <p class="lede">How Cassandra-style storage keeps fast writes while still supporting sorted range queries.</p>
+    <ul class="meta-pills">
+      <li>~10 min</li>
+      <li>Topic: storage engines</li>
+      <li>Source: YouTube video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Memtable + WAL</h2>
+    <p>Writes go into a sorted in-memory tree (memtable) and an append-only write-ahead log. The WAL exists for crash recovery: replay it to rebuild state.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Memtable + write-ahead log" viewBox="0 0 520 240">
+        <title>Memtable + write-ahead log</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Memtable + write-ahead log</text>
+      </svg>
+      <figcaption>Memory for speed, log for recovery.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Flush &amp; compaction</h2>
+    <p>When the memtable fills, flush it to disk as an immutable SSTable (sorted string table). A background job merge-sorts SSTables, keeping the newest values by timestamp — that's compaction.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Flush → SSTable → compaction" viewBox="0 0 520 240">
+        <title>Flush → SSTable → compaction</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Flush → SSTable → compaction</text>
+      </svg>
+      <figcaption>Sorted files merged in the background.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Trade-offs</h2>
+    <p>Fast writes, slower reads (may check many files for old keys), good range queries, but more space. Used underneath Cassandra.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Write-optimized" viewBox="0 0 520 240">
+        <title>Write-optimized</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Write-optimized</text>
+      </svg>
+      <figcaption>Fast writes, slower reads.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Cassandra uses LSM" viewBox="0 0 520 240">
+        <title>Cassandra uses LSM</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Cassandra uses LSM</text>
+      </svg>
+      <figcaption>Real-world anchor.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> What is a memtable and where does it live?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Why write a write-ahead log if it adds work?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> What happens when the memtable fills?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> What is compaction?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Name the LSM trade-offs and a real DB that uses it.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Argue for LSM vs B-tree for a write-heavy event ingestion service and justify with the write path.</p>
+      <ul class="checklist">
+        <li>Memtable/WAL/flush described.</li>
+        <li>Trade-off named.</li>
+        <li>Cassandra or equivalent cited.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview / Foundational Concepts”</em>
+    (<a href="https://www.youtube.com/watch?v=ViFC4lhO55c" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

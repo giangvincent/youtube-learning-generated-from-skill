@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3 · Baseline Architecture &amp; Load Balancing — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 3 of 14</p>
+    <h1>Baseline Architecture &amp; Load Balancing</h1>
+    <p class="lede">Start from the simplest “junior-level” system — a client-rendered frontend, one backend monolith, Postgres and blob storage — then apply the first scaling move: a load balancer in front of stateless instances.</p>
+    <ul class="meta-pills">
+      <li>~18 min</li>
+      <li>Topic: high-level design &amp; scaling</li>
+      <li>Key idea: horizontal scale of stateless services</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The baseline (“everyone can design this”)</h2>
+    <p>The speaker first sketches the most basic architecture. It is intentionally simple — the point is to have a working starting point you can then scale piece by piece.</p>
+
+    <pre class="diagram">[ Browser: modern JS framework, client-side render ]
+        |  REST / HTTPS
+        v
+[ Backend monolith: Node.js + REST API ]  ---&gt;  [ Blob / static storage: product images ]
+        |
+        v
+[ Postgres database ]</pre>
+
+    <ul>
+      <li><strong>Frontend:</strong> a modern JavaScript framework so components are reusable and the UI is reactive. The baseline is <strong>client-side rendered (CSR)</strong>: the browser downloads the JavaScript and HTML, renders the app, and only then calls the backend.</li>
+      <li><strong>Backend:</strong> a single <strong>monolith</strong> — the example uses <strong>Node.js</strong> with a <strong>REST API</strong>. In the simplest setup the frontend and backend live on the same instance.</li>
+      <li><strong>Static / blob storage:</strong> for assets, most importantly product images.</li>
+      <li><strong>Database:</strong> <strong>Postgres</strong>, chosen because products, brands, SKUs and reviews have many relationships. The speaker notes you could choose another database; the pragmatic advice is to use the one you know best, and you can add or switch storage types as scale demands.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. First scaling move: load balance the backend</h2>
+    <p>Once traffic grows, the simplest and most cost-effective optimization is to put a <strong>load balancer</strong> in front of several backend instances. The load balancer distributes incoming requests across them.</p>
+
+    <pre class="diagram">                          +--&gt; [ backend instance 1 ]
+[ users ] -&gt; [ Load Balancer ] --+--&gt; [ backend instance 2 ]
+                          +--&gt; [ backend instance 3 ]
+                          (add / remove instances with load)</pre>
+
+    <p>This is ideal for <strong>variable traffic</strong> — and the requirements already established big peaks (Black Friday, Prime Day). You add instances when traffic rises and remove them when it falls, so you only pay for what you use.</p>
+
+    <h3>Why not just buy a bigger server (vertical scaling)?</h3>
+    <table>
+      <thead><tr><th>Horizontal scale + load balancer</th><th>Vertical scale (one bigger server)</th></tr></thead>
+      <tbody>
+        <tr><td>Add many small instances; distribute load</td><td>Upgrade to a larger, more powerful machine</td></tr>
+        <tr><td>Elastic: scale out at peaks, scale in afterward</td><td>Pay for peak capacity all the time</td></tr>
+        <tr><td>Cost-efficient; little waste at normal load</td><td>Mostly underutilized except during spikes</td></tr>
+        <tr><td>Flexible; instances are easy to add/remove</td><td>Inflexible; hard to resize or “shut down” excess</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>3. The prerequisite: stateless instances</h2>
+    <p>Load balancing across interchangeable instances only works if every instance is <strong>stateless</strong>: any instance must be able to independently generate a correct answer for any request.</p>
+    <ul>
+      <li>No required session or user state may live on the instance's local disk or memory.</li>
+      <li>All data needed to answer a request lives in shared services — the database, cache, or object storage.</li>
+      <li>If a user's next request lands on a different instance, it must behave identically.</li>
+    </ul>
+    <div class="callout">
+      <p class="callout-title">Why this matters</p>
+      <p>Statelessness is what lets the load balancer freely distribute requests and lets the autoscaler add or kill instances without breaking users. Stateful instances would force “sticky sessions” and make scaling and failover much harder.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Load-balancing algorithms</h2>
+    <p>The load balancer needs a distribution strategy. The speaker mentions several; naming <strong>round robin</strong> or <strong>least connections</strong> is a safe, concrete answer:</p>
+    <ul>
+      <li><strong>Round robin:</strong> hand requests to instances in order — first, second, third, then back to the first.</li>
+      <li><strong>Least connections:</strong> send the next request to the instance currently handling the fewest connections / least load.</li>
+      <li><strong>Load-aware:</strong> distribute based on instance health and metrics such as CPU or memory.</li>
+    </ul>
+    <p>You do not need to implement these — you need to explain that the load balancer continuously checks instance health and spreads load so no single instance is overwhelmed.</p>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Describe the “junior-level” baseline architecture: frontend rendering style, backend/runtime/API, database, and asset storage.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> What does it mean that the baseline application is client-side rendered? What does the browser have to download before it can call the backend?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> What is the first scaling optimization, and why does the speaker prefer it over vertical scaling (a bigger server)?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> What does it mean for backend instances to be stateless, and why is statelessness required for load balancing and elastic scaling?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Name at least two load-balancing algorithms or strategies the speaker mentions.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Draw (in words or ASCII) the architecture after the first scaling step: users, load balancer, multiple stateless backend instances, blob storage and Postgres. Then explain how it handles a traffic peak and why removing instances afterward is cost-efficient. State explicitly what “stateless” requires of where data lives, and name one load-balancing algorithm you would choose and why.</p>
+      <ul class="checklist">
+        <li>Shows the load balancer in front of 2+ backend instances.</li>
+        <li>Explains horizontal vs vertical scaling and cost/elasticity.</li>
+        <li>Defines statelessness and that all data lives in shared DB/storage/cache.</li>
+        <li>Names an LB algorithm (round robin or least connections) with a reason.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

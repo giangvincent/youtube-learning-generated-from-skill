@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11 · Booking.com (3): Double Booking, Isolation &amp; Scaling — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 11 of 14</p>
+    <h1>Booking.com (3): Double Booking, Isolation &amp; Scaling</h1>
+    <p class="lede">The heart of the problem: read committed is unsafe for bookings, serializable is simple but blocks, and SELECT … FOR UPDATE is the middle ground. Then sharding, caching, Elasticsearch with CDC, replicas and geo-routing.</p>
+    <ul class="meta-pills">
+      <li>~18 min</li>
+      <li>Case study: hotel reservations</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Two concurrency scenarios</h2>
+    <ul>
+      <li><strong>Same user books twice</strong> (double click / retry): solved with a client-generated <code>reservation_id</code> (UUID). The second request hits a duplicate key error, and you return the existing reservation.</li>
+      <li><strong>Two different users book the last room type</strong>: the hard one. Both read <code>total_reserved = 99</code> against <code>total_inventory = 100</code>, both see one room available, both pass the check, both write: double booking.</li>
+    </ul>
+    <p>Why? Under <strong>read committed</strong> (the SQL default) you only see data after other transactions commit, but there is a <em>gap</em> between your read (check availability) and your write (book). Two transactions can fit in that gap.</p>
+  </section>
+
+  <section>
+    <h2>2. Solution A: serializable isolation</h2>
+    <p>Set the isolation level to <strong>serializable</strong> at the start of the transaction. Transactions behave as if executed one by one.</p>
+    <ul>
+      <li><strong>Pros:</strong> simple to implement; fine for low TPS (transactions don't block each other much at low volume).</li>
+      <li><strong>Cons:</strong> transactions block each other, so it does not scale to high TPS; potential deadlocks when locking multiple resources in different orders.</li>
+      <li><strong>Mitigations:</strong> lock timeouts to avoid indefinite waits, and keep transactions short.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Solution B (better): read committed + SELECT … FOR UPDATE</h2>
+    <p>Keep the default isolation level and add <strong>row-level locking</strong> with <code>SELECT … FOR UPDATE</code>. The inventory rows are locked while you check and book them, so other users wait their turn for <em>those rows only</em>:</p>
+    <pre class="diagram">BEGIN;
+SELECT total_inventory, total_reserved
+  FROM room_type_inventory
+ WHERE hotel_id = :h AND room_type_id = :rt
+   AND date BETWEEN :in AND :out
+   FOR UPDATE;                 -- locks these rows
+-- if reserved + 1 &lt;= inventory (× overbook factor): UPDATE ...; INSERT reservation
+COMMIT;</pre>
+    <ul>
+      <li>Two transactions locking the same row run one after the other.</li>
+      <li>Transactions touching <em>other</em> rows run in parallel (unlike serializable).</li>
+      <li>Prevents the race by serializing access to specific rows.</li>
+    </ul>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Read committed + FOR UPDATE serializes only the hot row" viewBox="0 0 520 240">
+        <title>Read committed + FOR UPDATE serializes only the hot row</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="30" width="110" height="40" rx="8" fill="var(--accent)"/><text x="40" y="55" fill="#fff">txn A</text>
+          <rect x="20" y="150" width="110" height="40" rx="8" fill="var(--gold)"/><text x="40" y="175" fill="#0b1220">txn B</text>
+          <rect x="210" y="30" width="130" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="222" y="55" fill="var(--ink)">row 23–27 🔒</text>
+          <rect x="210" y="150" width="130" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="222" y="175" fill="var(--ink)">waits for A</text>
+          <path d="M130 50h80" stroke="var(--ink)" stroke-width="2"/><polygon points="210,50 200,45 200,55" fill="var(--ink)"/>
+          <path d="M130 170h80" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/><polygon points="210,170 200,165 200,175" fill="var(--ink)"/>
+          <rect x="380" y="82" width="120" height="56" rx="8" fill="var(--good-soft)" stroke="var(--good)"/>
+          <text x="392" y="106" fill="var(--ink)">other rows</text>
+          <text x="392" y="124" fill="var(--ink)">stay parallel</text>
+        </g>
+      </svg>
+      <figcaption>FOR UPDATE locks only the inventory rows being booked; unrelated transactions keep running in parallel.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Sharding the reservation database</h2>
+    <p>At 1,000 QPS you will eventually shard. The key decision is the <strong>shard key</strong>. The speaker proposes <strong>hotel_id</strong>: most queries filter by hotel first (location match, then room types), so all data for a hotel stays on one shard, joins stay local and transactions stay local.</p>
+    <ul>
+      <li><strong>Modulo sharding</strong>: <code>shard = hash(hotel_id) % N</code>. Simple; works when N rarely changes. 1,000 QPS across 16 shards ≈ 62 reads and ~1 write per second per shard.</li>
+      <li><strong>Problem:</strong> adding shard 17 reshuffles nearly all keys.</li>
+      <li><strong>Consistent hashing</strong>: only ~1/17 of the data moves when adding the 17th shard. Use it if shard count will grow.</li>
+    </ul>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Modulo vs consistent hashing: data moved when adding a shard" viewBox="0 0 520 240">
+        <title>Modulo vs consistent hashing: data moved when adding a shard</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Fraction of keys remapped when going 16 → 17 shards</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="70">modulo</text>
+          <rect x="150" y="54" width="340" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="120">consistent</text>
+          <rect x="150" y="104" width="20" height="20" rx="4" fill="var(--accent)"/>
+          <text x="180" y="120" fill="var(--muted)" font-size="12">≈ 1/17 of keys move</text>
+          <text x="20" y="180" fill="var(--muted)" font-size="12">Hash ring: servers and keys sit on a circle; a key goes to the next server clockwise.</text>
+          <circle cx="150" cy="214" r="18" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <circle cx="300" cy="214" r="18" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <circle cx="420" cy="214" r="18" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <circle cx="440" cy="196" r="4" fill="var(--gold)"/>
+          <text x="330" y="240" fill="var(--muted)" font-size="11">key → next node clockwise</text>
+        </g>
+      </svg>
+      <figcaption>Modulo reshuffles almost everything on resize; consistent hashing moves only a slice.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>5. Caching hotel inventory</h2>
+    <p>Cache hot inventory in <strong>Redis</strong> (or Memcached): key = <code>hotel_id : room_type_id : date</code>, value = available inventory + total reserved, with a TTL of about <strong>5 minutes</strong>. The overbooking rate is a fixed number applied at computation time, not stored in the cache.</p>
+    <ol>
+      <li>User searches → check Redis.</li>
+      <li><strong>Cache hit (TTL valid)</strong> → show inventory immediately.</li>
+      <li><strong>Cache miss or expired</strong> → read the database, repopulate the cache, then show.</li>
+      <li>User books → validate against the <strong>database</strong> (never the cache) and write the booking.</li>
+      <li>Booking succeeds → <strong>invalidate</strong> the affected cache keys so the next search is up to date.</li>
+    </ol>
+    <div class="callout callout--warn">
+      <p class="callout-title">Cache for reads, database for truth</p>
+      <p>The cache only accelerates the availability <em>display</em>. The final decision to book is always made against PostgreSQL, which is why a stale cache can never cause a double booking.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Elasticsearch: why, and how to keep it in sync</h2>
+    <p>Elasticsearch is a search and analytics engine, not a transactional database. SQL is great at "give me row ID = 123" or "insert this"; Elasticsearch is great at complex filters across millions of documents, ranked by relevance.</p>
+    <h3>Why not LIKE on SQL?</h3>
+    <ul>
+      <li><code>LIKE '%text%'</code> forces a full table scan; indexes don't help.</li>
+      <li>No relevance ranking.</li>
+      <li>No typo tolerance (missing an "s" in Paris → no results).</li>
+      <li>Poor geo-distance calculations, expensive aggregations.</li>
+    </ul>
+    <h3>What Elasticsearch adds</h3>
+    <ul>
+      <li>Full-text search with tokenization and relevance ranking.</li>
+      <li>Fuzzy matching (edit distance) for typos.</li>
+      <li>Geo queries ("within 5 km of these coordinates").</li>
+      <li>Fast multi-filter search (price range, stars, amenities…).</li>
+    </ul>
+    <p>It stores a <em>denormalized</em> copy of data: hotel, nested location, nested room types, amenities… all in one JSON-like document, no joins.</p>
+    <h3>Keeping it consistent: CDC</h3>
+    <p>PostgreSQL stays the <strong>single source of truth</strong>. Use <strong>Change Data Capture</strong>: PostgreSQL writes to its write-ahead log (WAL) → <strong>Debezium</strong> reads it → publishes to <strong>Kafka</strong> topics (one per table) → an <strong>Elasticsearch consumer</strong> updates the index. The result is eventual consistency, plus crash recovery since the log is durable.</p>
+  </section>
+
+  <section>
+    <h2>7. Replication, load balancing &amp; regions</h2>
+    <ul>
+      <li><strong>Primary + read replicas</strong> in different availability zones. Reads go to the closest replica; writes go to the primary.</li>
+      <li><strong>Read-your-writes routing:</strong> if the user just wrote, read from the primary (replicas may lag); otherwise read from a replica.</li>
+      <li><strong>Geo-latency load balancing:</strong> most users search hotels near them, so route to the closest region.</li>
+      <li><strong>Regional replicas</strong> of the database, Redis caches and Elasticsearch per region, but <strong>one primary shard</strong> for writes: TPS is low (17), so a single writer avoids cross-region conflict management.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Consistency vocabulary" viewBox="0 0 520 240">
+        <title>Consistency vocabulary</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="46" font-weight="bold">read committed</text>
+          <text x="34" y="66" fill="var(--muted)">default; gap between read and write</text>
+          <rect x="270" y="24" width="230" height="56" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="46" font-weight="bold">serializable</text>
+          <text x="284" y="66" fill="var(--muted)">as if one at a time; blocks</text>
+          <rect x="20" y="100" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="122" font-weight="bold">SELECT … FOR UPDATE</text>
+          <text x="34" y="142" fill="var(--muted)">locks specific rows</text>
+          <rect x="270" y="100" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="122" font-weight="bold">deadlock</text>
+          <text x="284" y="142" fill="var(--muted)">two locks in opposite order</text>
+          <rect x="20" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="198" font-weight="bold">read replica</text>
+          <text x="34" y="218" fill="var(--muted)">may lag behind primary</text>
+          <rect x="270" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="198" font-weight="bold">CDC</text>
+          <text x="284" y="218" fill="var(--muted)">WAL → Debezium → Kafka → ES</text>
+        </g>
+      </svg>
+      <figcaption>The consistency vocabulary of the concurrency and scaling sections.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>8. How to argue this in the interview</h2>
+    <p>Name the race, show the interleaving, then compare at least two fixes with their costs: serializable (simple, doesn't scale, deadlocks) vs FOR UPDATE (scales better, more code, still lock contention on hot rows). Finish with the row that matters: "the final booking always revalidates against the primary database".</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Race, fix, cost pattern" viewBox="0 0 520 240">
+        <title>Race, fix, cost pattern</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">“Two users read 99/100 and both write: race. Fix A:</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">serializable. Fix B: FOR UPDATE on the rows. Cost of each…”</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--gold)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">describe the race · show the interleaving · compare fixes · state the cost</text>
+      </svg>
+      <figcaption>Interview answer shape for every concurrency problem.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Explain exactly why read committed allows a double booking, with the interleaving of two transactions.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Compare serializable isolation with read committed + SELECT FOR UPDATE: pros, cons and when each is right.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Why shard by hotel_id, and what is the difference between modulo sharding and consistent hashing when adding a shard?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Describe the cache key/value/TTL and the cache flow from search to booking to invalidation.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Why use Elasticsearch instead of SQL LIKE, and how does CDC keep it in sync? Name every component in the pipeline.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>6.</strong> What read-your-writes routing rule does the speaker suggest with replicas, and why keep a single primary shard across regions?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="6" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Take an e-commerce "flash sale" (10,000 items, thousands buying at once). Write the double-sale analysis, two fixes with costs, the sharding choice with reasoning, a cache strategy with TTL and invalidation, and how you'd keep a search index in sync.</p>
+      <ul class="checklist">
+        <li>The race is described as an interleaving of two transactions.</li>
+        <li>Two isolation/locking fixes are compared with trade-offs.</li>
+        <li>The shard key is justified by query patterns.</li>
+        <li>Cache TTL and invalidation are explicit; the DB stays the source of truth.</li>
+        <li>The index-sync mechanism is named end-to-end.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

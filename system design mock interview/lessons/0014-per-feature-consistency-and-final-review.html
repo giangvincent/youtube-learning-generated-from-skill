@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 14 · Per-Feature Consistency &amp; Final Architecture Review — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 14 of 14</p>
+    <h1>Per-Feature Consistency &amp; Final Architecture Review</h1>
+    <p class="lede">The senior move is to stop choosing consistency or availability for the whole system and instead decide per feature. Then review the end-to-end architecture you built across the interview and state the trade-offs and future work.</p>
+    <ul class="meta-pills">
+      <li>~20 min</li>
+      <li>Topics: strong vs eventual consistency · full-system recap · wrap-up</li>
+      <li>Capstone lesson</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Consistency is a per-feature decision</h2>
+    <p>Throughout the interview the theme was consistency versus availability under CAP. The closing insight is that you should not apply one consistency model to the entire system. Different features have different tolerance for stale data, so evaluate them separately.</p>
+    <table>
+      <thead><tr><th>Feature / data</th><th>Consistency need</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Inventory / stock quantity</td><td><strong>Strong consistency</strong></td><td>When adding to cart and buying, the system must not sell more units than exist (oversell). Quantity checks and deductions must be immediately correct.</td></tr>
+        <tr><td>Orders / payments</td><td><strong>Strong consistency</strong></td><td>Transactions and order state must be accurate and durable; no lost or duplicated purchases.</td></tr>
+        <tr><td>Product info, images, description</td><td>Eventual / relaxed</td><td>Shoppers tolerate a short delay before a merchant's edit appears; availability and speed matter more.</td></tr>
+        <tr><td>Search index / autocomplete</td><td>Eventual</td><td>Elasticsearch is updated asynchronously via events; new products appear after an indexing lag (lesson 11).</td></tr>
+        <tr><td>CDN / Redis cached responses</td><td>Eventual (TTL/invalidation)</td><td>Cached pages and query results are stale until TTL expiry or active invalidation (lesson 5).</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <p class="callout-title">The senior framing</p>
+      <p>“For this feature we choose strong consistency because overselling/payment errors are unacceptable; for catalog content we choose availability and eventual consistency because a short staleness window is harmless and faster.” This per-feature reasoning is more convincing than a blanket “we use eventual consistency everywhere.”</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. End-to-end architecture recap</h2>
+    <p>Starting from the junior monolith, the design evolved through every layer below. Trace a product-page request through the final picture:</p>
+    <pre class="diagram">browser / mobile
+   |  static HTML, JS, images from CDN (pre-rendered / ISR)
+   v
+load balancer -&gt; stateless backend / SSR (Next.js) / BFF
+   |                         |
+   |              API gateway: JWT, TLS, rate limit (429), VPC
+   v                         v
+Redis cache  -&gt;  microservices: product, pricing, inventory, search, ...
+                   |              |              |
+              primary DB + replicas        Elasticsearch (event-indexed)
+              (Postgres / polyglot stores)
+   events stream (Kafka-like): product-created, media-ready, indexer, ...</pre>
+    <ol>
+      <li><strong>Edge &amp; frontend:</strong> CDN for assets and pre-rendered/ISR pages; client hydration; SSE for live price; SSR where needed.</li>
+      <li><strong>Entry:</strong> load balancer across stateless instances; API gateway handling auth, TLS, caching and rate limiting into a private VPC; least-privilege firewalls.</li>
+      <li><strong>Services:</strong> independently deployable microservices (product, pricing, inventory, search) with their own datastores; BFF aggregation for web/mobile; event-driven communication.</li>
+      <li><strong>Data:</strong> Postgres primary plus read replicas and indexes; Redis cache; blob storage; Elasticsearch fed by async indexers; sharding/consistent hashing only if data volume truly requires it.</li>
+      <li><strong>Scale &amp; operations:</strong> containers + registry + ECS/Kubernetes; infrastructure as code; micro-frontends and vertical full-stack teams; active-passive DR only for critical services.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>3. Review, trade-offs and future work</h2>
+    <p>The final phase of the interview is an architecture review: restate the main trade-offs and name what you would do next. Examples of honest “future work”:</p>
+    <ul>
+      <li>Sharding / consistent hashing if catalog or write volume outgrows a single well-tuned primary.</li>
+      <li>Multi-region active-active or broader DR only if availability requirements justify the doubled cost and complexity.</li>
+      <li>Deeper infrastructure-as-code, CI/CD and observability across hundreds of services.</li>
+      <li>Cart, checkout/orders, sorting/facets and richer filters — explicitly parked at the start.</li>
+    </ul>
+    <p>The meta-lesson of the mock interview: <strong>you lead</strong> — clarify scope and NFRs, move quickly to a high-level design, define APIs and data, scale each bottleneck, present the consistency/availability trade-offs, and coordinate deep dives with the interviewer. The speaker recommends watching the interview once or twice and practicing the structure out loud.</p>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Why should consistency and availability be decided per feature rather than once for the whole system?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Which parts require strong consistency, and what concrete failure (e.g. overselling) does that prevent?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Which parts safely tolerate eventual consistency, and what makes the staleness acceptable there?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Trace a product-page request through the final architecture: where is content served from, what does the request pass through, and which data stores/caches/services are involved?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="5"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Name at least three components/trade-offs from the full-system recap and two legitimate “future work” items, plus the meta-skill the interview rewards.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="4"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task — capstone architecture review</h3>
+      <p>Close the mock interview as the candidate. Deliver a concise final review of the Amazon catalog/product design: summarize the evolution from the monolith through CDN/caching, load balancing and replication, API/data model, pagination, sharding awareness, SSR/ISR, microservices + gateway/security, Elasticsearch autocomplete, containers/BFF/events, micro-frontends and IaC/DR. Then state the key trade-offs — especially per-feature strong vs eventual consistency — and list the future scaling work you would prioritize and why. Keep it structured as if speaking to the interviewer.</p>
+      <ul class="checklist">
+        <li>Covers the major layers and their purpose, in a coherent request/data flow.</li>
+        <li>States per-feature consistency: strong for inventory/orders, eventual for catalog/search/cache, with reasons.</li>
+        <li>Acknowledges costs/trade-offs: CAP, cache TTL, pagination, microservice tax, DR expense, sharding complexity.</li>
+        <li>Lists sensible future work and demonstrates interview leadership and clear scope management.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="12"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

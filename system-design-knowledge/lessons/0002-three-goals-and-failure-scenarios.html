@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 · Reliability, Scalability &amp; Failure Scenarios — System Design Knowledge</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Knowledge · Lesson 2 of 14</p>
+    <h1>Reliability, Scalability &amp; Failure Scenarios</h1>
+    <p class="lede">The three properties a system is judged on, and why most interview follow-ups are about failure.</p>
+    <ul class="meta-pills">
+      <li>~8 min</li>
+      <li>Topic: goals</li>
+      <li>Source: YouTube video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The three goals</h2>
+    <p><strong>Reliable</strong>: keeps working when things go wrong. <strong>Scalable</strong>: keeps running as users grow to millions. <strong>Maintainable</strong>: easy for new engineers and AI agents to onboard and to add features.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Reliable · Scalable · Maintainable" viewBox="0 0 520 240">
+        <title>Reliable · Scalable · Maintainable</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Reliable · Scalable · Maintainable</text>
+      </svg>
+      <figcaption>The three goals from Kleppmann's framing.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. The bulk of interviews is failure scenarios</h2>
+    <p>You draw the diagram, then get asked: what if something fails? what alternative designs exist? how does this actually work? At scale, thousands of processes and millions of data points mean things go wrong.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Draw → probe failure → explain" viewBox="0 0 520 240">
+        <title>Draw → probe failure → explain</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Draw → probe failure → explain</text>
+      </svg>
+      <figcaption>The typical interview rhythm.</figcaption>
+    </figure><figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Safety guards" viewBox="0 0 520 240">
+        <title>Safety guards</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Safety guards</text>
+      </svg>
+      <figcaption>Failures need mitigations, not panic.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. What it boils down to</h2>
+    <p>Interview questions reduce to explaining a cache, Kafka, a message broker, a database or an app server — and then handling the failure scenario around it.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Explain the component, then the failure" viewBox="0 0 520 240">
+        <title>Explain the component, then the failure</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Explain the component, then the failure</text>
+      </svg>
+      <figcaption>Know both the what and the what-if.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Define reliability, scalability and maintainability in one line each.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> What three kinds of follow-up questions come after you draw the diagram?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Why do failure scenarios matter more at scale?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> What does 'safety guards around components' mean?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Why does the video say system design looks scary but boils down to simple concepts?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Pick a system you know. State which of the three goals is most at risk and one failure scenario an interviewer would probe.</p>
+      <ul class="checklist">
+        <li>All three goals defined.</li>
+        <li>One failure scenario named.</li>
+        <li>Goal at risk identified.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview / Foundational Concepts”</em>
+    (<a href="https://www.youtube.com/watch?v=ViFC4lhO55c" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

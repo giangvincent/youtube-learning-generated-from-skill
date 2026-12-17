@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7 · Spotify (3): API &amp; Database Schema — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 7 of 14</p>
+    <h1>Spotify (3): API &amp; Database Schema</h1>
+    <p class="lede">Search, discovery, content access, user actions and the relational schema behind them: users, playlists, playlist items, songs, artists and their join tables.</p>
+    <ul class="meta-pills">
+      <li>~16 min</li>
+      <li>Case study: music streaming</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Search &amp; discovery endpoints</h2>
+    <pre class="diagram">GET /search?q=luxury&amp;type=song&amp;limit=20&amp;offset=0
+GET /songs/trending?genre=pop&amp;limit=20
+GET /artists/{id}/songs?limit=20</pre>
+    <ul>
+      <li><strong>Search</strong> takes the query, an optional content type, a default limit (e.g. 20) and an offset for pagination.</li>
+      <li><strong>Trending songs</strong> optionally filtered by genre or other attributes.</li>
+      <li><strong>Songs by artist</strong> for browsing one artist's catalog.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Content access</h2>
+    <pre class="diagram">GET /songs/{id}                 -&gt; all metadata + streaming URL
+GET /songs/{id}/stream          -&gt; direct streaming alternative
+GET /playlists/{id}            -&gt; playlist details
+GET /playlists/{id}?include=songs -&gt; with its songs</pre>
+    <p>The metadata endpoint is the one used in the play flow from the previous lesson. The direct <code>/stream</code> endpoint is an alternative to signed URLs.</p>
+  </section>
+
+  <section>
+    <h2>3. User actions</h2>
+    <pre class="diagram">POST /playlists                 { "name": "...", "public": true }
+PUT  /playlists/{id}/songs      { "song_ids": [...], "position": 5 }
+DELETE /playlists/{id}/songs/{song_id}
+POST /songs/{id}/like           (favorite / unfavorite)</pre>
+    <p>When adding to a playlist you send the new song IDs <em>and</em> the position (if 5 songs exist, you add at position 6). Likes maintain favorites in the database. Following an artist is <code>POST /users/me/follow</code> with the artist ID.</p>
+  </section>
+
+  <section>
+    <h2>4. Managing the current user</h2>
+    <pre class="diagram">GET /users/me/playlists?limit=20&amp;offset=0
+GET /users/me/likes?limit=50&amp;offset=0</pre>
+    <p>Note the plural resource names and pagination parameters — consistent with REST conventions, which is exactly the sort of detail worth mentioning out loud.</p>
+  </section>
+
+  <section>
+    <h2>5. Database schema</h2>
+    <table>
+      <thead><tr><th>Table</th><th>Key columns</th><th>Relationship</th></tr></thead>
+      <tbody>
+        <tr><td><strong>users</strong></td><td>user_id (PK), email, password_hash, created_at, last_login, subscription_type, country</td><td>1:N → playlists.owner_id</td></tr>
+        <tr><td><strong>playlists</strong></td><td>playlist_id (PK), owner_id (FK users), name, created_at</td><td>1:N → playlist_items</td></tr>
+        <tr><td><strong>playlist_items</strong></td><td>playlist_id (FK), song_id (FK), position, added_at</td><td>Join table playlist ↔ song</td></tr>
+        <tr><td><strong>songs</strong></td><td>song_id (PK), title, duration, file_url, …</td><td>Referenced by join tables</td></tr>
+        <tr><td><strong>artists</strong></td><td>artist_id (PK), name, country</td><td>Separate from users</td></tr>
+        <tr><td><strong>artist_songs</strong></td><td>artist_id (FK), song_id (FK)</td><td>Join table artist ↔ song</td></tr>
+      </tbody>
+    </table>
+    <h3>Why SQL</h3>
+    <p>Because the system needs many <strong>joins</strong>: playlists↔songs, songs↔artists, and eventually "all songs by artists a user follows". SQL also supports complex queries and indexes that make search fast.</p>
+    <h3>Indexes</h3>
+    <ul>
+      <li>Index <code>songs.title</code> and <code>artists.name</code> for fast search (partial matches).</li>
+      <li>Index <code>playlist_items.(playlist_id, song_id)</code> to fetch a playlist's songs or find which playlists contain a song.</li>
+    </ul>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Relational schema of the music platform" viewBox="0 0 520 240">
+        <title>Relational schema of the music platform</title>
+        <g font-size="11" fill="var(--ink)">
+          <rect x="16" y="30" width="130" height="52" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="28" y="50" font-weight="bold">users</text>
+          <text x="28" y="68" fill="var(--muted)">user_id PK</text>
+          <rect x="184" y="30" width="140" height="52" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="196" y="50" font-weight="bold">playlists</text>
+          <text x="196" y="68" fill="var(--muted)">owner_id FK</text>
+          <rect x="362" y="30" width="144" height="52" rx="6" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="374" y="50" font-weight="bold">playlist_items</text>
+          <text x="374" y="68" fill="var(--muted)">playlist_id · song_id</text>
+          <rect x="184" y="140" width="140" height="52" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="196" y="160" font-weight="bold">songs</text>
+          <text x="196" y="178" fill="var(--muted)">song_id PK</text>
+          <rect x="16" y="140" width="130" height="52" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="28" y="160" font-weight="bold">artists</text>
+          <text x="28" y="178" fill="var(--muted)">artist_id PK</text>
+          <rect x="362" y="140" width="144" height="52" rx="6" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="374" y="160" font-weight="bold">artist_songs</text>
+          <text x="374" y="178" fill="var(--muted)">artist_id · song_id</text>
+          <path d="M146 56h38" stroke="var(--ink)" stroke-width="2"/><polygon points="184,56 174,51 174,61" fill="var(--ink)"/>
+          <path d="M324 56h38" stroke="var(--ink)" stroke-width="2"/><polygon points="362,56 352,51 352,61" fill="var(--ink)"/>
+          <path d="M254 82v58" stroke="var(--ink)" stroke-width="2"/><polygon points="254,140 249,130 259,130" fill="var(--ink)"/>
+          <path d="M146 166h38" stroke="var(--ink)" stroke-width="2"/><polygon points="184,166 174,161 174,171" fill="var(--ink)"/>
+          <path d="M324 166h38" stroke="var(--ink)" stroke-width="2"/><polygon points="362,166 352,161 352,171" fill="var(--ink)"/>
+        </g>
+      </svg>
+      <figcaption>Two join tables link playlists/songs and artists/songs; users own playlists.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>6. Schema design checklist</h2>
+    <p>A schema answer is strong when it covers: entities, PK/FK, the join table that models many-to-many, cardinality labels (1:N, N:M), which columns get indexed and why, and the constraint (unique) that makes a business rule unbreakable. The playlist position column is a good example: it makes ordering a property of the data, not of the query.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Read cost saved by key indexes" viewBox="0 0 520 240">
+        <title>Read cost saved by key indexes</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Rows scanned for “find song by title” (relative)</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="70">no index</text>
+          <rect x="140" y="54" width="340" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="110">index on title</text>
+          <rect x="140" y="94" width="18" height="20" rx="4" fill="var(--accent)"/>
+          <text x="170" y="110" fill="var(--muted)" font-size="12">≈ log(n) instead of n</text>
+          <text x="20" y="150">no index (playlist items)</text>
+          <rect x="200" y="134" width="280" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="190">(playlist_id, song_id)</text>
+          <rect x="200" y="174" width="16" height="20" rx="4" fill="var(--accent)"/>
+        </g>
+      </svg>
+      <figcaption>An index turns a full scan into a short lookup; composite indexes serve the join patterns.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>7. Vocabulary</h2>
+    <ul>
+      <li><strong>Join table</strong> — a table whose rows represent a many-to-many relationship (playlist_items).</li>
+      <li><strong>Cardinality</strong> — 1:1, 1:N, N:M; it decides where the foreign key lives.</li>
+      <li><strong>Composite index</strong> — an index over several columns, used left-to-right.</li>
+      <li><strong>Offset pagination</strong> — page by skipping N rows; simple, but gets slow deep in the list.</li>
+      <li><strong>Idempotency</strong> (for likes/follows) — repeating the request should not duplicate the effect.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Schema vocabulary" viewBox="0 0 520 240">
+        <title>Schema vocabulary</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="46" font-weight="bold">primary / foreign key</text>
+          <text x="34" y="66" fill="var(--muted)">identity · relationship</text>
+          <rect x="270" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="46" font-weight="bold">join table</text>
+          <text x="284" y="66" fill="var(--muted)">models many-to-many</text>
+          <rect x="20" y="100" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="122" font-weight="bold">cardinality 1:N / N:M</text>
+          <text x="34" y="142" fill="var(--muted)">where the FK lives</text>
+          <rect x="270" y="100" width="230" height="56" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="122" font-weight="bold">index</text>
+          <text x="284" y="142" fill="var(--muted)">speeds up lookups on hot columns</text>
+          <rect x="20" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="198" font-weight="bold">unique constraint</text>
+          <text x="34" y="218" fill="var(--muted)">enforces a business rule</text>
+          <rect x="270" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="198" font-weight="bold">offset pagination</text>
+          <text x="284" y="218" fill="var(--muted)">limit + offset query params</text>
+        </g>
+      </svg>
+      <figcaption>The vocabulary of the schema section: keys, join tables, cardinality, indexes, constraints.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>8. Say the design decisions aloud</h2>
+    <p>"I chose SQL because this workload is join-heavy; I index title for search and the playlist join columns for lookups; playlist position is a column so ordering is stored, not recomputed." Each sentence connects a requirement to a schema element.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Justification sentence pattern" viewBox="0 0 520 240">
+        <title>Justification sentence pattern</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">“I chose SQL because this workload is join-heavy;</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">I index title for search, and the join columns for lookups.”</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--gold)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">choice · because · requirement</text>
+        <text x="80" y="190" fill="var(--muted)" font-size="12">then the small supporting decisions</text>
+      </svg>
+      <figcaption>Every schema element should be justified by a requirement, not by habit.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Write the search endpoint with its query parameters, and explain what type, limit and offset do.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> List the playlist-related endpoints (create, add songs, remove song) with methods and payloads.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> Draw the six tables of the schema and the join tables that connect them. Which relationships are 1:N and which are N:M?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Why SQL for this system, and which three columns does the speaker suggest indexing?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Why is <code>position</code> stored in playlist_items instead of being computed when reading the playlist?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Design the API and schema for a "watch later" feature on a video platform: endpoints to add/remove/list/clear, and the tables needed (users, videos, watch_later). Include PK/FK, one unique constraint and two indexes with justification.</p>
+      <ul class="checklist">
+        <li>Endpoints follow REST conventions with plural names and pagination.</li>
+        <li>Tables show keys, foreign keys and a unique constraint preventing duplicates.</li>
+        <li>Two indexes are named with the query they speed up.</li>
+        <li>One sentence justifies the database type from the requirements.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

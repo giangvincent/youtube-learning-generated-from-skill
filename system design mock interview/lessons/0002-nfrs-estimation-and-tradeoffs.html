@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 · NFRs, Estimation &amp; Trade-offs — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 2 of 14</p>
+    <h1>Non-Functional Requirements, Traffic Estimation &amp; the Consistency Teaser</h1>
+    <p class="lede">Functional requirements say what the system does; non-functional requirements say how well it does it. Set latency, availability and traffic assumptions, do quick back-of-the-envelope math, and flag the consistency-vs-availability trade-off.</p>
+    <ul class="meta-pills">
+      <li>~20 min</li>
+      <li>Topic: NFRs &amp; capacity</li>
+      <li>Includes caption-ambiguity notes</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Functional vs non-functional requirements</h2>
+    <p>Once functional requirements are agreed, the conversation shifts to <strong>non-functional requirements (NFRs)</strong>. These are not about <em>what</em> the system does but <em>how</em> it does it: how fast, how efficient, how many users it can support, how much downtime is acceptable.</p>
+    <p>The NFRs chosen here actively change the architecture — they are not just a checklist to recite.</p>
+  </section>
+
+  <section>
+    <h2>2. Performance targets</h2>
+    <ul>
+      <li><strong>Page load speed:</strong> this is e-commerce, so both the search/catalog page and the product page must load very fast. The speaker gives a target of <strong>under 200 milliseconds</strong>. This requirement especially shapes the <em>frontend</em> architecture (caching, CDN, rendering strategy — covered later).</li>
+      <li><strong>Core Web Vitals — LCP:</strong> one of the key metrics is <strong>Largest Contentful Paint (LCP)</strong>, targeted at <strong>under 1.5 seconds</strong>. On a product page the largest content is typically the product images or the main description, so this drives asset optimization.</li>
+    </ul>
+    <div class="callout">
+      <p class="callout-title">Why these numbers matter</p>
+      <p>A sub-200 ms server/load target and a 1.5 s LCP budget rule out naive client-side rendering plus a single far-away backend call. They motivate the CDN, caching, replication and rendering work in the following lessons.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Availability target</h2>
+    <p><strong>Availability</strong> means how much downtime the service can tolerate. The speaker states a high availability goal, but the auto-generated caption is garbled at the exact figure (“I went for a 59 availability”). It most likely refers to a “five nines” style target (99.999%), but the precise number should be checked against the video.</p>
+
+    <div class="callout callout--warn">
+      <p class="callout-title">Caption note — verify the exact figure</p>
+      <p>“Five nines” = 99.999% uptime (~5 minutes of downtime/year); “three nines” = 99.9% (~8.8 hours/year); “four nines” = 99.99% (~52 minutes/year). The teaching point is independent of the exact digit: <strong>choosing a very high availability target changes the architecture</strong> (redundancy, failover, replication), and it sets up the CAP discussion where high availability can force a consistency trade-off.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Traffic and capacity assumptions</h2>
+    <p>You should ask the interviewer about traffic, especially <strong>peaks</strong>, and whether search and product-page traffic differ. The speaker makes fast, explicit assumptions rather than stalling:</p>
+    <ul>
+      <li>There are very large spikes on <strong>Black Friday</strong> and <strong>Prime Day</strong>.</li>
+      <li>As a conservative planning figure, multiply normal traffic by about <strong>10×</strong> for peaks. The speaker notes real peak days can be far larger still (the caption's “8,000 more traffic” is garbled — likely an “8–10× or orders-of-magnitude” remark; treat the exact multiplier as uncertain).</li>
+      <li>For every search a user performs, assume on average <strong>5 product views</strong>. This ties read traffic on the catalog/search path to read traffic on the product path.</li>
+    </ul>
+
+    <pre class="diagram">For each 1 search  -&gt;  ~5 product views
+Peak day traffic   -&gt;  ~10x normal (conservative)
+Read-heavy: many views per product; writes (merchant updates) are rare</pre>
+
+    <p>Do not go deep into spreadsheets during requirements. State the assumptions, tell the interviewer you will <strong>come back to the numbers with quick back-of-the-envelope calculations</strong> as the design takes shape, and move on.</p>
+  </section>
+
+  <section>
+    <h2>5. SEO, accessibility, and the consistency teaser</h2>
+    <ul>
+      <li><strong>SEO and accessibility</strong> are standard requirements for any public e-commerce site — mention them briefly; they also influence rendering choices (server-rendered content is easier for search crawlers and assistive tech).</li>
+      <li>For <em>every</em> feature, flag the <strong>consistency vs availability</strong> choice. The video's running theme: because the system prioritizes availability and partition tolerance, it may have to sacrifice some immediate consistency — the <strong>CAP theorem</strong> — which is revisited when discussing database replication and again per-feature at the end.</li>
+    </ul>
+
+    <table>
+      <thead><tr><th>NFR</th><th>Target / assumption</th><th>Architectural effect</th></tr></thead>
+      <tbody>
+        <tr><td>Load speed</td><td>Under ~200 ms</td><td>CDN, caching, fast backend, rendering strategy</td></tr>
+        <tr><td>Largest Contentful Paint</td><td>Under ~1.5 s</td><td>Optimize images/fonts, edge delivery, pre-rendering</td></tr>
+        <tr><td>Availability</td><td>High (“nines” target; exact figure garbled)</td><td>Redundancy, replication, failover; possible consistency trade-off</td></tr>
+        <tr><td>Traffic peaks</td><td>~10× normal; Black Friday / Prime Day spikes</td><td>Elastic scaling, load balancing, cache to absorb spikes</td></tr>
+        <tr><td>Read ratio</td><td>~5 product views per search; reads ≫ writes</td><td>Read replicas, caches, search-optimized stores</td></tr>
+        <tr><td>SEO / accessibility</td><td>Standard for e-commerce</td><td>Server-rendered, crawlable, semantic content</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> What is the difference between functional and non-functional requirements, in the speaker's framing?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> What load-time and LCP targets are given, and why are they especially strict for an e-commerce site?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> What traffic peaks and multiplier does the speaker assume, and what is the search-to-product-view ratio?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Why does the speaker advise against doing detailed capacity math during the requirements phase, and when should estimation happen instead?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Explain the consistency-vs-availability teaser: what trade-off might high availability force, and which theorem frames it?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Write the non-functional requirements section of the design doc for this Amazon catalog/product system. List each NFR with its target or assumption, note the traffic model and peaks, include SEO/accessibility, and explain in a paragraph how an availability target can push the system toward eventual consistency (CAP). Explicitly mark any number you are unsure about rather than inventing precision.</p>
+      <ul class="checklist">
+        <li>Covers speed (&lt;200 ms), LCP (&lt;1.5 s), availability, traffic/peaks, and the 5:1 view ratio.</li>
+        <li>States assumptions as assumptions and flags the garbled availability/peak figures.</li>
+        <li>Explains that estimation is revisited via back-of-the-envelope math during design.</li>
+        <li>Connects high availability to the CAP consistency/availability trade-off.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

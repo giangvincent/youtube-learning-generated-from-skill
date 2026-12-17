@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 14 · Transport: REST, gRPC, Queues &amp; DB Writes — System Design Knowledge</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Knowledge · Lesson 14 of 14</p>
+    <h1>Transport: REST, gRPC, Queues &amp; DB Writes</h1>
+    <p class="lede">Four ways to move encoded data between services — and the coupling trade-offs of each.</p>
+    <ul class="meta-pills">
+      <li>~9 min</li>
+      <li>Topic: transport</li>
+      <li>Source: YouTube video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. REST &amp; gRPC</h2>
+    <p>REST + JSON: public APIs, human-readable, slower because payloads are big. gRPC: pure binary, internal services, much faster — high-frequency trading cares about microseconds.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="REST vs gRPC" viewBox="0 0 520 240">
+        <title>REST vs gRPC</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">REST vs gRPC</text>
+      </svg>
+      <figcaption>Readability vs speed.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Message queues</h2>
+    <p>Kafka accepts any format and provides redundancy: consumers take data at their own pace, even if a consumer is down or overloaded. REST/gRPC lack this built-in decoupling. Avro/Protobuf are common payloads.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Producer → Kafka → Consumer" viewBox="0 0 520 240">
+        <title>Producer → Kafka → Consumer</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Producer → Kafka → Consumer</text>
+      </svg>
+      <figcaption>Async decoupling.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Database writes</h2>
+    <p>Encode straight into the DB's own format; readers fetch it. Choose transport by speed, audience and coupling — there is no single 'best' way.</p>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="No single best way" viewBox="0 0 520 240">
+        <title>No single best way</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">No single best way</text>
+      </svg>
+      <figcaption>Fit transport to use case.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Queues add redundancy" viewBox="0 0 520 240">
+        <title>Queues add redundancy</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Queues add redundancy</text>
+      </svg>
+      <figcaption>Consumers at their own pace.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> When would you choose REST over gRPC?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> Why is gRPC faster than REST+JSON?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> What advantage does a message queue add?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Can a message queue carry JSON? Why does that matter?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> What does 'write to the DB and let readers fetch it' mean?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>For a notification fan-out service, pick a transport and justify by speed, decoupling and consumers.</p>
+      <ul class="checklist">
+        <li>Transport chosen.</li>
+        <li>Decoupling discussed.</li>
+        <li>Speed/readability trade-off named.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview / Foundational Concepts”</em>
+    (<a href="https://www.youtube.com/watch?v=ViFC4lhO55c" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

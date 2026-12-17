@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9 · Booking.com (1): Requirements &amp; the Estimation Funnel — System Design from Scratch</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design from Scratch · Lesson 9 of 14</p>
+    <h1>Booking.com (1): Requirements &amp; the Estimation Funnel</h1>
+    <p class="lede">A hotel reservation system is not a CRUD app with caching: two users booking the last room at once is the real problem. Clarify the requirements, then estimate QPS and TPS from a traffic funnel.</p>
+    <ul class="meta-pills">
+      <li>~16 min</li>
+      <li>Case study: hotel reservations</li>
+      <li>Source: freeCodeCamp course</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Why this problem is hard</h2>
+    <p>The naive approach — a simple <code>SELECT</code> then <code>INSERT</code> — creates the <strong>double booking problem</strong>: two users both see the last room as available and both get charged. Then you're dealing with refunds, angry customers and a system nobody trusts. This problem tests exactly the skills separating mid-level from senior: handling <strong>concurrency</strong> under load, keeping data <strong>consistent</strong> across systems, and <strong>designing for failure</strong>. The goal isn't memorizing patterns but understanding the problem, the solutions and their trade-offs.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="The double booking race" viewBox="0 0 520 240">
+        <title>The double booking race</title>
+        <rect x="20" y="30" width="120" height="40" rx="8" fill="var(--accent)"/>
+        <text x="40" y="55" fill="#fff" font-size="13">user A</text>
+        <rect x="20" y="120" width="120" height="40" rx="8" fill="var(--gold)"/>
+        <text x="40" y="145" fill="#0b1220" font-size="13">user B</text>
+        <rect x="240" y="30" width="110" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="252" y="49" fill="var(--ink)" font-size="11">reads 99/100</text>
+        <text x="252" y="63" fill="var(--muted)" font-size="11">1 free</text>
+        <rect x="240" y="120" width="110" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="252" y="139" fill="var(--ink)" font-size="11">reads 99/100</text>
+        <text x="252" y="153" fill="var(--muted)" font-size="11">1 free</text>
+        <path d="M140 50h100" stroke="var(--ink)" stroke-width="2"/><polygon points="240,50 230,45 230,55" fill="var(--ink)"/>
+        <path d="M140 140h100" stroke="var(--ink)" stroke-width="2"/><polygon points="240,140 230,135 230,145" fill="var(--ink)"/>
+        <rect x="380" y="75" width="120" height="60" rx="8" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="2"/>
+        <text x="392" y="99" fill="var(--ink)" font-size="11">both write 100/100</text>
+        <text x="392" y="118" fill="var(--bad)" font-size="11">double booked!</text>
+        <path d="M350 50 q20 20 30 30" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M350 140 q20 -20 30 -30" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <figcaption>Both transactions read a valid state, both pass the check, both write: one room, two reservations.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Clarifying questions for a hotel booking system</h2>
+    <ul>
+      <li><strong>Payments:</strong> pay on the platform or on checkout at the hotel? (Assume yes, in-app, so we need a payment system.)</li>
+      <li><strong>Booking channels:</strong> web only or mobile too? (Assume both, possibly different rates.)</li>
+      <li><strong>Cancellations &amp; overbooking:</strong> do we allow both? Hotels usually overbook knowing some reservations cancel.</li>
+      <li><strong>Dynamic pricing:</strong> fixed prices or demand-based? (Assume dynamic: higher around holiday season.)</li>
+    </ul>
+    <h3>Functional requirements</h3>
+    <ul>
+      <li><strong>Admin panel</strong> for adding/updating/removing hotels (core focus stays on the booking user).</li>
+      <li><strong>Search &amp; discovery:</strong> by location, dates, guest number, price range, other filters. (A good heuristic: "what could we remove before it stops being Booking.com?")</li>
+      <li><strong>Reservation flow:</strong> book, view reservations, cancel, and <strong>prevent double bookings</strong>.</li>
+      <li><strong>Payment processing</strong> (Stripe, PayPal…).</li>
+      <li><strong>Notifications</strong> (booking/cancel/payment confirmations to user and hotel owner) — optional.</li>
+    </ul>
+    <h3>Non-functional requirements</h3>
+    <ul>
+      <li><strong>Strong consistency</strong> for bookings (two users must never get the same room); <strong>eventual consistency</strong> is fine for search/discovery.</li>
+      <li><strong>Concurrency:</strong> thousands of users booking simultaneously without breaking.</li>
+      <li><strong>Latency:</strong> search &lt; 500 ms; booking confirmation 2–3 s is acceptable.</li>
+      <li><strong>Availability:</strong> three nines (99.9%) uptime.</li>
+      <li><strong>Scale:</strong> must scale horizontally without redesigning later.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. The estimation funnel</h2>
+    <p>Think of traffic as a funnel: everyone who visits (100%), ~10% browse/search, and of those ~10% actually book. Visitors are "tire kickers" but still generate reads, so they count.</p>
+    <p>Two ways to get the numbers: <strong>top-down</strong> (from similarweb traffic, e.g. 500M visitors/month) or <strong>bottom-up</strong> (from reservations per year, e.g. 1.1B). Either seed from the interviewer is fine; you calculate the rest.</p>
+    <h3>Worked example (from the video)</h3>
+    <pre class="diagram">1.5B room-nights booked per year
+  ÷ 2 nights per booking  = 550M bookings / year
+  ÷ 365                   = 1.5M bookings / day
+  ÷ 86,400 s              = ~17 bookings / second   (TPS = writes)
+
+500M visits / month ÷ 40   = 17M visits / day
+  ÷ 86,400                 = ~200 visits / second
+  × 5 backend reads/visit  = ~1,000 reads / second   (QPS = reads)</pre>
+    <div class="callout callout--good">
+      <p class="callout-title">The conclusion that shapes the design</p>
+      <p><strong>1,000 QPS reads vs 17 TPS writes</strong> → this is a strongly read-heavy system. Optimize the architecture for reads, while keeping the writes fully consistent to avoid double booking.</p>
+    </div>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Reads vs writes" viewBox="0 0 520 240">
+        <title>Reads vs writes</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Load at Booking.com scale</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">Reads (QPS)</text>
+          <rect x="140" y="50" width="330" height="20" rx="4" fill="var(--accent)"/>
+          <text x="476" y="66" fill="var(--muted)" font-size="12">1,000</text>
+          <text x="20" y="106">Writes (TPS)</text>
+          <rect x="140" y="90" width="6" height="20" rx="4" fill="var(--gold)"/>
+          <text x="156" y="106" fill="var(--muted)" font-size="12">17</text>
+          <text x="20" y="150" fill="var(--muted)" font-size="12">Design consequence:</text>
+          <text x="20" y="172" fill="var(--ink)" font-size="12">read path → cache + Elasticsearch + replicas</text>
+          <text x="20" y="194" fill="var(--ink)" font-size="12">write path → ACID, locks, row-level serialization</text>
+        </g>
+      </svg>
+      <figcaption>Read-heavy by ~60×: scale reads aggressively, keep writes strictly consistent.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Vocabulary</h2>
+    <ul>
+      <li><strong>QPS</strong> — queries per second (reads). <strong>TPS</strong> — transactions per second (writes).</li>
+      <li><strong>Overbooking</strong> — selling more rooms than you have, assuming cancellations.</li>
+      <li><strong>Dynamic pricing</strong> — price varies with demand and dates.</li>
+      <li><strong>Three nines</strong> — 99.9% availability (≈ 8.8 hours downtime/year).</li>
+      <li><strong>Funnel</strong> — visitors → searchers → bookers, each a fraction of the previous.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Estimation vocabulary" viewBox="0 0 520 240">
+        <title>Estimation vocabulary</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="46" font-weight="bold">QPS vs TPS</text>
+          <text x="34" y="66" fill="var(--muted)">reads vs writes per second</text>
+          <rect x="270" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="46" font-weight="bold">traffic funnel</text>
+          <text x="284" y="66" fill="var(--muted)">visits → searches → bookings</text>
+          <rect x="20" y="100" width="230" height="56" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="122" font-weight="bold">overbooking</text>
+          <text x="34" y="142" fill="var(--muted)">sell more than you have</text>
+          <rect x="270" y="100" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="122" font-weight="bold">three nines</text>
+          <text x="284" y="142" fill="var(--muted)">99.9% availability</text>
+          <rect x="20" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="198" font-weight="bold">read-heavy</text>
+          <text x="34" y="218" fill="var(--muted)">reads dwarf writes</text>
+          <rect x="270" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="198" font-weight="bold">dynamic pricing</text>
+          <text x="284" y="218" fill="var(--muted)">rate varies by date/demand</text>
+        </g>
+      </svg>
+      <figcaption>The vocabulary you'll repeat in the Booking.com answer.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>5. From numbers to consequences</h2>
+    <p>Always say what a number implies. "17 writes/second" → transactions per second is small, so one primary database can handle the writes; "1,000 reads/second" → PostgreSQL alone won't, so add caching and a search engine. Numbers without consequences is arithmetic; numbers with consequences is engineering.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Number, then consequence" viewBox="0 0 520 240">
+        <title>Number, then consequence</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">“We have 1,000 reads/s but only 17 writes/s, so I'll</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">optimize the read path and keep writes strict.”</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--gold)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">state the number · interpret it · change the design</text>
+      </svg>
+      <figcaption>Each estimate should end in a design decision.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Why does the naive SELECT-then-INSERT approach cause double bookings, and what consequences follow?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> List the four clarifying questions and the assumptions the speaker chooses for each.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> For each non-functional requirement, give the target: consistency, concurrency, latency, availability, scale.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Recompute the TPS and QPS from the funnel: 1.5B room-nights/year, 2 nights per booking, 500M visits/month, 8 pages per visit, 5 backend reads per visit. Show every division.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Why is it read-heavy, and what design consequences follow for the read and write paths?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Estimate the load for a concert ticket platform: 40M tickets sold per year, 2.5 tickets per order, 300M visitors per month, 4 backend reads per visit. Compute TPS and QPS, state whether it is read-heavy or write-heavy, and list the three requirements that matter most for a ticket system (hint: the last seat for a popular show is the same problem as the last room).</p>
+      <ul class="checklist">
+        <li>Every division is shown with units.</li>
+        <li>QPS and TPS are both computed and compared.</li>
+        <li>Three requirements are specific to ticket sales (e.g. seat locking, bursts at sale start, fairness/bots).</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the freeCodeCamp course <em>“Software System Design Full Course”</em> by Hake Simonian
+    (<a href="https://www.youtube.com/watch?v=soTfFFIQQ8U" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author or freeCodeCamp.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

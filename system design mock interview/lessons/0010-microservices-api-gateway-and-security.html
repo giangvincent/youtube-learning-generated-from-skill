@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10 · Microservices, API Gateway &amp; Security — System Design Mock Interview</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design Mock Interview · Lesson 10 of 14</p>
+    <h1>Microservices, the API Gateway &amp; Security</h1>
+    <p class="lede">The monolith becomes a coordination and scaling bottleneck; split it into independently deployable services with their own databases. An API gateway centralizes auth, TLS, caching and rate limiting, while VPCs, least-privilege firewalls and DDoS protection secure the system.</p>
+    <ul class="meta-pills">
+      <li>~22 min</li>
+      <li>Topics: microservices · gateway · VPC · rate limiting</li>
+      <li>Trade-off: the “microservice tax”</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Why leave the monolith</h2>
+    <p>Even after static rendering, most traffic still reaches a single backend monolith. At scale it creates problems:</p>
+    <ul>
+      <li><strong>Coordination risk:</strong> many teams push changes to one codebase; one bad deploy or bug can bring down the whole system.</li>
+      <li><strong>Scaling inefficiency:</strong> every instance runs all modules, so each must be sized for the most demanding part and scaled vertically as one unit.</li>
+      <li><strong>Asymmetric requirements:</strong> modules get different traffic, have different data-access patterns, and need different technologies or consistency models.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Microservices and polyglot persistence</h2>
+    <p>Split the monolith into fully independent services, each owning a subset of functionality, its own API, its own database, and its own deploy lifecycle. Teams work and deploy in parallel.</p>
+    <pre class="diagram">                 [ API gateway ]
+                       |
+   +---------+---------+----------+-------------+
+   v         v                    v             v
+[search]  [product]          [pricing]     [inventory]
+Elastic   document DB        Postgres      DynamoDB
+search</pre>
+    <p>The video deliberately shows <strong>polyglot persistence</strong> — choosing the best store per service:</p>
+    <ul>
+      <li><strong>Search service → Elasticsearch</strong> (full-text/typeahead).</li>
+      <li><strong>Product service → a document database</strong> (flexible product attributes).</li>
+      <li><strong>Pricing service → Postgres</strong> (relational, transactional prices).</li>
+      <li><strong>Inventory service → DynamoDB</strong> (high-scale key/value stock).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. The microservice tax</h2>
+    <p>Microservices are not free. You pay the “microservice tax”:</p>
+    <ul>
+      <li>A deployment strategy and pipeline for every service.</li>
+      <li>Distributed logging, monitoring and observability across request chains.</li>
+      <li>Requests now hop service-to-service; a failure or high latency anywhere in the chain is hard to debug.</li>
+      <li>The diagram shows four services, but production systems can have hundreds or thousands — deploying, securing and observing all of them is a real operational burden.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. The API gateway</h2>
+    <p>Without a gateway, the frontend would call many services directly, and every service would independently implement the same edge concerns: authentication (JWT), HTTPS/TLS certificates, caching policy, and more. Teams reinvent the wheel.</p>
+    <p>The <strong>API gateway</strong> is the single front door to the system. It centralizes shared edge functionality — auth, TLS termination, caching, routing and rate limiting — so backend teams focus only on business logic.</p>
+    <div class="callout">
+      <p class="callout-title">Security: VPC and least privilege</p>
+      <ul>
+        <li>The gateway is the component open to the internet; it validates JWTs and TLS, then forwards only valid requests into the <strong>VPC (virtual private cloud)</strong> — a private network where the services live. Services are not directly reachable from outside.</li>
+        <li>Apply the <strong>least-privilege principle</strong>: each service is surrounded by firewall/security-group rules; close every port and open only what is needed. For example, the search service accepts connections only from the load balancer or the server-side-rendering frontend, not from arbitrary callers.</li>
+        <li><strong>TLS termination:</strong> the gateway handles HTTPS and the certificate/TLS handshake, then forwards plain HTTP inside the VPC, which is faster and avoids managing certificates on every internal service.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Rate limiting and DDoS protection</h2>
+    <p>Attackers can control many machines and flood the API simultaneously (distributed denial of service). The gateway is the right place for a <strong>rate limiter</strong>:</p>
+    <ul>
+      <li>Track requests per client, identified by IP (and/or authenticated account), over a time window.</li>
+      <li>Example policy: allow roughly <strong>20 requests/second</strong> per IP; reject excess requests.</li>
+      <li>Rejections return <strong>HTTP 429 (Too Many Requests)</strong> — the captions render this as “4 to9”.</li>
+    </ul>
+    <p>Implementing this once at the gateway protects every service and stops product/backend teams from each rebuilding throttling. It is a standard, expected layer in a senior-level design.</p>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> What problems does a growing monolith run into — coordination, blast radius, scaling, and asymmetric module needs?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>2.</strong> How do microservices address those problems, and what is polyglot persistence? Name the store chosen for search, product, pricing and inventory.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>3.</strong> What is the “microservice tax”? List at least three operational costs the speaker highlights.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>4.</strong> Why is an API gateway useful, and which cross-cutting concerns does it centralize so individual services do not reimplement them?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>5.</strong> Explain the VPC, least-privilege firewall rules, and TLS termination. Why are internal services not directly internet-reachable?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="4"></textarea>
+    </div>
+
+    <div class="q">
+      <p><strong>6.</strong> How does gateway rate limiting mitigate DDoS/abuse — what is tracked, what threshold example is given, and what status code is returned?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="6" rows="3"></textarea>
+    </div>
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Design the backend platform and security layer for the post-monolith Amazon system. Show the API gateway in front of the VPC, the four services with their own datastores, and the request path from the internet. Explain: why the gateway exists and what it handles; JWT/TLS termination and internal HTTP; least-privilege security groups with an example allowed caller; rate limiting per IP returning 429; and the operational trade-offs of microservices (deployments, observability, request-chain debugging). Note when you would stay modular-monolith vs split services.</p>
+      <ul class="checklist">
+        <li>Services + polyglot stores correct (Elasticsearch, document DB, Postgres, DynamoDB).</li>
+        <li>Gateway centralizes auth/TLS/cache/routing/rate-limit; VPC keeps services private.</li>
+        <li>Least privilege with a concrete firewall example; TLS termination explained.</li>
+        <li>Rate limit ~20 req/s per IP, HTTP 429; acknowledges microservice tax and over-splitting risk.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="10"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“System Design Mock Interview for Full-stack Engineers”</em> by theSeniorDev
+    (<a href="https://www.youtube.com/watch?v=TqEgWLpShpw" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with Amazon or the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>
