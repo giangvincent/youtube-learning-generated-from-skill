@@ -1,0 +1,1181 @@
+ tanack query and now
+down here I'm going to go ahead and pass
+this into our query client provider so
+I'm going to say query client provider
+import this just like this okay and now
+the client is going to be equal to the
+client we just created and we also have
+to get the children right so we're going
+to say children are going is going to be
+react. react node and I'm going to
+import sorry destructure and grab the
+children elements and also pass in the
+children elements down in here now let's
+go back and quickly import our react
+query provider and that should solve
+this problem okay so another quick uh
+change we need to make so if you go down
+into your react query client which is uh
+the react query uh component there's one
+thing we need to change which is add a
+use client up top here I totally forgot
+to mention this and the reason is
+because this is a client component okay
+so we're going to need to put the used
+client up here because we're passing
+down
+uh some client related stuff into um I
+mean it's a if you remove this it's a
+server component and you can only pass
+in certain type of data right you can
+take a look and see what the error is
+only plain objects and few built-in can
+be passed into client components from
+server components right so this right
+here is just it does not satisfy this
+plane objects okay so that's why we need
+to change this to a client component now
+next thing is I'm going to go back to my
+layouts. TSX and now I can pretty much
+uh continue from here so inside my
+sidebar component I'm going to first get
+this and destructure it from our props
+just like this and I'm going to provide
+a class name with the background set to
+the following uh specific style and then
+I'm going to say Flex none relative
+padding of four height of full width of
+250 pixels Flex Flex column gap of four
+and items Center okay and let's see what
+that does all right looks great now I'm
+going to remove this right here and I
+also want to add one more thing right
+here I'm going to say overflow hidden
+okay and inside this div I'm going to
+create another div with the following
+class name so please type this with me
+so I'm going to say background set it to
+the same color right and now I'm going
+to set the padding to four gap of two
+justify center items Center the margin
+bottom of four like this we want to say
+absolute we're going to say top of zero
+left of zero right of zero like this
+okay see I made an error here this is
+why I don't like to type this out guys
+but I saw some comments and you guys
+wanted me to type everything I don't
+really know what's the difference
+between me copy and pasting this and
+reading it out and just you know typing
+it out makes absolutely no difference
+but I think it's maybe for you I mean
+whatever you guys like I'm totally fine
+with it it's just going to take us a
+very long time and if you're okay with
+that I'm okay with it as well okay so
+let just let me know in the comments
+what method do you like more and I'm
+sure this time I've gone more in depth
+and more in detail I've explained every
+single thing uh because I read some
+comments and a few of you guys are
+beginners even though this channel is
+for more advanced U you know nextjs
+developers and SAS developers but at the
+same time I also want to you know help
+you guys out as well okay so that's why
+I'm explaining all right just let me
+know what you guys think is best so next
+I'm going to have an image component
+right here and I'm going to pass in the
+source as opal logo we don't need this
+I'm just going to remove this and let me
+make sure it's the same name okay opal
+logo.svg all right perfect and then we
+want to say the height the width and the
+logo right here as the all text and then
+right after that I'm going to create a
+paragraph tag with the following class
+names which is text- 2 XEL and then I'm
+going to call this opal all right so the
+reason why I'm not seeing the width is
+because I made an errow here this is why
+I like to copy paste because I don't
+have to deal with this but all right
+there we go all right so width 250
+pixels okay so next after this paragraph
+down here we're going to create our
+select component so we can have a drop
+down right so something very similar to
+this right here right this is what we're
+trying to do so I'm going to go back
+here and I'm going to say select
+component and this comes from components
+UI okay and the default value is going
+to be equal to
+the active selected value okay because
+this is what the user was trying to
+access so we're going to give them
+access immediately and on value change
+we're going to set this equal to an
+onchange Handler now immediately when we
+need something that's client-based I'm
+going to go ahead and change this to use
+client up top here and now I can create
+that state so yeah we're not going to be
+using a state it's just a callback
+function right cuz it's an onv value
+change uh method here uh sorry prop
+which is basically just a callback
+function and it's just going to invoke
+it behind the scenes so we're going to
+say const on change active workspace and
+we're going to set this equal to an aror
+function and it's going to take in the
+value which is a string and all we're
+going to do is we're going to say
+router. push and we're going to send
+them to that specific value so if they
+try to change the drop down then we can
+then we can send the user to that
+specific location so since we need rout
+here we're also going to say con cons
+router equal use router and use router
+comes from next navigation so go ahead
+and import that one as well now we can
+copy this and I'm going to put it down
+here all right awesome so this is just
+the provider there's more stuff in this
+so first thing is we need the trigger
+element okay so I'm going to say select
+trig why did I say it that way select
+trigger and I'm going to pass in a class
+name if it can save me today hello
+excuse me all right there we go so
+margin top of 16 text- neutral uh we'll
+set this to 400 and in here background
+is going to be transparent and inside
+this we're going to say select value
+this is the same thing coming from uh
+components UI and inside this we're
+going to pass in a placeholder okay and
+the placeholder is going to say select a
+workspace oops typed it out of this
+select a workspace okay there you go
+looks amazing and if you you click on of
+course nothing's going to happen right
+now because we need to show the select
+components as well which is called the
+select content so we're going to say
+select content like this and if you
+don't know where I'm getting all this
+guys it's from Shaden UI right it's
+literally shaten you can go learn what
+they have learn about their components
+as well so I don't want to waste too
+much of your time uh I'm just going to
+go ahead and build this right here which
+is the select content and for that I'm
+going to need a different background
+color so I'm going to set this to the
+same color that we had before and I'm
+going to set the backdrop to blur but
+I'll change this to Exel okay next we're
+going to create a select group okay so
+select group like this and this group is
+going to need to have a label inside
+this so select label and the label is
+going to say workspaces so now if you
+click the drop- down you're going to see
+all the workspaces in here next we're
+going to need a separator so I'm going
+to import that one as well well and
+after this I'm going to Loop over the
+workspace which is a variable and we're
+going to get that from from used uh used
+query data right so we're going to get
+this from our query client that we
+created uh which is oh sorry react query
+so let's go up top here first thing
+we're going to say is const data and is
+fetched okay and this is equal to
+usequery data and this Hook is
+essentially um a custom hook that we're
+going to need so what we're going to do
+is open up our folder structure we're
+going to go into Hooks and we're going
+to create a file in here called usequery
+data. typescript and in here I'm going
+to export const use Query data which is
+equal to an arrow function just like
+this and in here we're going to get
+access to the query key okay and this is
+going to be of type query key from tan
+query and then we're also going to need
+the query function so query function and
+this is going to be of type query
+function of course so I'm going to
+import that one as well and finally we
+also need enabled so enabled which is
+going to be optional and this is going
+to be of type enabled nice and now in
+here we're going to say
+consta is pending and is fetched okay
+and here we're going to I mean we also
+need some more so refetch and finally is
+fetching okay and we're going to use use
+Query here so we can get access to all
+the the data that we prefetched right so
+we're going to get used query invoke
+this and this is going to take in our
+query key so query key first then the
+query function and then we need enabled
+okay so it looks like we don't need this
+anymore cuz I'm just looking at the
+documentation and I only see two two
+types of params right here which is okay
+that's fine we'll remove that okay not
+sure why that's happening but here it's
+also screaming again saying overload one
+of three all right just give me a second
+guys let me fix this bug so we have
+query use oh my God all right I love it
+when stuff like this happens man all
+right so this is actually if you open
+this you see it's it's a it's an object
+with a bunch of options right so we're
+going to pass in an object in here okay
+so let me just quickly fix this and for
+that we need query key we need query
+function and we need enabled okay so now
+this is going to work let's see okay so
+even then it's throwing the enabled
+error and I think that's because I'm not
+accepting it from the params okay so I
+think it just Auto removed that for me
+my life is just so difficult right now
+and this one is enabled enabled okay so
+let's import that okay nice and now we
+need to return all of this stuff so
+return data is pending we need is
+fetched we need refetch oops what
+happened ref fetched like this and is
+fetching okay so we can return all this
+data if anyone's using this hook okay so
+let's go back now and we're going to
+import this new hook that we just
+created and this Hook is called use
+Query data so let's import it I'm going
+to invoke and now all we have to do is
+pass in the key that we want so user
+workspaces right and we also need get
+workspaces which is the Callback
+function so we're going to say get
+workspaces like this okay from this
+action awesome and we can just pass it
+in here now I ultim made one more error
+this enabled is actually optional so I
+went back into the hook and I just put
+that question mark there and the next
+thing is you want to move this outside
+the um outside the query Keys okay so
+two different parameters all right phew
+that was a lot lot of work for nothing
+so I'm just going to go down here now
+after the separator and now I can Loop
+over our workspaces or actually I still
+have to get the data from this right so
+where did I make this call so we have
+data here I'm going to rename this to
+workspace or maybe um give me one second
+guys I think there's a better way to
+write this so right below this I want
+some types script right type
+intelligence because right now it's
+going to say type unknown so to do this
+I think this is an easier way so I'm
+going to say data I'm going to set this
+to rename this to type of workspace like
+this and I'm going to set this to equal
+to this data right and I have to typ
+cast it to use as workspace props okay
+so workspace props why is it not giving
+me that oh I thought Prisma had those
+types all right so I'm going to go down
+here and I'm going to create a folder
+outside the root folder so Source create
+another folder we're going to call this
+types okay and inside that I'm going to
+create index. type. typescript and in
+here first thing I'm going to do is
+export type workspace props equal to an
+object and the data is going to be set
+to the following so this is going to
+have subscription we're going to set
+this to an object and first prop is um
+the first value is going to be plan and
+this is either going to be of type free
+or we're going to have Pro in here or of
+course this can be set to null then
+we're going to have workspace and this
+is going to have ID set to string name
+set to string as well and the type is
+going to be of type public or personal
+and this is going to be an array of
+these workspaces and members is again
+going to be an array so an array of
+these so first thing is it's for this
+workspace right so workspace and we're
+going to have an object here for more
+types let me just save this so it kind
+of restructures everything we're going
+to set the ID as string the name is
+string as well and the type is going to
+be public here or personal okay nice all
+right so now we can export this
+workspace props and I can just typ cast
+here all right worksa workspace props
+and now this data is going to have all
+of these types okay now I can reuse this
+down here and we can render out elements
+nice so
+workspaceworkspace
+map so just invoke that and for each of
+it we're going to get access to a
+workspace itself but we're going to
+return a select item for each of these
+okay so return a select item but first
+provide the key very important so
+workspace doid I feel like this should
+just be automated I don't know why we
+have to still do that
+okay and value um where is this value
+equal to workspace doid all right nice
+and inside this we're going to say
+workspace do name all right and let's
+see what happens hey there we go great
+job okay so we can see all the
+workspaces right now next right after
+this we're going to say workspace do
+members sorry guys we have to first put
+this bracket here because we're going to
+be using some JavaScript code so we're
+going to say members
+.length if it's greater than zero and
+workspace do members. map then we're
+going to return another element so here
+we're going to get the workspace itself
+so let's just grab that and in here I'm
+going to say workspace do workspace if
+that exists then I'm going to return the
+following it's going to be a select item
+again down here so let's import this and
+after this uh what seems to be the error
+here let me just take a quick look okay
+the error is right here so remove this
+bracket okay we don't need that and for
+select item we need to pass in the value
+and the value here is going to be
+workspaceworkspace
+doid and after this we need to also pass
+in the key and the key is going to be
+equal to the same thing so
+workspaceworkspace
+doid and inside this we're going to pass
+in the work
+workspaceworkspace do name okay so
+something's going on that doesn't quite
+look right this should be the active
+workspace right now because I'm under
+this ID right so this ID is it starts
+with
+994 so something is wrong with the way
+we set up the default value and I'm not
+entirely sure why this is going on so
+let's quickly debug and I want to show
+you the process okay so first thing I'm
+going to do of course is console.log and
+I want to make make sure that the active
+workspace ID exist if I'm even passing
+it in okay so this is a client component
+so you got to open the terminal here and
+you want to take a look at this so let's
+refresh everything and I'm also going to
+remove errors and just have the logs
+okay all right there we go so it's
+undefined so let's go back into our
+layout component and our act okay you
+see we made an error here so active
+workspace ID has to be set to the
+correct active workspace ID okay so now
+if we refresh there we go great job so
+far so another thing that I want to show
+you explain to you is why do we have
+this section here so this is if the user
+is a member of another workspace as well
+so you could have a different uh maybe a
+group here if you'd like and maybe that
+would make more sense so for example
+this is public workspace right and then
+you can also have sorry this is private
+workspace and you can have a separator
+and public workspaces as well so that's
+why we're rendering this out in here
+okay so after the select element right
+here based on the user's subscription
+plan we're going to show a button okay
+so we're going to say workspace dos
+subscription or for now I'm just going
+to return so you can see what it looks
+like and then we will turn it off so for
+this we're going to need a custom
+component called Model all right just
+like this so copy this name we're going
+to open up our folder structure we're
+going to go into Global and we're going
+to call this modal like this and inside
+this an index. TSX oops what's going on
+accidentally type something so index.
+TSX and in here return a component
+called modal now the props for these are
+first we're going to have something
+called trigger and these are all react
+components so we're going to say trigger
+react. react node children which is
+react. react node we have title title
+description and class name okay and I'm
+also going to go ahead and put that
+right here nice and let's go ahead and
+destructure these values okay so let's
+grab these values from here nice and
+remove whatever we have here and return
+a dialogue components and first thing is
+the dialogue trigger so we're going to
+return a dialog trigger like this and
+inside this we're going to give it a
+class name and pass in any class name
+that the user wanted Okay so pass that
+in right there and this is going to be
+as child and in the dialogue trigger we
+can pass in the trigger element that the
+user passed next we need the dialog
+components or the content so dialog
+content and in here we're going to first
+have the header part so dialog header
+and inside the header we'll have the
+title or actually first we'll have uh
+this different sections inside this as
+well so we might as well use that so
+this is going to be dialogue
+title okay and inside the title you want
+to pass in title like this and dialogue
+description okay and inside this again
+go ahead and pass in the description as
+well and after the header we're going to
+pass in all the other children elements
+inside this kind of like content okay
+nice now we can go back and import our
+new model component model component I
+keep messing mixing up both of them guys
+all right let's import this one more
+time all right awesome now we need to go
+ahead and pass in all the values right
+so the first thing we're going to do in
+here is we're going to say title equal
+to invite work uh workspace invite to
+workspace I think this sounds
+nicer okay nice and then we also need
+Des oh what's going on
+here okay I think it's just typescript
+okay but it should technically render
+out the data let's see what's going on
+okay we need a a trigger right that's
+the problem so for the trigger first
+let's go down here and for trigger we're
+going to set this to a react component
+so we're going to say span class name
+text small cursor
+pointer we need Flex items Center
+justify Center and BG neutral of 800 and
+this is going to be opacity
+90 and after that if you hover over this
+so we're going to say cover and set this
+to BG - neutral
+-800 but we're going to set it to 60
+opacity and the width now is going to be
+full rounded is going to be small
+padding of 5 pixels gap of two okay nice
+and inside this we're going to have the
+plus Circle icon which comes from Lucid
+react so I'm going to import that and we
+don't need I'm just going to make it a
+closing component closed component and
+for size I'm going to set it to 15 and
+class name is going to be set to
+text- neutral okay text- neutral
+D800 and this will also have 90% opacity
+and we also need Phill on this one Phill
+Das neutral of 500 okay I think this
+should be good enough and of course we
+can't completely see it because we have
+to put some text in here I mean we can
+see the plus icon but we need more here
+so what I'm going to do is create a span
+and inside the span give it text-
+neutral of instead of uh 50 we'll give
+it 400 and then we want font Das
+semibold text DXs okay and inside this
+invite to workspace all right looks all
+right yeah that's fine and I actually
+like the hover color guys I don't know
+what about you let me know what you guys
+think maybe I feel like the hover color
+looks nicer so what I'll do is where's
+my hover okay it's right here so I'll
+copy this background color and instead
+of 90 I'll set it to something like 70
+let's see what this looks like oh I made
+a I think I made a did I make an error
+here let me look okay for some reason it
+became border oh I hate spelling errors
+let me fix that all right there we go
+that makes so much more sense now it
+looks a little more realistic right
+invite to work space now if you click on
+it it's going to show something but
+nothing's in there because we need to
+pass in some more elements in here such
+as description and the children elements
+right so let's go ahead and pass in a
+description so if you click on it invite
+others other users to your workspace
+right so invite other users to your
+workspace and the next thing is of
+course we're going to make sure that
+this workspace is a public workspace
+right because they cannot invite anyone
+into a personal workspace so we'll do
+all of that stuff later I just want to
+show you what this looks like first next
+we're going to call this workspace
+search Okay s e a r c d and this is
+going to be a new component that we need
+to create so go ahead and open up your
+folder structure just like this and
+you're going to go into Global
+components create search- workspace and
+in here you're going to say uh create a
+new file called index. TSX and I'm going
+to return a component and rename that
+okay now this component is going to be a
+server component so we're good to go but
+we're going to change this to workpace
+ID so we can get it through the props
+and we're also going to destructure this
+from here okay nice now down here first
+thing is we're going to use a new hook
+and this Hook is called use search Okay
+use search is going to give us the
+ability to search through a database or
+to essentially sorry search through our
+database but at the same time you can
+use and leverage keys and get data from
+this okay so let's go ahead and create
+that hook so go into Hooks and you want
+to create a file in here called use
+search okay. TSX and U actually this
+just. TS not TSX and in here export
+const use search equal to an arrow
+function and in here first thing we need
+is the key which is going to be a string
+and next thing is we need the type which
+is going to be the work uh
+workpace okay nice and inside here we're
+going to say the following so we're
+going to say const first we need query
+and also guys this is super super
+optimized so we are debouncing all of
+the queries that we're making to the
+database as well directly in here so
+this is another benefits of using this
+hook okay or else you would have to type
+it every single time you want to make a
+search request inside a specific key or
+a database okay inside your table so
+first thing is query and this is set
+query and this is going to be equal to
+use State okay let's import that one and
+let's also invoke it and this is going
+to have a default type of string so you
+can just pass this in right here and
+then we also need another state and this
+one is called um let me see use State
+like this and this one's called debounce
+okay so const debounce in in here and in
+here we're going to say set debounce
+like this and that is equal to UST State
+and let's invoke that and pass it a
+string as well next we want to say const
+on users and set on users like this
+equal to use State and let's invoke this
+and now this state is going to be unique
+so please follow through with me so the
+type here is we're going to say this or
+it's an object right with ID set to
+string like this and the next thing is
+subscription okay and this is set to an
+object and subscription is going to have
+plan which is Pro or free right and this
+can also be null so what seems to be the
+error here do I need subscription I'm
+just going to use AI to fix it oh okay I
+didn't put the sorry I don't didn't
+really need AI but okay and then right
+here I'm going to say null
+and then after this first name is going
+to be a string or null last name is
+going to be a string or null as well and
+then after this down here we're going to
+need the image which is going to be a
+string or null and we're going to also
+need email which is string or null okay
+awesome now this can also be undefined
+so after this down here first for these
+users this can be this has to be an
+array right so what I'm going to do here
+is set this to an array like this and
+after this I'm going to say or undefined
+all right and this can also be undefined
+right here so I'm going to just say
+undefined all right awesome the best
+type would actually be an empty array
+but I think this can help me when I'm
+doing stuff like looking through it and
+stuff so I don't have to look at the
+length of the array right next we need
+to say const on search query okay and
+this is equal to an arrow function and
+this is going to give us an event which
+is react. changeevent okay and it comes
+from the HTML input so let's go ahead
+and grab that so HTML input element this
+should do this should do it and in here
+all we're going to do is set the query
+so whatever the user is searching for
+we're going to set e. target. Val to
+that stuff okay to this Setter do value
+nice so this is a callback function and
+basically when the user makes a change
+in the input field we're going to set
+that value inside this query okay then
+what we're going to do is we're going to
+look at the debounce and based on
+whether we're debouncing or not through
+a set timer depending on that we will
+send the request or we'll wait
+accordingly okay so first we need a use
+effect so go ahead and grab use effect
+like this
+invoke it pass it an arrow function and
+a dependency array and in here first
+we're going to say const delay input
+timer ID okay or time out this is fine
+too timeout ID equal to set timeouts and
+I'm going to invoke this this takes in
+an arrow function and the first thing is
+the error function second is the
+millisecond delay right so we're going
+to say 1 second delay and every second
+we're going to set debounce to the query
+okay and you can also use refs for this
+guys I've done so many examples with
+this and even our last project and it's
+pretty much the same thing right just
+different versions and you can use that
+if you'd like so now once this is done
+we also have to have a cleanup so we're
+going to return an arrow function here
+with clear timeout clear timeout and
+we're going to pass in our new U the
+timeout ID that we just got right here
+okay all right awesome now we also need
+to pass in our dependency so we need
+query in here okay nice and now we're
+going to use the use Query data hook
+right that we just created and we're
+going to pass in our keys and all the
+stuff that it needs and accordingly
+we're going to get data from that okay
+so const refetch data and is fetching
+because we will be literally getting
+data while the user is making a request
+every second right so we need to refresh
+this data so that's why we need these
+two props so first let me go get used
+query data invoke this and now I can get
+prefetch or refetch sorry and we need is
+fetching nice and in here we have to
+pass in the first parameter which is
+going to be an array with key and
+debounced okay key and debounced nice
+and after this we need our Arrow
+function so what does it have to call
+and this Arrow function right here is of
+course going to be async and it's going
+to get the query key okay query key just
+like this now inside this if the type is
+equal to workspace then we're going to
+do the following so all you have to do
+is every time you want to use this um
+this us search hook for anything else
+you're trying to search you have to come
+here and create a new type and pass in
+what you want it to do okay that's it so
+in here I'm going to say const workspace
+equal A8 search
+workspace search workspaces or workspace
+should be good as well and this is a new
+server action that we'll need to create
+so copy this name we're going to go all
+the way up top into actions and in users
+I'm going to say export const search
+workspace and this is equal to an arrow
+function and in here
+first we need this to be an async
+function and this will take in a query
+which is going to be a string and let's
+get the TR catch block as well so const
+user equal await current user and let's
+invoke this and next if there's no user
+we're going to return
+TN return status of 400 of
+404 and after this const workspace equal
+A8 client . user. find many and in here
+we're going to say where please follow
+through with this okay so where one of
+these are true okay which is first the
+first name contains the query okay
+that's the first one then after this I'm
+going to put another comma right here
+the email contains the query or last
+name contains the query that was sent
+okay so pass this in all right awesome
+and not is another one so it's not equal
+to their own their own name right so we
+want to say clerk ID is not equal to the
+user. ID next is after this we're going
+to select some specific data from this
+so we need the ID we're going to set it
+to true we need subscriptions and for
+this we're going to select specifically
+the plan uh related info right so we're
+going to say plan equal true as well on
+want to put this on another line okay
+and after subscriptions we need first
+name true and then we need last name
+true as well and then here image set to
+true and email set to True okay now at
+the bottom here we're going to say if
+the workspace exists and workspace do
+length is greater than Oops why is it
+not giving me intelligence okay is
+greater than zero then we're going to
+return
+status of 200 data of workspace okay and
+then after that we're going to return
+status status of
+404 and we want all to pass in the data
+in here okay so we're going to send the
+workspace itself and then if the error
+happens we'll send 500 and the data will
+be set to actually if nothing exists
+here then we're going to send null right
+or undefined so undefined or null
+whatever null should be fine and in here
+we can also send in null okay all right
+so let's go back to our file and now I'm
+going to import the search action and
+now a first thing is I need to pass in
+the query key okay so the first one that
+the user provided as a
+string okay nice and if the workpace do
+status equal to 200 then we're going
+going to set our user data so set on
+users to workspace data or workspace do
+data like this okay and let's see what's
+the error here okay so I made a quick
+typescript error let me just quickly fix
+this guys give me a second okay so the
+data has to be null uh undefined because
+we said it can either be undefined right
+here right so I'm going to go back in
+here and I think this should solve the
+problem okay undefined let's go back and
+see what okay so maybe putting null
+would probably be better right here just
+makes more sense right but for now I'm
+just going to keep it as undefined and
+the other one here is the there's one
+more parameter which is enabled so I'm
+going to just pass an enabled and set it
+to false all right nice okay cool now we
+need to have another use effect to
+handle the debounce and refetch of data
+right so we're going to create a use
+effect in here we're going to say if if
+debounce if this is true then refetch
+the data Okay then if there's no
+debounce so this is not true debounce
+like this then we're going to set on
+users to undefined and then finally
+we're going to return a cleanup function
+okay so we're going to return the
+debouncer right here all right and uh do
+we need a dependency yes I think we're
+going to need a dependency so I'm going
+to pass and debounce in here so it's
+going to invoke every time time and now
+we need to return on search on search
+query the query itself is fetching and
+on users okay awesome guys all right
+guys so looks like I made an error here
+uh really sorry about this so This Is
+Well the reason why I called it
+workspace search is because it was
+inside the like right below the
+workspaces right so I got a little
+confused with the naming convention and
+I passed in something really weird
+please forgive me this is actually to
+search for the user okay because if you
+remember when we click on the invite to
+workspace we want to show sort of like a
+search field where we can render out
+different users right so different users
+inside this workspace so that's the
+problem so I mean I made that mistake
+I'm really really sorry I'm just going
+to go ahead and fix this and I'll tell
+you exactly what you need to do okay
+please follow through so first thing is
+close this right here you want to go
+back into your sidebar and we're going
+to look for the workspace okay we have
+workspace search right here okay use
+Query data and let's see what else we
+have or actually let's go back into our
+component which is our our workspace
+search component right here so search
+workspace and we can change this to
+search user or just search component
+right this should be better I think
+let's see what we have in here so search
+workspace search I'm just going to
+change this to search component of
+course change this one to search as well
+I'm going to remove this thing right
+here so um doesn't confuse me anymore
+and use search okay this is good now we
+have get workspace in here and we have
+the workspace type so I'm going to go
+back into this and you see the type here
+right we're going to change this type to
+users like this all right and once the
+users is changed we're also going to
+have an error in here so we're going to
+change this to users as well and okay
+and then we let's just take a quick look
+at what we have in here okay search
+query this is fine this is fine
+debouncing this is debounce as well
+search
+workspaces let's go into the server
+action which is inside the actions user.
+typescript and in here we're actually
+looking for the user right we're also
+are we returning any okay we're not even
+returning any workspace stuff so what
+we'll do is let's change this here so
+we're going to change this to search
+users okay users like this I'm going to
+copy this go back replace this name as
+well okay and now let's go up top let's
+repport this so we don't have any errors
+okay nice and this you can change it if
+you want as well so let me change it
+together users like this and we're going
+to have some more typescript errors here
+I think let's see okay return the data
+so this is going to be instead of
+workspaces let's see if we have okay so
+users change this to users do status 200
+set on users do users. dat and this is
+what the data is going to look like
+right and then let's go back one step
+and now we're going to see this error so
+we're going to change this to users and
+let's change the query key to get users
+okay I'm not sure if we also need to
+change this section because I think if
+I'm not wrong we did have some uh we
+might need to all right let me think
+guys give me one second or maybe we're
+okay so we're passing this inside this
+one and we're using the query key right
+here and this query key okay all right
+so that's the query key so that's fine
+okay we're passing that into user query
+data right so this is technically used
+query and under the hood we're doing
+something in here right so what we do is
+we can just keep it as get users and
+this should work the same as well all
+right so next what we're going to do in
+here is we're going to invoke use
+mutation data so use mutation data like
+this and let's remove this and this of
+course is another hook we need to create
+which is going to help us invite members
+okay so let's go ahead and grab that so
+Inside Your Hooks folder you're going to
+create use mutation data. typescript and
+I'm also going to quickly copy this so
+in here I can return export
+con oops sorry so this is going to be
+export const use mutation data which is
+an arrow function and inside this Arrow
+function we first need to get some
+parameters so let's get the mutation key
+and this is going to be of type mutation
+key like this okay the next one is
+mutation function okay let's change that
+to case sensitive so mutation function
+sorry camel case and then we're going to
+say mutation function let me see if I
+can find it okay and we're going to pass
+in two types in here any any it just
+requires it or it's going to probably
+scream at you and then we need the query
+key which is another type which is
+optional and this is going to be a
+string okay nice don't forget to put
+this comma here okay so and we're also
+going to need another um helper function
+called on success okay and this is also
+optional it's just an arrow function
+that they will send and it's going to be
+it's going to return nothing so it's
+going to return void from here okay now
+inside this first thing is we're going
+to uh create a client so const client
+equal use uh query client and we're
+going to invoke that and down here we're
+going to invoke use mutation pass in our
+key our mutation function and the on
+success function okay and if you don't
+know what this is of course uh let's go
+ahead and take a look at what that does
+all right so I was also trying to look
+it up but before that I realized we have
+an AI right and the AI honestly does a
+way a way better job than the
+documentation as well so I'm going to be
+using this right here so just read what
+it does right essentially use mutation
+is designed to handle side effects in
+your application so any API calls that
+you're making if they modify any data
+like creating them or creating data or
+updating data helps you manage that sort
+of like in a state management approach
+okay so if you have an API endpoint and
+it creates something then by using use
+mutation you can you can get to know if
+you know your change is still firing if
+something is still updating pending
+stuff like this right so you see loading
+error and it's successful so in our last
+project we leveraged the used mutation
+to also refetch the data right but we
+also updated the response of that API so
+the cache response imagine our cache
+response is kind of stored like an array
+right so we're okay it's an object right
+let's just say it's an object we have
+name something in here and we have
+height okay something in here so
+basically when we used use mutation we
+were trying to simulate uh optimistic UI
+which means the second we make a change
+on the front end we want the data to
+also be revalidated but we want the data
+to instantly have the change in it okay
+we want to optimistically assume that
+the data changes or is going to change
+and that's 100% going to return a 200
+response and we're going to mutate the
+data so that way we have the updated
+State and because we're using react it's
+going to instantly update on the front
+end
+right so that was the power of use
+mutation now we are not using the
+optimistic approach here but just to
+give you an idea that you can use the
+used mutation hook to create this kind
+of behavior okay so you can use it as a
+state management approach to your inside
+your projects or in your application
+okay and essentially you have a mutation
+function right it takes a function that
+performs the data
+modification okay and a call back which
+provides the hooks for different stages
+in the mutation all right so you're
+going to see what we're I mean you're
+going to see that right here there's
+more to this it doesn't completely
+explain it but the better the best way
+okay it's right here actually so
+mutation key a unique identifier for
+this mutation right the reason is
+because we can cache it internally in
+react query and that's the exact same
+thing we did in the layout file right
+the other one is a mutation function the
+function that will be called to perform
+the mutation okay so kind of like um
+think about it as a server action then
+the query key it's optional and
+essentially it's the key to uh which
+let's see what they're saying here which
+query should be invalidated after the
+mutation is successful so remember each
+each request if we were using used query
+um we are basically sending in some sort
+of a key right the reason is because we
+are storing that data from that API resp
+response inside that key or think about
+it as the key is equal to that response
+from that API so if you want to
+revalidate that data and invalidate what
+we had previously then all you would
+have to do is pass the key and pretty
+much invalidate it right after the
+mutation is successful so that's why we
+have this query key in here okay next on
+success it's just a call back function
+that essentially allows us to show a
+toast message or something like that so
+you see how everything is handled in one
+single operation right and you get
+caching functionality which you will not
+get once you upgrade to next 15 or you
+know so I'm pretty much setting you up
+for Success okay so whatever project you
+use whenever you watch this video it's
+still going to be up to date as much as
+possible okay so let's go ahead and
+continue so I'm going to shrink this
+down and let's also shrink this a little
+bit more there's too much space there
+and in here we're going to pretty much
+say we're going to remove this and say
+const we're going to invoke use mutation
+and we're going to destructure a couple
+values from this so we need first the
+mutate and we need is pending okay so
+mutate is going to return some sort of
+data for us okay and down here actually
+I don't think it returns any data yeah I
+don't think it returns anything but it's
+a function you can invoke to essentially
+start the mutation process okay so in
+here now we're going to pass in an
+object for first one is a mutation key
+so let's go ahead and pass the mutation
+key Next Mutation function let's do that
+as well then our on suuccess function is
+going to be an arrow function which is
+going to give us access to uh these
+three variables but we only need data so
+I'm just going to remove everything else
+and if on success so we're just going to
+or give me one second oh so if the user
+passed in an on success then we also
+want to fire that one right so let's do
+that one first okay so if they provided
+any sort of success Handler then let's
+fire that so on success and then we're
+going to return a toast which comes from
+sonar and let's invoke that and pass in
+data. success so let me see sorry status
+oops something looks wrong here guys
+okay so this is going to be of type any
+H all right that's fine so we're just
+going to say status equal to 200 okay if
+this is true we're going to return
+something or we'll return something else
+okay just like this so what are we going
+to return here well we're going to say
+success or we'll say error okay and the
+second thing is the data or the options
+inside the toast so create an object in
+there and we're going to say description
+and we're going to pass in the data.
+data just like this okay now after on
+success on settled is another function
+so let's invoke this one as well and and
+we only need I think I don't think we
+need anything in here really so we can
+remove this and this is actually going
+to be an async function so let's name it
+this way so async function and in here
+we're going to get access to this Arrow
+right this Arrow function and here we're
+going to return await client. invalidate
+queries we're going to invoke that and
+we're going to say for the specific
+query key okay so let's pass that in as
+well all right awesome so that's how
+we're uh invalidating it once everything
+is successful so you can do it here also
+if you want but on settled makees sense
+based on what the AI was telling us
+right okay cool and now at the bottom
+once everything is done we're just going
+to return our mutate function here and
+is pending okay nice so now we can reuse
+this so let's import our used mutation
+data and the first thing is that query
+key so the query key key is going to be
+called invite Das member please do not
+make any errors in this because I cannot
+save you after that okay and here we're
+going to call we're going to destructure
+mutate and is pending and we also have
+to pass in some more data so it's the
+Callback function right so let's go
+ahead and pass that one in and we're
+going to get data here let's destructure
+that to get receiver ID and this is
+going to be a string and we are also
+going to get the email from this and and
+this is also going to be a string and in
+here we have to fire our a new server
+action called invite members so we're
+going to do that in here and pass this
+into this and that mutation function
+will fire inside this um this use
+mutation data okay so let's go back and
+I'm going to copy the name use I'm sorry
+invite members so copy that so it's
+easier to change it and let's go up to
+our server actions file or let's do this
+guys because we we don't really need
+this right now which is sending the
+invitation let's hide that for now and
+just like usual I'm going to put a work
+in progress flag and I'm going to say
+wire up sending

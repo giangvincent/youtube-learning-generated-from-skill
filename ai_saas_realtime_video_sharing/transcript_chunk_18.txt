@@ -1,0 +1,1196 @@
+ IM dashboard and
+you can see you have the super admin
+user click on this user and it's going
+to take you into a page that looks like
+this now you need to create the access
+key and you can create the access key in
+two ways One is using the shortcut here
+okay create access key or you can go
+into security credentials and then
+you'll have to scroll down until you
+find access key the header it sort of
+look like this and it'll say access keys
+and under that you'll see a create
+button and then you can create an access
+key from there but I'm using this
+because it's a shortcut so click on
+create access key and that's going to
+take you into a page that looks like
+this now our application of course is
+running outside AWS so for that reason
+you can click on this option right here
+okay which is you uh you plan to use
+this access key to authenticate workload
+running time in uh running in your data
+center or other INF structure outside
+AWS that's what we want so click on that
+and click on next and then it's going to
+ask you description tag value just skip
+over it click create access key and
+that's pretty much it now it's going to
+give you access key here like this you
+want to copy this and inside your uh
+environment variables you're going to
+find access key AC C
+sore key all in caps okay paste the
+value inside the access key and then for
+the secret key you're going to find
+another one inside your environment
+variable called secret key okay or just
+take a look at what it what it says
+inside your environment file and then
+you want to essentially copy this key
+and paste it in there okay and I'll also
+show you just in case uh how to get the
+right spelling so you don't make an
+error okay and I'll show you what it
+should look like and that's that's
+pretty much it okay and then make sure
+you click on done and that's it guys now
+you have your keys and you're all set
+ready to go all right now there's one
+more environment variable that we need
+and this environment variable is called
+bucket region okay and here you can also
+see the spelling of access key and
+secret key okay so do not make this
+spelling error now when you're passing
+in the region if you go into your AWS
+console and you can click on this and
+click on S3 or you can just look at S3
+right here or you can click on buckets
+as well okay it's going to take you to
+this page right where you can see all of
+the buckets you have created and in here
+we just created this new bucket you uh
+where we just created a new bucket
+you're going to see the AWS region right
+here and the value is only this section
+nothing else okay us us east2 I don't
+think you need to put all of this just
+this part right here so mine is us east2
+go take a look at yours so you know
+where yours is hosted and then get that
+string and populate your do environment
+file um under this specific key okay
+awesome now open up the terminal and I'm
+going to say npm runev for our Express
+server next I'm going to go to our
+desktop application and I'm going to say
+npm this is the electron right npm run
+Dev as well so run Dev and finally we
+also need the web application version so
+let me go ahead and grab that okay right
+here so I have this one set up awesome
+cool nice now hey I can see the video
+and I can also see this module right
+here and the other one our tray right
+here okay so we can go ahead and first
+ensure that our socket is connected and
+our socket indeed is connected so we're
+good to go on that side and our next
+step is we're going to need to try to
+record okay we're going to have to try
+to record and see what happens if
+everything works great if an error took
+place no problem we will solve that
+error okay awesome now go ahead and I'm
+going to put this in here and let me
+move this up here and let me record hey
+how's it going this is parin here from
+web prodigies and I am recording this
+video but unfortunately it crashed okay
+let me take a look at um what happened
+okay give me a second guys at our
+application which is our web application
+version and of course we didn't first
+create the endpoint right remember we
+were sending some data from our Express
+server right and we we have to listen to
+that on our web application version so
+go ahead and you want to open up this
+API folder in here and inside this API
+folder we're going to need to create a
+bunch of folders or routes that's going
+to help us accomplish this so the first
+one is called uh let me hit on this one
+more time okay we have to create a
+folder called
+recording okay so I'm going to say
+recording like this
+and inside the recording folder we're
+going to have a bunch of other routes
+that's going to help us accomplish this
+so first create another one which is a
+dynamic ID and inside that you have to
+create complete and then inside ID you
+want to create processing and then we
+also need transcribe right so I'm going
+to say let's create another one why did
+this do this okay don't make any
+spelling errors okay all right so
+complete processing and transcribe nice
+now first let's do the processing okay
+the processing route so I'm going to
+click on this and say create a new file
+and say routes oops what's going on here
+okay inside this one route. typescript
+and inside this first I'm going to
+export an async function okay async
+function and this function is called
+post all right and inside this we're
+going to first get our request which is
+going to be of type next request okay
+and we're also going to get some pams so
+which is the ID so let's go ahead and
+say pams and these pams are going to be
+as follows which is pams like this and
+that's going to have an ID which is
+going to be a
+string and I'm also going to hit enter
+here because I like to have actually no
+that looks horrible let me keep it like
+this never mind okay so first we need
+we're going to need to get the body from
+this so we're going to to say const body
+equal to await request. Json we're going
+to invoke that and then we're going to
+get our ID from the params as well so
+I'm going to say params okay um sorry
+equal to like this we can destructure we
+can also destructure directly in here
+but I'm going to do it down here and
+then I'm going to say const personal
+workspace ID equal to await client. user
+and client comes from Prisma client so
+let's grab that and I'm going to say
+user. find unique we're going to invoke
+that and in here we're going to pass in
+where and I'm going to say ID is the
+same ID and we're going to select the
+following info so we need the
+workspace like this and in here we're
+going to say where the user's workspace
+is of type
+personal and from from that we want to
+select this information we want ID set
+to true so we're going to get the ID and
+then we want to order by created at in
+this ascending order okay so
+ASC awesome now scroll down here and
+after this and guys also you should
+definitely put everything in a TR catch
+block okay I made this error before and
+it was just really annoying it doesn't I
+mean it's not going to break any I it is
+going to break something if you don't
+have TR catch but it's going to make it
+so much easier to debug right so in here
+you see we can just console and print
+the error right so I'm going to copy
+this and I'm going to print saying
+error in processing okay or let's remove
+this so we know this error is coming
+from this endpoint right so error or I'm
+just going to keep it error in
+processing video okay and let me go in
+here now and also print the error so I'm
+going to say error like this so after
+this hit enter and we're going to say
+start processing now so start processing
+video equal to await client. workpace do
+update and now what we're going to do is
+we're going to say where and we're going
+to say ID is personal
+workspace id. workspaces at z. ID okay
+and then the data we want to update is
+for videos and we're going to create and
+a placeholder right so we're going to
+say the
+source is going to be body. fil name
+file name okay all lowercase and then
+the user ID is going to be ID okay and
+after this green bracket or after let me
+see so this is a green bracket this is a
+blue okay so after
+videos right here after data you want to
+say select and in here we're going to
+select the user
+okay and for from user we're going to
+select the subscription and from the
+subscription we're going to select the
+plan itself so plan is going to be true
+okay and now after this down here you're
+going to say if start start processing
+video was successful then we're going to
+return next
+response. Json Json and we're going to
+invoke that and we're going to pass in
+the status of 200 and our plan is going
+to be start processing video. user.
+subscription. plan and if nothing
+happened here we're just going to return
+a status of 400 okay awesome cool now
+that we finished the processing route
+let's finish the transcribing route okay
+so we're going to click on transcribe
+and inside here we're going to create
+route. typescript we're going to export
+an async function called post and this
+function is going to do the following so
+first we need the request so I'm going
+to grab that so it's of type next
+request all right and inside this I'm
+going to also oh oh sorry we're also
+going to get the pams right so pams and
+this is going to have pams which is
+going to have an ID of string okay and
+now inside this function I'm going to
+say const body equal await request. Json
+and then I'm going to destructure ID
+from the pams okay and once this is done
+I'm going to say transcribe so const
+transcribe transcribed equal await
+client. video.
+update and in here I'm going to say
+where our user ID is going to be ID and
+the source is going to be the body. file
+name okay
+but we want to update the following data
+so we're going to say data is title and
+this is going to be the
+content and this content is going to
+come from our body right so I'm going to
+say const content equal json.parse body.
+content okay like this and now I can say
+content. tile okay and after title
+description is going to be content.
+summary okay I might need to change this
+let me let me zoom out a little bit I
+think I zoomed out zoomed in too much
+for you guys let me take a look at the
+other
+application and what are we doing in
+here
+so summary summary my passing any
+summary anywhere okay so I made the
+error here okay let me see if I have
+this spelling
+somewhere okay so all of this is going
+to need to change to this so so let me
+first click on this one change it to
+summary this one I'll also change this
+here as well a y okay summary and
+summary in here as well okay and that
+should not leave us with any errors okay
+no errors awesome okay not sure if that
+is going to cause any problems but I
+took a look at this in here and maybe it
+will because we have title and summary
+right and we have the title and summary
+as well so I just want to make sure I
+fix that
+okay all right then after this we also
+need the summary which is going to be
+the transcript so I'm going to say
+transcript and we're getting our
+transcript um from whisper AI okay
+awesome now after this down here we're
+going to say if transcribed if this is
+successful then first I'm going to print
+a message saying storing storing in KB
+okay and after this I'm going to need to
+get some options so const
+options equal to and the method is going
+to be post our URL is going to be um
+actually we can also see if this works
+first because H let me think guys give
+me a second okay so instead of this what
+we'll do in here is I'm just going to
+say if this is good to go everything is
+successful then I'm just going to return
+a 200 and I'm also going to put a work
+in progress flat flag and say wire up AI
+agent okay all right we need an AI agent
+to essentially enable communication
+between the the transcript and the video
+and the customer right because we're
+going to have this super cool AI feature
+where the user can also text the the AI
+and get responses right so we're going
+to need an AI agent that can handle the
+knowledge base and stuff like that so
+for that right here I'm just going to
+say next response Json like this and I'm
+also going to say
+console.log and we're going to print a
+green color icon and say transcribed
+okay all right awesome so now that now
+that we created this let's also do the
+complete process so inside complete
+route. typescript I'm going to export an
+async function called post we're going
+to invoke this and then here we're going
+to pass in the following so first we
+need a request from the pams I'm going
+to say request is next request okay and
+then after this we're going to have the
+pams so pams and this is going to be of
+type
+pams and ID which is going to be string
+and inside this we're going to say const
+body8 request. Json and we're going to
+destructure ID from pams and then I'm
+going to say um complete processing and
+this is essentially what we're going to
+do in here is we're going to go into our
+database and remember I told you in the
+starting that we're going to create that
+placeholder entry right we just need to
+update that uh that Boolean property
+processing to false so I'm going to say
+const complete processing equal await
+clients. video. update for this user ID
+and the source where it is this file
+name and we're going to change the data
+from processing which was true to false
+okay and if this is successful we're
+going to return 200 response and we're
+going to say next response. Json and
+return 200 and if it wasn't we'll return
+400 let me see if I'm doing okay if this
+is not I'm going to return 400 and I'm
+also going to
+console.log a message here saying
+something went wrong okay encryption
+went wrong all right awesome okay so now
+that we have this let me also make sure
+we have all other end points if not I'll
+come back and create that's totally fine
+okay let's go ahead and try once more
+guys so I'm opening up the terminal here
+make sure this is running make sure our
+Express is also running okay socket is
+also completed and I'm going to save
+this once more and try to connect the
+socket again all right nice or I might
+need to quit first guys sorry let me
+first quit and then I'm going to restart
+so npm run Dev you're going to see a
+sudden burst in volume give me a second
+okay all right cool now that we have
+this I'm also going to show you so
+everything is running here okay and we
+can try once more and see how it goes so
+you see socket ID was disconnected nice
+and we connected a new socket again all
+right so this is the video and I'm going
+to go ahead and try to record so I'm
+recording with this device and the
+screen that I'm recording with is going
+to be let me change it well not screen
+okay screen Well Screen two not screen
+one okay cool is it recording all right
+it is recording cool all right guys
+ready 3 2 1 app crashed again waiting
+for file changes before starting and it
+said status 500 so I'm going to stop
+this all right guys so something looks
+wrong I need to go ahead and fix this
+first so let me do that and then we'll
+continue okay so I found the error and
+it's super super annoying I'm just going
+to show you what exactly happened okay
+so first problem is I noticed that when
+I looked at the console the message or
+the error message that I was getting it
+wasn't very descriptive which means it's
+because the I mean the node modon is
+pretty much crashing and that's exactly
+what happened received 500 the other
+thing I noticed is we did not get this
+type of error so what that's telling me
+is the error is probably happening in
+some part in our application above this
+place because this is the first type of
+error that we're printing right and the
+other thing is I'm not printing any data
+like I'm not saying console.log data or
+anything so this data I'm getting is an
+eror log that noon is trying to give us
+that's pretty much it so what I did is I
+essentially hid everything so I
+commented out everything in our file and
+one by one I tested each and every
+single line okay only up till here
+because I know the problem was happening
+somewhere around this area and I also
+tested this section first and you don't
+want to test each line right you want to
+test each section and then based on each
+section then you go into it right so I
+tested this section this was good to go
+so video chunks were being saved but our
+processing had an error so I commented
+out everything in here and I knew it was
+going to be in here somewhere and then I
+noticed that this line wasn't here so if
+I mean if we don't provide any data here
+that also means that on our web
+application we're supposed to get a
+unexpected end of Json error right and
+that's exactly what we got in here right
+you see unexpected end of Json on so the
+fix here was just to say file name data.
+fil name and you want to pass it in here
+and that's pretty much it that was the
+fix okay so I'm going to try once more
+going to scroll all the way to the
+bottom want to make sure I'm recording
+the right screen all right and my socket
+is connected awesome and now let's go
+ahead and record hey how's it going this
+is parin here I'm recording this video
+to show you the power of opal now you
+can use opal if you want want to just
+send a friend or a family a good message
+or pretty much whatever you want you can
+also use it for client Outreach and in
+fact that's what I use when I want to
+help out clients in the field of SAS
+okay awesome so if you like this video
+and you like the software you can go
+ahead and you can go to opal web
+prodigies on YouTube and you can learn
+more about how we built this full stack
+application okay so I closed it and if
+you take a look at the file structure
+rure we see a temporary file okay and it
+looks like it also deleted it or did it
+hm so video chunk was saved something
+okay let's just take a look let me go
+into my AWS console and I'm going to do
+that off camera of course so just give
+me a second all right guys so I found
+the problem so you see here this is the
+order first we need to get the first
+chunk right so socket connected then
+first chunk then the chunk has to be
+saved and then every chunk that comes in
+has to be saved accordingly right in the
+right order and then when we hit stop
+the video should pretty much stop and we
+have to process the video and then
+upload it to AWS and then also delete it
+from the file structure this is what we
+should do now if you look inside our
+code you're going to find this beautiful
+error that we made here this right here
+was renamed to on start so what we did
+is we passed the on on the stop
+recording function which is right here
+which essentially emits the process
+video event we assign that to the on
+start instead so when we were recording
+what was happening is it was instantly
+stopping the video so because of that of
+course we're not even getting any of the
+thumbnails or we're not even getting the
+video itself so that's the first fix
+okay and I'm going to show you something
+right here so you can take a look at
+this let me move this into I'll just
+keep this out for now okay there you go
+you see our video looks amazing right
+and if you click on it it takes you into
+the video section and you can see you
+know pretty much the title whatever now
+the second error that we had to fix was
+inside our application itself so not
+this one we're going to go
+into let me see not this either okay
+this one and you're essentially going to
+put your cloudfront url okay if you
+don't know how to get the cloudfront URL
+I'm going to show you in just a second
+okay so you want to go into cloudfront
+inside your AWS console so you can
+search literally search for cloudfront
+in here and then you're going to find
+this uh option click on it and then you
+want to click on the distributions so
+it's going to take you into this page
+and then you want to click on your
+distribution okay the one you created
+and this right here is your cloudfront
+url okay so copy this URL and then
+you're going to go into your EnV and you
+want to add that URL without the
+trailing uh backslash okay and that's
+essentially going to help us render the
+video in the first place so that's why
+we weren't seeing any any video okay I'm
+seeing this error so I'm just going to
+refresh my front end and let me go ahead
+and say Bun Run Dev I can't type okay
+and let's also refresh this and let's
+give it a second okay there you go
+awesome so that fixed our problem where
+the video was not being saved and that's
+why if you had an opportunity to take a
+look at your dashboard you would find
+the video being created because we were
+processing it first and then we were
+saving the chunks okay so the video
+itself wasn't getting pushed to AWS okay
+it was only like the first section
+itself because when processing gets
+fired it does everything okay now the
+other problem I found is with the
+microphone so you're going to notice
+that the AI is still working it's
+working it does its job but there's no
+transcript of transcript for our video
+that's because I think there's no audio
+okay so you see right here I'm recording
+something and I was singing a song but
+nothing was working okay so our audio
+transcript is not being created so
+that's the next bug I need to solve
+which is why is it not even sending and
+I think it's something to do with
+electron and after that I think all the
+major bugs are pretty much solved and
+then we can move on to hopefully no more
+bugs
+okay all right guys awesome I will see
+you in about 10 minutes cuz I need to go
+get some food and I am starving peace
+out all right guys so I'm not entirely
+sure as to where the audio error was
+coming from but the first thing I
+changed was in here I had a if condition
+and I was rendering something else I
+think I was probably rendering false or
+something right so yeah I was rendering
+false if this does not exist and it
+doesn't really matter I just added that
+in there and I think that's not the
+problem I think it's the microphone that
+I'm using that is not compatible because
+it has a software and all that kind of
+crazy stuff so I think maybe that's
+what's going on okay because I recorded
+a video right here and as you can see
+all the way at the bottom testing out
+new microphone okay all I did was change
+my microphone input and that just fixed
+the problem so that could that's
+probably what's going on okay now if you
+click on it just to show you that it
+works um okay it looks like I also got
+oh I'm getting this because I'm out of
+memory my entire computer is getting
+fried let me go ahead and spin this up
+again okay there we go so first thing
+title it's exactly what I was talking
+about then we have the description which
+is pretty much it's pretty decent it
+does a job okay and if you click on
+transcript
+you can see it's giving us the
+transcript as well all right so a bunch
+of stuff is going on and I think the
+transcript might be wrong I think what
+I'm doing is I'm setting the transcript
+and I'm kind of mixing the transcript
+and the description so that's something
+that I might need to change but apart
+from that if I click on
+this hey how's it going just T
+microphone there you go you can hear
+it's a horrible microphone okay I'm just
+using the Mac the MacBook microphone but
+you can see it works okay so that's it
+for this part now we have a couple more
+things we need to fix um let me also go
+ahead and see if I can fix the
+description and the transcript bug okay
+all right guys now go ahead and quit
+your node modon server and also your
+electron server as well okay we don't
+really need it for now and you're going
+to open up your folder structure in your
+web application version and you're going
+to go to videos preview index. TSX and
+you're going to scroll down here and
+you're going to notice we have this
+editor component right so go in here and
+unmute uncomment this okay and if you
+don't have it just go ahead and type
+this out and um essentially we're going
+to build out this component and one more
+thing is scroll down here and if you
+notice inside transcript this was
+actually description you want to change
+it to summary okay and now let's go up
+all the way up here and we're going to
+copy this and we're going to open up our
+folder structure and inside the videos
+component we're going to create edit.
+TSX and now inside this I'm going to
+return a component using
+tsrce and let's rename this
+component now this is of course going to
+need those props that are being passed
+in so we need the title description and
+the video ID and I'm also going to go
+ahead and destructure these values and
+inside this component we're essentially
+going to render a model okay and this
+model is going to have a form where you
+can pretty much edit the video elements
+so let's import this uh edit video
+component let's go back into the
+component itself and now we can render
+out this component so let me see if I
+can okay here you go edit video see this
+right awesome so let's go ahead and
+return a modal component okay and this
+modal component is going to need a title
+and a description so I'm going to say
+title and I'm going to set something
+edit video details and you know
+description as well doesn't really
+matter just put something for now and
+then we need the trigger so for trigger
+I'm going to set this to a button
+component and this button is going to
+have variant of
+ghost not
+value
+variant of ghost okay and then we also
+need class name name so border 2 like
+this and inside this we're going to
+create an edit button okay so I'm going
+to use the edit icon so it just shows
+like this and you can give it a dark
+color if You' like let me go ahead and
+set one right
+now okay and you can also probably we
+can probably just remove this border
+right it looks horrible and maybe we can
+change this make it slightly
+darker okay all right that does the job
+job I think people understand right so
+when you click on it we can show all the
+details and we can go ahead and edit
+these items okay so the first thing is
+we're going to create a component inside
+this model called edit video form now
+I'd also like for you to take up a small
+challenge now the ideal user experience
+would not be this experience right here
+which is basically you know having a
+model and the user has to update the
+information through the model remember
+how we had the rename functionality for
+folders that would be the best
+experience okay so I'd like for you to
+try to see if you can create the same
+experience for this and what that means
+is when they user double clicks the
+title here they can directly change it
+and when they click outside it saves
+okay and the same thing for the
+description as well so I think this
+would be a great feature to have and I
+personally love it when I have to do
+that and I hate models okay so now let's
+go ahead and create this form component
+so open up your folder you want to
+scroll into forms right here and you're
+going to create a folder called edit Das
+video and inside this an index. TSX and
+you guys know a schema. typescript and
+let's return a component here and I'm
+going to rename this component and this
+component is going to need the video ID
+the title and the description so I'm
+going to grab all of this so that way I
+can populate it as default values right
+and in here I'm also going to
+destructure these values okay and now
+we're going to use a hook called use
+edit video so open up your folder
+structure go to Hooks and in here I'm
+going to create use edit video.
+typescript and I'm going to say export
+const use edit video okay and this is
+going to be an arrow function let me
+zoom in a little bit more so you guys
+can see clearly and in inside this again
+it's we're going to need to pass in all
+of the values right the video title and
+description that way we can set the
+default values using uh Zod forms so in
+here I'm going to say const and set this
+to use Zod form okay I'm going to invoke
+it and now I'm going to get access to a
+bunch of values so I'm going to go ahead
+and grab as many as I can
+get okay like this if we don't need
+something we can remove it I mean
+actually we don't need anything other
+than form submit register and errors so
+let me remove this watch we don't really
+need this just this is good enough okay
+and now we need to pass in the a schema
+so let's open up our folder structure
+and I'm going to go into our form why
+why did I lose access to the form oh
+okay it's right here so scroll up into
+your forms component and inside the
+schema we're going to say import I think
+you guys already know this stuff right
+so no need to type important stuff so
+we're going to get the Zod object and
+then we're going to create our schema so
+export const edit video infos schema is
+z. object with the title description and
+that's it okay title is z. string with
+minimum of five characters and if and we
+can also provide a message here saying
+the video title must be at least five
+characters and this will be used for the
+error message and for description we're
+going to say z. string. Min 100 and the
+video description must be at least 100
+characters now let's go back and let's
+quickly pass in the schema like this and
+let's import the schema okay and next
+after this we also have to pass in the
+mutate function now for mutate we're
+going to get it from use mutation data
+so I'm going to say const use mutation
+data and we're going to invoke that and
+now we're going to get access to mutate
+and is pending so let's grab these
+values vales and now we can pass those
+values in here so after this we can say
+mutate like this and then we're also
+going to need to pass in some default
+values right so I'm going to pass those
+in as well so I'm going to say title and
+description okay now for the use
+mutation data in here I'm going to pass
+in the mutation key first so this is
+edit Das video and then we're going to
+need a callback function and this
+callback function is going to give us
+access to data which is going to have
+our
+title which is going to be a
+string and our description which is
+going to be a string as well and after
+this we're going to basically pass in a
+server server action that's going to
+help us change this data so This Server
+action is called edit video info okay
+and we just need to pass in the
+information that we have so far so first
+thing we're going to need inside This
+Server action is of course the video ID
+so we can update for that video ID then
+the next thing that we need is the data
+so data. tile and data. description okay
+awesome so now that this is done let's
+go ahead and create that also we need to
+just pass in the the key for the
+mutation not mutation key but the query
+key so I'm going to go ahead and say
+preview Das video okay all right now
+let's go ahead and build this out so I'm
+going to open up my folder structure
+going to go into actions into workspace
+and inside here I'm going to say export
+const edit video info which is going to
+be an async function and inside this
+first thing we're going to need to do is
+we're going to need to capture the user
+information right or actually we don't
+even need to do that what I would
+suggest guys is you take this server
+action and try to figure out a way to
+just put it in another server server
+action so we can just fire some default
+data okay like verify user okay
+something like that so down here I'm
+going to essentially get those values
+that we're passing in as arguments right
+so let's grab those and then I'm going
+to pass in a TR catch and inside the TR
+catch I'm going to say const
+video equal to await client. video do
+update so essentially first we're trying
+to um we're trying to essentially find
+this video with the video ID that's
+passed in right so you're going to say
+where okay where the video ID sorry guys
+where the ID is like the video ID that's
+passed in and after this we want to pass
+in data and for data we're going to just
+pass in the title and the description so
+these are the fields we want to
+essentially update and after this if we
+got a response and everything is good to
+go we'll return 200 and say video
+successfully updated if not will return
+404 and say video not found or in here
+will return another 404 as well okay
+that's pretty much it now let's go back
+and import our beautiful server
+action did we already have this of
+course I don't think we have it yeah
+what am I saying never mind okay I just
+s thought I saw something it was a
+little confused there okay so now that
+this is done this Hook is created we
+also have to return all this data so I'm
+going to say return and then an object
+on form submit register errors and is
+pending okay now let's go back and now
+inside our edit video form we can use
+our new hook so const we're just going
+to use this for now and then I'm going
+to say use edit video and now we can
+destructure all the values so error is
+spending on form on form submit and
+register and now I need to pass in our
+video ID the title and the description
+so once this is passed in I can now
+create my form so
+form like this if it will give me okay
+thank
+you now I have to pass in my on submit
+which is going to be the on form submit
+and the class name is going to be
+Flex Flex
+Das
+column Gap D
+y-5 okay and inside the form form
+element or the form itself we have to
+first have input Fields right so the
+first one is called form generator you
+guys know this magical component that we
+created right so let's go ahead and
+import this form generator component we
+need to pass in the
+register let me also open this so we can
+see what's going on okay pass and
+register and is it even rendering
+anything I don't think so okay that's
+because we haven't imported it so let me
+go ahead and import this component so
+now we can see what's going on okay nice
+so we have the form component form
+generator component in here and for
+register we're going to pass the
+register that we just got from our hook
+errors the name which is title input
+type the type which is text the
+placeholder and the label itself okay so
+now when you click on it you see there
+you go now for some reason default
+values is also not being set but that's
+something that you can just look into if
+you'd like but I think it should
+technically do it because of register
+let me take a look guys give me a second
+so use Zod form I have handle submit in
+here default
+values okay so if you want you can
+technically pass in default values into
+this just take this um you see the third
+one so schema mutation and default
+values right so schema mutation and
+default values so what's what why is
+this not really working it should work
+okay I think I know why all right it's
+not too big of a deal um you can take a
+look at one of the last videos I think I
+have a better approach to it but because
+you have to reset some values and stuff
+right I'm not really bothered too much
+um I just want to make sure that our
+elements are working as fine right as
+intended so the next one is the register
+again for the description so register
+label errors name input type is going to
+be text area and the number of lines you
+can reduce this to four or five I'm just
+going to put seven here or five sounds
+better and then placeholder we're going
+to say video description so the user can
+also update it directly from here okay
+and this is not hap this is Gap Dy of
+five that's it so now you can also
+update the elements of these uh the
+video file itself okay great job so now
+let's go back into our component right
+here because we need to pass in our
+props and we're going to pass in the
+video title and description oh that was
+okay never mind thank God I thought I
+had to go ahead and set up reset and
+reset form values or on all that kind of
+weird stuff weird stuff but okay so it's
+working sorry about that it's just
+because we did not pass in the video ID
+and the title and description here again
+apologies on that okay so let's go back
+and if you scroll down you're going to
+find another edit video right here so go
+ahead and unmute M this one as well okay
+so that way we can have that component
+show right here as well so you can edit
+here so yeah guys I would like to see
+you take this up as a challenge and try
+to do the uh double click for this as
+well I think that would be a really nice
+feature to have and just to show you our
+transcript is showing the right
+transcript now um and it looks like the
+description is pretty solid okay pretty
+AI generated but you can do some
+prompting I'm sure you can do that now
+there's one more amazing AI feature we
+need to still create this is the AI
+agent and in my opinion I absolutely
+love this feature because I myself would
+use it as much as possible the AI agent
+is smart because it's aware of the
+context of the video that means it knows
+every single thing that's mentioned
+inside the video itself super cool
+feature right so that means if someone
+wants to ask a question they can get
+answers from that video in the context
+of that video now this feature can be
+really useful in a course creation you
+know application SAS application for
+example let's say that course creation
+platform gave access to opal right they
+partnered up with Opel and said hey you
+can host your videos inside this let's
+create some partnership here right and
+essentially when you share your videos
+and you pretty much put it into opal
+sorry you put it into their platform you
+get you you can also give their students
+right their students access to this AI
+agent so if they have questions about
+course modules they can ask the AI agent
+and it will give them answers and
+another cool feature is let's say if
+they want the time stamp of a video that
+they want to revisit but they just
+forgot which specific module it is the
+AI agent is aware of all the knowledge
+and it can tell the user that you know
+this is the specific module and this is
+what I got from it this is going to help
+you right super helpful feature another
+one is imagine if we want to explain our
+modules or or not explain but basically
+communicate all of our modules but in
+different languages this is a complex
+task if someone doesn't understand
+something and you only explain in
+English well that's a big population
+that you also want to help out right but
+this AI agent can also explain in
+different languages so you see the
+possibilities are pretty much infinite
+and we are able to help more people by
+just having this AI agent feature right
+but before we build that I also want to
+show you another powerful feature or not
+a feature essentially it's just the
+homepage inside our dashboard and this
+homepage is going to act as a mode of
+communication between you and your
+customer okay that means in this page
+we're going to have a way to not
+essentially send email marketing but
+Market in a less aggressive Way by also
+conveying the message and the power of
+using opal and they themselves will see
+how powerful it is because of the
+features we're going to put inside the
+homepage okay so let's go ahead and get
+started with that now go ahead and pause
+what you're doing I'm going to explain
+some Concepts that are going to help you
+build smarter and much more scalable
+user experiences for your website or
+your SAS application
+now in most SAS applications we're going
+to have a mode of communication right
+between our SAS and our customer some
+might even choose to have multiple for
+example customers can maybe subscribe to
+an email marketing channel and they can
+get email messages right emails that
+essentially show them the new cool
+features that our SAS offered right or
+we could have another Channel which is a
+YouTube channel right and we can
+probably share new messages new features
+inside this as well another form could
+be something like a newsletter right so
+there you see there are different ways
+of us communicating with our
+customers now in my personal opinion
+what better way to show them the power
+of opal other than just using opal
+itself to deliver our message if we
+could figure out a way to deliver our
+message to our customers without them
+having to look into their your email or
+a YouTube channel or subscribe to a
+newsletter that would mean that we have
+successfully showed the power of opal to
+our customers so I decided to have a
+homepage and the homepage is going to
+render out a bunch of videos that are
+recorded by the team by the opal team
+okay and this is a much better less
+aggressive approach to speak to our
+customers because first they get to see
+the power and impact that opal makes
+because they themselves are learning how
+to use opal by just watching this video
+cuz we can have like a tutorial in here
+teaching them how to use opal or we can
+also showcase new features so you could
+essentially have a section here called
+new features and you could share the new
+videos down here right this brings
+infinite possibilities and also you're
+able to build something a little more
+interactive right it's not just hey
+here's an email take a look at it this
+is a new feature go by right nobody
+cares we want to build a relationship
+with customers and what better way for
+the CEO to literally take a video and
+say hey this is me using the software I
+just want to show you the power of opal
+and I just want to send a message across
+to teach you how to use it that would
+make a big difference and we need to
+make this work inside our application
+but there is a problem sure we can go
+ahead and just create a video and then
+we can store all of those inside a
+separate table inside our database and
+we can render out that data on the
+homepage we can do that of course but
+that brings a lot of restriction to what
+we can show on this page first we would
+need to either build a full front end
+right that means we would have to have a
+whole different page or like sort of
+like a dashboard like an admin dashboard
+to give access to different entries
+right we can have different entries in
+this table and the user or the admin
+would have to go in there and populate
+it but now essentially we're creating a
+whole different application so we would
+need to build a whole team to
+essentially handle this aspect which is
+our admin dashboard because our other
+Dev team is going to be focusing on
+building the product which is our which
+is basically our primary source of
+income and we're also going to need to
+make this admin dashboard secure that
+means authentication is going to need to
+be strict we're going to need to test it
+we're essentially pushing ourself back
+probably 2 3 months
+just putting in time and effort into
+something that's not a direct return on
+our investment and if you ask me I'd
+rather have my team focus on building a
+stronger product delivering a powerful
+message and improving the user
+experience providing more features and
+in turn you know increasing the lifetime
+value of my customer than just creating
+something that doesn't do anything and
+there's a lot more things that we're
+going to need to do in order to manage
+this data and the other thing is is the
+other option is the user can just I mean
+our one of our admins can go directly
+into the database and populate the
+database itself but that in itself just
+doesn't sound like a good solution or
+something that can be scalable what if
+you have a Content marketing team or
+someone that knows how to manage the
+content on your website you would also
+want to give them access to that portal
+or to that admin portal so that they can
+go directly in there and change whatever
+dat the whatever data they want and the
+data will automatically populate on the
+front end I'm sure you guys know what
+I'm talking about but this is CMS which
+is a Content management system that can
+essentially help us manage data in a
+user interface and also populate the
+data on the front end that means it's
+sort of like a like a no code solution
+but that brings up another problem if we
+need to render this stuff on our web
+application we're going to need to
+connect the CMS itself into our
+application and usually this is a
+restriction with most CMS providers and
+what I mean by that is usually what you
+find online is they give you access to a
+website hosting service or some sort of
+a web Builder or something like that
+where you cannot extract this feature in
+itself and use it inside your web
+application and that's when Wix Studio
+comes in so Wick studio is also
+supporting this video so that's why I
+want to give them all the support by by
+showcasing their amazing CMS features so
+with the help of Wick Studio we're going
+to get access to a CMS feature that is
+Standalone that means we don't have to
+leverage their web pages right we can
+use our own web application because we
+get access to the Wix data API and
+because we're getting access to this we
+can essentially communicate with their
+CMS but we can also make queries we can
+filter and sort data the way we like and
+since we're already powering up stuff
+with AI we can also use this feature and
+we can connect it with AI and get much
+more tailored responses and I've also
+taken a look at other options out there
+for CMS and Wick Studio does a pretty
+good job because other CMS providers
+you're going to need to upgrade in order
+to get maybe 5,000 or even 10,000 or
+even 50,000 items but Wick Studio can
+get you up to 100,000 CMS items that's a
+lot of data and we can

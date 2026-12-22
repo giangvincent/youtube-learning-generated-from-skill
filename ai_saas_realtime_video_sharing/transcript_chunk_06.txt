@@ -1,0 +1,1174 @@
+ we can now create the create
+folder uh action right here okay so
+we're going to pass in a prop right away
+away this is the workspace ID okay
+because we have to create the folder
+under this workspace ID right so we're
+going to say props or actually we don't
+have to say that we have to say pams not
+props pam. workspace ID and now we're
+going to have to create this component
+so open up your folder structure go down
+to globals we're going to say create Das
+folders what am I typing folders and
+index. TSX and inside this component I'm
+going to render out the create folder
+component okay Now quickly go back and
+import so we can also see what we're
+building all right and it's pretty much
+the exact same thing the only difference
+the only difference is the server action
+that's being performed right okay now
+inside the create folders I'm going to
+add a work in progress flag called add
+create folders the reason is because I
+first want to see some folders before I
+create them right so let's go back here
+and let's create our folder section and
+then we we can get back to this because
+we already know what this is going to
+look like right I already showed you
+right here with the workspace it's
+pretty much the same thing we're just
+going to have to first render out
+folders to see the UI and make sure our
+layout looks great and then we can move
+on to creating this little button here
+okay and the button literally doesn't do
+anything and I I would like to use
+optimistic UI for this as well I'll see
+if it works um I'll see if I can figure
+out a way to do it in the in this short
+span of time and if it does great I'll
+show you how to do that okay so a really
+really cool feature anyway so right down
+here first thing is create a section tag
+and for this section tag give it padding
+y of nine okay and inside this we're
+going to say tabs content and import
+this from our UI folder for the values
+we're going to say if this is videos
+then we're going to render something in
+here we're going to essentially um
+render the videos itself right because
+archive we're not really building that
+I'm going to leave that up to you as a
+bonus okay but I want to show you how to
+do this section alone right so we're
+going to create the video section in
+here and inside this we want to show the
+folders okay so these folders are going
+to be another component which are it's a
+new component so don't import the
+folders from the Icon okay so folders
+like this and I'm going to instantly
+pass in the workspace ID because inside
+this we're going to need to pull all the
+folders itself right so I'm going to say
+pams workpace ID like this so then I can
+pull in all the folders for this
+component okay so now open up your
+folder structure scroll down to Global
+going to shrink all of this as well and
+now I'm going to create another uh
+folder in here called folders and inside
+that I'm going to create the index. TSX
+okay and in here of course you guys know
+the drill just return a component and
+change it to folders first we already
+have this workspace ID being passed in
+so I'm going to capture that okay okay
+and then I'm going to go back and import
+our folders component from the
+components folder not from Lucid react
+and now that should no longer scream at
+me nice okay and now the first thing I
+want to do in here is I'm going to use a
+hook here called use Query data to get
+all the workspace folders right so
+that's essentially our first step so
+first thing that I need to do in here is
+get folders okay then I want to also
+maybe you know give a way to add this to
+some sort of a optimistic UI data right
+so if we have an optimistic variable let
+me change this optimistic variable I
+want to add the new data that was
+created to that right so I want to pick
+it up from here as well so not just the
+response for that's coming from the API
+but also this optimistic UI variable
+right so that might be another step to
+perform here and then I'll see what else
+we need right but for now let's go ahead
+and try to render out all of these
+folders so first thing is we're going to
+create a class name for the container
+Flex Flex Das column and gap of four and
+inside this another div with flex items
+Center what is this okay Flex item
+Center and justify Center uh justify
+between and the next thing we need here
+is a div inside this and this div is
+going to have the following class name
+so Flex items Center and gap of four
+okay so just to show you what we're
+building as well inside our figma file
+we're building this beautiful design
+right here okay so first thing is we're
+building this and then we'll build this
+section so inside this div right here
+we're going to have the folder Duo tone
+icon and we're going to have an H2 tag
+with the following class name not
+children class name is going to be text
+um with a special class so I mean
+special color code so we're going to put
+b d BD all right this is the text color
+and then the text is going to be Excel
+okay next here I'm going to set this to
+folders and all right there you go so
+now we can see the folder title and now
+after this we want to create another div
+with the class name Flex items Center
+and gap of two okay and after this in
+here I'm going to have a paragraph tag
+with a class name set to text and I'm
+going to provide this same color that I
+had in here so put the hashtag so please
+pause and type this and after that I'm
+going to say more okay now here the user
+can essentially pretty much see
+everything so you can also change to see
+all but um or see scroll whatever you
+want right more sounds better to me and
+arrow right this one should be good to
+go here and we have to also give it a
+color cuz I don't like this color it's
+too bright so I'm going to say color
+like this and maybe we can also change
+hm let's change this to c all I like
+what we have in here right C all this
+might be better okay see all scroll for
+more whatever okay next after this div
+right down here all right the second div
+not the first div we're going to create
+our section so we're going to say
+section like this and this section is
+going to have a class name but this
+class name is going to need our CN
+function because we're going to pass in
+some Dynamic variables and if data exist
+then we'll return that data okay and for
+that we're going to need to maybe pass
+in a class name to hide these elements
+right and the other thing is if it's not
+a 200 response then we want to show no
+folders exist right stuff like that so
+that's why we're going to need this uh
+CN function right here but for now just
+for the sake of this section to show you
+what it looks like I'm going to skip
+over this and just render out a folder
+inside this section okay okay so let's
+go ahead and first create the class name
+in here so I'm going to skip over the
+first part again like I'm saying
+skipping over that and just putting the
+default class names okay so it's going
+to be Flex item Center gap of four
+overflow X Auto and with of full all
+right now if we have no 200 response
+then we're going to show something else
+in here we're going to essentially um
+what is this get all I think I pasted
+something by mistake see all okay if we
+have a 200 response from this API call
+then uh if we don't have a 200 response
+then we'll essentially render out
+justify Center okay I know it's not
+going to make sense right now but just
+hang on okay for now just build out this
+one single folder so I'm going to say
+folder in here like this and now we can
+go ahead and create that folder so
+inside this you want to create another
+file called folder. TSX and I'm going to
+return a folder just like this now this
+is going to need a couple props right
+the first one is name the string and
+we're going to need optimistic which is
+a Boolean and count okay because there
+might be some uh videos inside each
+folder right so that's why we need this
+so let's go ahead and grab string ID uh
+name which is string ID string
+optimistic which is Boolean count which
+is a number okay and finally we need to
+also destructured from here so I'm going
+to destructure everything nice and now
+we're going to need the path name so
+let's go ahead and say const path name
+equal to use path name and let's invoke
+that and also change this to a use
+client component now go back and also
+import our folder okay so now oh I
+imported it from the wrong folder the
+wrong section so this one all right guys
+in this in this directory and this is
+going to need all these props it's going
+to scream at me but for now it's fine
+okay so why do I need the used path name
+well it doesn't really matter okay first
+of all just want to give you a heads up
+because you can change this to a link
+element and when the user clicks on that
+link it can take them to that folder
+that's fine as well but I want to show
+you how to programmatically send a user
+to a different page this is very
+important in development especially in
+nextjs because you're going to need to
+leverage the router API you want to use
+router. push okay so I just want to show
+you a different way of doing the exact
+same thing so don't worry if you if you
+wondered why didn't I use the link
+element that's the literally the only
+reason okay so first thing is I need
+path name here and then I'm also going
+to get router okay and then next we can
+go on to building the Styles and stuff
+but for now I'm going to say use router
+and I'm going to import this so first
+thing is this div is going to have the
+following class name so you want to
+remove this and you want to use the CN
+function invoke it and inside this for
+now I'm going to pass in the default
+Style
+okay and the default styles are going to
+look as follows all right so we're going
+to say Flex hover BG neutral 800 so when
+I hover over this it shows this really
+nice color and the transition is going
+to help me create this fade effect okay
+the subtle transition effect and then
+cursor pointer duration 150 so it
+happens over 150 milliseconds item
+Center Gap two justify between minimum
+width of 250 padding y of six padding X
+of four rounded large and Border one
+pixel okay so you can already see the
+folder structure form right that's
+pretty much it so now we have this in
+here the next thing is when the user is
+trying to uh maybe update the state or
+create new elements we also want to have
+the loader state right so before that
+since I'm only trying to render out the
+element in here I'm going to say work in
+progress add loading States okay just
+like this nice now in here I'm going to
+create um the loading component loader a
+d r why is it not showing the right
+loader
+component okay it wanted to import it
+for me from from Lucid react so I'm
+going to try to do it one more time okay
+nice this this really hates me man okay
+loader and for the state I'm going to
+show false okay just to hardcode it for
+now and inside this we need a div first
+and the class name is flex Flex D column
+gap of one pixel okay and now inside
+this div we can essentially show a
+paragraph tag and this paragraph tag is
+going to have text- neutral D300 or let
+me see 300 like this all right nice and
+in here we can render out the name so
+name just like this okay nice now we're
+not going to see anything in here
+because we haven't provided a name so
+I'm going to go back and I'm going to
+say name equal folder title just as an
+example okay okay and I see some
+unexpected end of Json what is this
+error okay never mind it was just magic
+and that's it now you can see the folder
+title is rendering right and the next
+thing we need down here after the
+paragraph inside the div itself right
+right here is a span tag and the class
+name is going to be text small text-
+neutral NE Neal and this one can be 500
+and this is going to be the count okay
+so the number of videos so count
+actually we did not create that yet
+right oh we're passing it in right here
+sorry guys so count or zero so if
+nothing is there just show zero folders
+and I'm going to say videos like this
+okay zero videos guys sorry not folders
+okay nice and that's it now we also need
+to render out the folder Duo tone so I'm
+going to import that just like this and
+now we should have the folder icon right
+here okay nice you can also reduce the
+height height of this let me see if I
+have any padding what if I change this
+to four huh maybe that looks slightly
+better I guess right all right that
+looks so much better and that's it so
+now if I go back and if I duplicate
+folders in here let's see what that
+looks like okay it's going to sort of
+aen side to side and you can also scroll
+past it okay that's the whole point of
+this and of course if you click on one
+we want to have the functionality to
+send the user to that page and also have
+it as the active state right so there's
+so much stuff we need to do in here and
+also what if the user wants to update
+this title right that's another feature
+we want to add and I think I want to do
+that optimistically I'll see if I can um
+let me remove this and let's go into the
+folder itself so we can make those new
+changes okay so now we have the router
+here all right guys so just give me 2
+minutes I want to help you understand a
+small web development concept okay I'm
+sure I don't need to explain this
+because you guys are SAS developers
+right you're business owners who are
+only here to make money I know but I
+want to also help the few other students
+who are learning web development as well
+I know there's a bunch of you guys who
+are here trying to learn web development
+too so I'll just show you okay so in web
+development when you have a Dom
+structure that looks like this you're
+going to have elements that are of
+course nested within them right a click
+event fires from the nested most event
+um elements that event will fire up the
+tree okay it'll literally go up the tree
+from here and then go to the outermost
+layer this is called event bubbling okay
+I don't want to get into too much detail
+but I'm just saying this will happen if
+you have two click handlers that are
+nested okay so to show you an example
+right now I have a click Handler right
+here called on double click that is on
+the paragraph tag and I have one that is
+on the entire element itself the div
+okay now if I double click the div of
+course it's going to show running right
+but if I double click the paragraph tag
+it's going to show fired and running as
+well so that shows that the event is
+bubbling up the tree okay now what is
+the purpose of me explaining this I want
+to create a feature when I click on the
+element this is basically right here if
+I single click on this tab I want the
+user to get navigated to that page and
+when the user double clicks on the text
+not on this because if you double click
+and have a click Handler then the first
+click Handler is going to get registered
+and it's going to immediately redirect
+the user so we can't do that right so
+single click on the tab and doubleclick
+on the folder title and when the user
+double clicks I want to give the user
+the ability to directly change this
+right here itself okay and I'm going to
+see if we can wire up optimistic UI to
+show the change in real time all right
+that's why I wanted to explain this
+concept so we're going to essentially
+stop propagation and that way we can uh
+pretty much prevent the event from
+getting you know from the event bubbling
+to take place okay so first thing we're
+going to do in here is we're going to
+have an onclick Handler so the onclick
+Handler here is for the single click to
+redirect the user and then we're going
+to have an on double click Handler right
+in here and you can also have a regular
+click element in here as well because if
+the user tries to click the title and it
+doesn't take them to it doesn't route
+them to the page they're going to be
+quite confused right so you can have the
+single click element in here as well if
+you want to okay so let's first go ahead
+and finish this part which is handle
+folder click okay so I'm going to remove
+this and I'm going to say handle folder
+click okay like this and this is going
+to be a function so we can invoke it in
+here actually sorry we can't invoke it
+we have to go up top let's remove this
+and that's why we don't need to I mean
+if you're passing an error function then
+you need to invoke okay right now I just
+want to keep it like this we can say
+const handle folder on click and we can
+pass in the Callback function and this
+is going to do the following first thing
+is we're going to say if there is um if
+there is data right or actually we'll
+just do this right now this is going to
+make sense for you so router. push and
+we're going to use back tick and we're
+going to push the user to the following
+path name slash folder slash and this
+can actually we can remove this now
+right
+so path name why is the bracket not
+closing okay slash folder slash and then
+we can put the ID okay the ID that we
+get in from this folder as a prop so let
+me also shrink this so you guys can see
+more all right so that's the handle
+folder click so when you click on the
+folder itself it's going to redirect
+them so as you can see it redirected me
+through a page of course it doesn't
+exist but that's the whole point of that
+okay then we're going to have another
+click Handler here and this click
+Handler is going to be called handle
+name handle name double click okay and
+this is going to be an arrow function in
+here as well and we're going to get our
+event in here okay now we're going to
+need this event to stop propagation so
+we're going to say e. stop propagation
+and we also need some react types in
+here it's going to scream at me so I'm
+going to call this react. mouseevent and
+in here I'm going to pass an HTML
+paragraph element okay so I'm going to
+stop propagation and after this now I
+can fire the rename functionality so
+first thing is let's go ahead and create
+a state for it so I'm going to say const
+on rename and set on rename that's equal
+to use State we're going to invoke this
+and this is of course going to be a
+Boolean so I'm just going to set it to
+false for now and the next thing I need
+is some refs to keep track of uh to
+basically change the value that's inside
+an input field that we're going to get
+soon okay that way when the user is
+changing the name this turns into an
+input field okay just keep that in mind
+so let's go ahead and create those refs
+so first one is Con const input ref and
+this is equal to use ref okay just like
+this input use ref this is an HTML input
+element type and or it's going to be
+null okay the next ref we need is the
+card ref essentially this ref okay so
+I'm going to grab that ref as well it's
+called folder card ref and it's an HTML
+div element or set to null okay then I'm
+going to create two helpers here it
+doesn't really matter you don't need to
+do this and uh it's called rename and
+renamed okay and all they do is they set
+this value to true and false all right
+the next thing I want to make sure is my
+on double click has the handle name
+double click function uh The Click
+Handler and the on click here has the
+handle folder click Handler on it okay
+nice next thing is we're going to need
+some optimistic stuff in here right and
+for this first we're going to need the
+use mutation data so I'm going to say
+const equal to use um use mutation data
+and I'm going to invoke that and from
+this of course we're always going to get
+our mutate and is pending so I'm going
+to get those right away and now the
+first thing is the keys that we need to
+pass in here mutation keys and the
+mutation keys for this one is going to
+be called rename folders okay and the
+second one is the Callback function that
+is going to help us make this change
+here so I'm going to pass in a callback
+function and next we need the uh let's
+see what we have in here okay we have
+the query key and the query key here is
+going to be called workspace folders
+okay so let me put this in a string and
+finally we have one more which is a
+callback function I I believe on success
+right so when this API request is
+successful what do you want to do well
+we want to essentially change this
+rename function this rename value to
+false that's what we want right because
+when the user is editing it we want to
+show the input field and we'll do that
+when renamed is when this on rename is
+equal to true and when it's false we're
+going to remove it so that's why we need
+to pass in that callback function so on
+success it will be fired in here okay so
+renamed not rename all right and this
+needs a comma here okay awesome now what
+is this callback function it looks like
+there's some error here um okay it has
+to be a mutation function right so first
+thing we need to do is we're going to
+get the data from here right and this
+folder is going to need the name
+which is the string so let's go ahead
+and destructure these values and the
+next thing here is we need to return a
+server action okay so that server action
+is called rename folders and of course
+for now we can just invoke it and I'm
+just going to copy this name of the
+folder and now I can go into my
+workspace file right here under actions
+and I'm going to say export PST rename
+folders is equal to async function okay
+because it's a server action and this is
+going to need first the folder ID which
+is a string and we also need the name
+that the user was trying to change it to
+right so first again you guys know the
+drill get a TR catch block the folder is
+equal to await client. folder. update
+okay and for this what are we going to
+update well we want to update for this
+specific folder ID so where the ID is
+like the folder ID that the user passed
+in here and the data that we want to
+update is the name okay hope this makes
+sense and next if the response was
+successful then we're going to return an
+object here with status set to 200 and
+we also need data and we're going to set
+data to folder renamed okay but if
+everything else failed something
+happened wrong we're going to return a
+400 response and say
+folder does not exist okay and now down
+here we're going to return a 400 saying
+or 500 saying something went wrong okay
+so oops some oh this should have an E I
+think right not really sure but oops
+probably so something went wrong all
+right let's go back and quickly grab the
+server action all right and now we need
+to pass in those values so the folder ID
+is essenti
+going to be what the user is working on
+right so let me search for this right
+here this ID so go ahead and pass in the
+ID and the next thing we need is the
+name right so let me remove this and for
+name we're going to say name like this
+and okay looks like our query key is
+also passed in the success Handler all
+right nice now we need a Handler to
+invoke this mutate right what is that
+Handler well that Handler it's it's just
+the update folder name and that's going
+to happen when the user clicks on the on
+blur for an input field okay if you
+don't know what on blur is then that
+that's fine I'll I'll pretty much
+explain it to you while we're developing
+but we're going to say update const
+update folder name equal to an arrow
+function and this Arrow function is
+going to give us access to the event so
+I'm just going to call this event like
+this and in here first we're going to
+make sure that we have values that are
+stored inside the input ref and this
+folder ref all right because if nothing
+is in here that means those values
+aren't appended correct and the next
+thing is we want to make sure that the
+input ref's current value does not
+contain the event Target okay because
+when we're trying to make the change we
+want to make sure that we don't have
+those elements itself right because if
+the input field is still existing on the
+page then that doesn't really make any
+sense right that's why so in here we're
+going to say if the input ref. current
+if there's something that we stored
+initially in here right if that exists
+and folder card ref. current if these
+two exist then in here we're going to
+check for the opposite right remember I
+just mentioned so we're going to say
+input ref. current do contains and we
+don't want it to contain the
+event.target as the event sorry
+event.target okay not as node we're just
+typ casting it as a node right and this
+event is e down here and if or sorry or
+null okay so essentially we need to also
+typ cast this so I'm going to say as
+node and essentially we're checking if
+the current contains this Target and if
+it or if it is null and we're trying to
+get the opposite of this okay and then
+the next one is and pretty much the same
+thing but for the folder current ref
+okay and in here I'm going to change
+this to folder card ref like this let me
+put this on two different lines if it'll
+allow me to okay nice and what are we
+going to do in here well we're going to
+invoke mutate and pass pass in the
+optimistic UI update for the name okay
+so down here first we're going to make
+sure the input ref. current. value exist
+okay because it's input field right and
+if there is a value then we're going to
+invoke mutate like this and in here
+we're going to pass in the object with
+the name property set to the input ref.
+value so input ref. current. value okay
+value like this or if nothing exists
+then we'll invoke
+renamed okay just like this nice all
+right looks great and of course as you
+know when we're mutating it right here
+this will also invoke the renamed once
+it is done by default so we don't have
+to invoke it here you can if you want
+but we only want that to happen once
+everything's successful right so you can
+provide that directly in here itself
+that's the that's why we needed this on
+success Handler okay all right now going
+back down here first we're going to
+provide the ref which is a folder card
+ref and we also need the input card ref
+right the input ref so let's go ahead
+and build that out so Above This
+paragraph I'm going to say on renamed or
+on renamed it actually create that
+variable up here on rename okay so this
+means if we are actively trying to
+change the name if this is true then we
+want to do something in here or we want
+to do something else in here okay so
+what do we do if this is true well if
+this is true we're going to be returning
+an input
+component okay just like this and again
+guys you can do error checking if you
+want you can make this modal anything
+you want but I like it this way cuz I
+want to instantly give the user the
+ability to edit right so we're going to
+add the following in here so first
+placeholder and the placeholder is going
+to be the name itself so whatever they
+have right here right this is going to
+show up in there and then after that we
+want to pass in a class name and the
+class name is going to be border dnone
+underline and we want
+text-base with a full outline
+none text of neutral of 300 BG -
+transparent and padding of zero okay so
+p 0 nice and then we have to provide the
+ref itself so ref equal to input ref all
+right nice now this paragraph we're just
+going to remove it and paste it as the
+else block okay so let's try and see
+what happens okay so it looked like I
+clicked on it and it went to a different
+page so let let me try double clicking
+all right so I think the reason is
+because on the paragraph we also need to
+have an onclick Handler that's going to
+do the following right we need to get
+the event here and we need to stop
+propagation here as well or else the
+single click is going to go right back
+up right so let me try to see okay it
+looks like it is still sending the user
+back let me test it out okay now it
+looks good all right so you see we're
+editing but something seems to be off
+let me take a look as to what's going on
+so let's go into console Let's uh get
+the errors and I'm also going to clear
+everything in here okay all right so
+okay there we go so we need to set the
+rename to True right so handle name
+double click well after stop propagation
+what do you want to do we want to set
+rename right here and invoke this okay
+so now when we click this there you go
+now it's pretty much editable oops I
+went to a different page so if you click
+let me go back one more
+step okay so if I double click this I
+can essentially change it but it
+requires me to click once more which is
+really weird let me see if there are
+some autofocus options that I can add on
+this element so Auto or focus autof
+focus let's see what this does let's
+refresh okay nice so now I can change it
+to testing click out but it's not going
+to save right the reason is because I
+don't have my on blur Handler set up so
+we're going to go in here and we're
+going to invoke on blur we're going to
+add this prop and this prop is going to
+hold the update folder name okay and
+let's see what seems to be the issue
+here okay so on blur H let me do it this
+way and get e in here and pass an E I
+mean it's going to get e anyway but okay
+so okay this just the event that we're
+getting from here right that's pretty
+much it so let me go ahead and add this
+event so let me see if I can ask the AI
+to do it to resolve this error you need
+to specify the correct type of the
+event okay let's apply that and let's
+accept all right so this is focus event
+HTML input I'll go up top and I might be
+able to do the same thing here as well
+or maybe not uh cuz this is not a focus
+event what is this is not generic it's
+not generic then how was I able to do it
+in here oh react dot sorry guys react
+dot Focus event okay I think that solved
+the problem let me try so I have this if
+I click out not sure what happened but I
+may not be able to see it right now cuz
+the folder technically does not even
+exist right so did I get an error here
+no I didn't get an error either all
+right guys so one more change I'm going
+to make here real quick is if we're
+currently renaming the folder I think it
+makes more sense not to trigger um a
+second click right cuz you're currently
+editing this folder right so that's
+something you might want to add and I
+also hate the fact that I added
+underline in here so I'm going to remove
+underline and I would like the padding
+to actually stay the same Let me refresh
+this real quick so click here okay so
+it's not the on blur is not firing if we
+need to click outside I believe let me
+take a look so all right guys so the
+first thing is uh the first change I
+made here
+is this one which is on the on blur I
+removed the rename okay because
+technically speaking the rename should
+happen from the call back right right
+here so I remove this and the next thing
+is I notice that this is being firing
+fired right so everything's working I
+think the issue now is that we need to
+First create a folder this is not a real
+folder right if you remember it's a fake
+folder right so we need to set that up
+and we also need to get this from the
+API responses because the optimistic UI
+is not going to work if that doesn't
+exist right so let's go one step back
+and which is the folders index. TSX and
+let's first complete this step so first
+thing is we need to get all the
+workspace folders so I'm going to say
+const equal to use Query data we're
+going to invoke this and for the key
+we're going to pass in workspace Das
+folders okay and then after for this
+we're going to need a callback function
+and this callback function is going to
+take the get workspace folder callback
+um server action Sor and we're going to
+pass in the workspace ID which comes in
+from here okay so let's grab the
+workspace ID and let's pass that in here
+nice awesome and now because this is a
+client component you want to scroll up
+top and you want to change it to use
+client just like this all right now the
+first thing is when we're creating a
+folder again we're going to have a query
+key right just like how we have
+workspace folders we're going to have
+one uh similar to this called create
+folder right now with the help of that
+create folder query key we're going to
+be able to get the latest variable that
+comes from our mutation State and if you
+don't know what this is that's totally
+fine because it's just the syntax of
+react query okay react query gives you
+access to something called variables
+okay and these variables have uh the
+latest state that was changed so
+essentially it's like imagine it keeps
+track of the state the new things that
+you just created during the mutation
+state right and when you are mutating
+something it essentially stores the new
+data in there okay and once that's
+completed so once the data uh once the
+API call is successful these variables
+get reset and then it essentially
+invalidates the previous responses and
+it gives you the upto-date information
+so that's kind of what happens happens
+under the hood I hope I got it right
+because there's a lot of stuff inside
+react query but that's pretty much it
+okay so let's go back in here um into
+our I'm also going to close this and I'm
+just going to refresh the browser okay
+nice so that's the optimistic variable
+that we need to create down here okay so
+first thing I'm going to say cons equal
+to use mutation but this is called not
+data it's data State okay it's a new
+hook that we need to create that's
+essentially going to give us access to
+that uh to the mutation data that I just
+spoke about right the optimistic
+variable so open up your hooks folder
+and you want to click on the use
+mutation data and at the bottom here
+we're going to export const used
+mutation data State and this is going to
+need our mutation key that I just spoke
+about right and this is going to be of
+type mutation key just like this sorry
+and in here we're going to say const
+data equal to use mutation State and
+this comes from react query okay and
+essentially this will return that data
+that we need okay and we're going to get
+the latest variables that means the
+newest data from this updated workspaces
+data and then we're going to return it
+to the front end okay that's basically
+it so once we get this we need to invoke
+it and we need to pass in some options
+the first one is Filters so what are we
+filtering for well we're only filtering
+for the mutation key next what do we
+want to select so select like this and
+we're we're selecting and this actually
+takes an arrow function and in here
+we're selecting the variables and the
+status right but we're going to get the
+mutation from here so that way we can
+get access to the variables and status
+from this mutation and down here we're
+going to return a new object with
+variables and this variable is going to
+be set to this the mutated uh State
+variable so we're going to say mutation.
+state do variables like this and we're
+going to rename this as any for now and
+next thing we need is the status this is
+going to be mutation. state. status okay
+awesome and now at the bottom here which
+is right after this data object we're
+going to say const latest variable equal
+to data at data. length minus1 okay just
+like this and finally let's return an
+object here with the latest variable and
+I'm going to go back and quickly import
+the New State uh the new used mutation
+date State data state that we just
+created okay now first thing this is
+going to give us the latest variable so
+I'm going to grab that and I need to
+provide the uh the query keys right this
+one is called create folder because when
+we create the folder like I said that is
+also going to be um optimistic right
+we're using the mutate function so
+through this latest variables we can get
+the latest folders okay next we also
+need to get uh we also need to destruct
+structure the status and the data from
+this latest variable right so actually
+sorry guys from this latest data right
+here this data up top so first we're
+going to say status or actually first
+let me say data as folder folders
+actually let me create a uh a prop prop
+type here so I'm just going to scroll up
+top and I'm going to say type or export
+type folders props equal to an object
+and the first thing I'm going to need is
+the status itself and then we're going
+to need the data right so I'm going to
+say data like this and let me also
+complete this so data we're going to get
+counts and that count is going to be an
+object with videos and videos is going
+to be a number right the number of
+videos itself and we're going to expand
+on top of this so right after this uh
+purple bracket we're going to say and
+the following which is ID name created
+at and the workspace it belongs to okay
+and there types as well well and this of
+course is going to be an array and now
+we have these types that we can use for
+this data so we're going to say data as
+folder types and now we can folder props
+and now we can get the data and the
+status okay and this data of course um
+is this data here is actually the
+folders sorry guys and this is going to
+be the status so essentially just
+renaming this okay all right nice cool
+and now the next thing is um we we need
+to check if the data is fetched so
+everything is successful right so if is
+fetched and the folders exist then we're
+going to dispatch something to a Redux
+store so we can essentially store that
+data and we can render it on the client
+okay all right guys now please just
+pause what you're doing and just focus
+for a few minutes because I want to help
+you understand how react query Works in
+our application so I'm going to
+essentially uh explain the use mutation
+use M mutation data State the uh
+prefetch queries how the you know how
+the query Keys work how the mutation
+Keys work what is the mutation function
+all of that stuff cuz I realized that
+you guys are going to need this
+eventually I don't want to give you all
+the research work um because I feel like
+this is an important topic right so I'll
+I'll kind of break it down for you so
+you understand every single thing in the
+simplest manner okay in the simplest
+possible way so everybody can understand
+and there's also a Redux store that
+we're adding in here right like I
+mentioned and I want to help you
+understand why we need the Redux store
+in the first place and if it's you know
+if there was a bypass for it and all
+that kind of stuff okay so please just
+stop what you're doing I'm going to also
+put a Tim stamp for the section in the
+video so when you watch other videos
+that we create in the future I feel
+react query is insanely powerful and I
+might probably use it in there as well
+so after this hopefully you don't hate
+react query and you start to love it and
+you see the power of react query in your
+nextjs application okay
+so the first thing is why are we even
+using react query the main part is to
+fetch data and to cach this data all
+right basically it boils down to this
+thing now sure we can use something like
+axios axos is great to fetch information
+as well now the most important part to
+keep in mind is in nextjs 14 caching
+still happens right you can still cach
+data but once next ps14 goes to 15 once
+the update comes out you are no longer
+going to have this by default so there's
+no more caching available to you so what
+does this mean this means if you have
+data that is the same thing that over
+and over again in your application your
+app is going to refetch data every
+single time so you're going to need to
+wire it up in the first place you have
+to wire it up do some you know uh I
+think maybe provide some variables at
+the top of the file to essentially let
+nextjs know that that file has to cash
+the responses I'm not entirely sure how
+we are going to be doing it in X1 15 but
+um that I know that in x14 there's
+something that we can force Dynamic and
+all that kind of stuff on the top of the
+file right so it might be something like
+that so these are one these are two of
+the main reasons why we need this now
+there's one more amazing reason why we
+need react query it is State Management
+in a server component does this even
+make sense probably not right so let me
+help you understand even more so let's
+say you made an API request so you made
+an API request right here let me just
+zoom in so an API request was made
+inside your server component okay so you
+made a request to get
+workspaces okay this is the server
+action it's not really an API request
+just think about it as a server action
+so you did this in the server page now
+what's going to happen is This Server
+action is going to return some data
+right you're going to get a bunch of
+data in here so let's say for example uh
+it's an array of workspaces right so ID
+and we'll have an ID in here and then
+we'll also have something like name okay
+and we'll have name for now I'm just
+going to say parents workspace all right
+so we'll get some data from this API now
+we know for a fact that this data is
+going to be exactly the same in multiple
+Pages at least until the user changes it
+correct so if I wanted to get the same
+data in an another component let's say I
+had another server component in here so
+this is server component number one okay
+and then we're going to have server
+compon oh why did this shrink server
+component number two all right let's say
+we want to get the same workspace data
+inside server component number two and
+maybe this is like a page that renders
+out all the information of the workspace
+itself right like let's say in this page
+we're going to show the ID and the name
+of the workspace now what I'm going to
+need to do in here is is make an API
+request again so I've already made this
+API request request twice right now
+first benefit is if the data was cached
+right if this data was cached then this
+API request is not going to go through
+essentially it's going to just return
+cash data which is great and we can set
+that up to do it accordingly but what if
+I don't want to even make the API
+request all I want to do is keep note of
+the ID that was used to make this API
+request so there's a specific ID okay
+and this ID is what we call the query
+key okay so let's say the query key for
+this was equal to workspaces okay I
+think it's different in here but you get
+the idea so let's say the query key was
+workspaces instead of just making the
+API request and then having the server
+to do everything we can use our own
+brains right and we can decide when we
+want to get the um the cached data or
+not and now that we're saying in here
+instead of making the API uh request
+why don't you just give me the data for
+this specific key query key so instantly
+it's going to go in and it's going to
+grab this data and give it to
+me okay so this the first benefit of
+using this so I can control when I want
+to get the cach values or not right and
+then there's another benefit to this
+what if now I know okay I no longer want
+the old data I want to get the new data
+well all we would have to do is passing
+an invalidate argument right and based
+on the invalidate argument it will just
+invalidate this query key and it will
+refetch the data and store the new data
+okay and we don't the cool thing is we
+don't have to do too much work to make
+this possible it's very simple right all
+we have to do is have a argument that's
+being passed into that function and we
+just have to invalidate the response
+there and I'll also show you code now so
+it you understand what which piece of
+code does this okay so this is a premium
+opal code base that we give out for
+Prodigy University students so it's
+going to look different but I just want
+to show you what's going on right so
+take a look at this right here we have
+something called use Query data and this
+is essentially taking in a key which is
+the query key and you can take a look at
+this as well you see query key and all
+it's doing is it's going to return the
+data that we need all right and in here
+you can also pass in the API uh API you
+know um function or we call it the
+server action right so you can pass in
+the server action and it will invoke the
+server action it will get you the data
+for this thing okay so that's what the
+used query does under the hood the used
+query helps us make that API request
+right here so this to get data we use
+use Query okay so use Query equal get
+data um with a query key okay so hope
+this is clear in here let me also redo
+this I made a spelling spelling error
+okay so use Query helps us get data with
+with a query key okay so that's how
+right here we're going to instantly get
+the data that is stored in here and then
+we can do whatever we want from from
+here on okay so now the data that was
+fetched from this specific used query
+with this specific key is in a way
+cached so I can get this in any file I
+want
+even if this state was changed okay so
+technically under the hood how this
+works is it stores it as a form of State
+okay it's still data because you cannot
+use state in a server component it still
+stores it like a like a state all right
+like a like response data right now
+let's say the user made a change here so
+this change change from parents
+workspace to Joseph's workspace okay so
+if it changed like this essentially we
+also want to get that up-to-date data
+right and we want to get it in real time
+so this will also fire like a state
+which is super super powerful so any
+part in our application will also update
+in real time all right and I'll show you
+how we can get access to that uh that
+data as well so now that we understood
+how to use used query which is to get
+any data with the

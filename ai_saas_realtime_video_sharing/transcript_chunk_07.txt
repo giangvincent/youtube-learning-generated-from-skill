@@ -1,0 +1,1172 @@
+ query key and the data
+gets cash so we can use it in any file
+to fetch the same data at any time let's
+understand what the Ed mutation data
+does instead okay the used mutation data
+right here is a uh is basically Ed
+mutation we just called it Ed mutation
+data and essentially what use mutation
+does is it gives you access to a mutate
+function okay this mutate function when
+you invoke it and you pass in some data
+which is the um let me see if I can show
+you an example right here you see we're
+we're invoking mutate and we're adding
+the new data that we need to add to our
+to this specific um workspace folder
+query key right so right now if we had a
+query key called workspace folders if we
+want to add new data to it we would just
+say workspace folders please you know um
+basically revalidate this key right
+revalidate this API endpoint with this
+key and what I want you to do is pass in
+this new data into this mutate function
+right here and that way in another
+component in a whole different file I
+can access this in real time time I can
+access this mutate date uh sorry data
+okay so as you can see here now in my
+folders component I'm saying use
+mutation data state which is essentially
+the used mutation State okay where all
+we're doing is we're passing in that key
+that we used to create this new data and
+when we try to use the use mutation date
+uh data state it essentially returns
+this exact value so take a look at that
+so inside this under the hood we have
+used mutation state right we pass in the
+mutation key which right in here is this
+one create folder so for create folder
+only we are filtering only for create
+folder I want you to select these the
+data that I need and return it to me
+well what is that in here it's going to
+give you access to the mutation and this
+mutation is this right here whatever you
+passed in okay so this part is stored as
+the variables it's a new data right
+remember I told you in one of the other
+um I guess slides which is this is the
+variables that variables is a realtime
+data right or temporary data so
+essentially it takes this and it stores
+it as a temporary
+variable okay and you can get access to
+it through mutation. state. variables
+this is under the hood so you don't have
+to care about it but essentially you get
+access to whatever you passed in here
+inside this all right next we have
+something called status and the status
+is again under the hood as well the
+essentially react query keeps track of
+the status of this API response and
+request okay so it knows if it is still
+pending if it was just made if it was
+successful and based on that it will
+return this data we're just returning a
+a piece of data right here so we can
+take a look at the status and
+accordingly render out the variables
+because this is temporary real-time
+optimistic UI okay so that's the the
+whole point of using the used mutation
+state so let me write it in here so use
+mutation state is basically going to
+help us get the latest optimistic data
+okay data that was sent into the mutate
+function when it was called using use
+mutation okay I hope that makes sense so
+this one right here now another question
+you might have is how does it invalidate
+the request when we are creating a new
+folder so right in here for us mutation
+we passed in the key right for this
+specific mutation then we passed in a
+callback function and this is a server
+action okay and the server action will
+essentially go in you know behind the
+scenes and it will add the data and it's
+also going to revalidate this endpoint
+and the reason why we pass this endpoint
+in here is because all folders come
+through the workspace folders so if we
+revalidate the endpoint then we're going
+to get the new data which is the one we
+just created plus the old data okay so
+let's go into use mutation and take a
+look at that as well so in here we have
+use mutation which gives us mutate and
+is pending this is that state the status
+sorry not status guys sorry it tells us
+if it's pending or not all right that's
+pretty much it don't get confused with
+status all right but that this is
+basically what it does then in here
+we're just passing the um the mutation
+key and the mutation function that we
+wanted right so in here this is the
+mutation key this is the mutation
+function which is a server action and
+then we have on success and on settled
+on success all we're doing is returning
+a toast and we're showing like success
+everything is completed and we're
+passing a description in there as well
+and if the user has a specific type of
+on success they want to perform we will
+invoke that one as well but in here we
+did not pass in any on success so it's
+good to go but if you wanted to show an
+alert message again you can do that in
+here as well all right but that's pretty
+much it for on success now on settled
+what we're doing here is we're saying
+await client. invalidate queries okay
+and this is essentially invalidating
+based on the query key that was passed
+in so this workspace folders so that's
+how we invalidate all right so now you
+know use mutation State then you know
+use mutation in itself right uh let me
+do this real quick all right nice and
+then we finally have one more which is a
+prefetch queries okay that is actually
+very straightforward just think about it
+this way you cannot use usequery in a
+server component can you no because it's
+you know only allow to be used in a
+client component it's a hook so react
+query has a different way where you can
+prefetch data on the server and render
+it on the server side and that data is
+also cached okay so you can instantly
+get access to it through the used query
+hook if you're using it in a different
+file so now you know what is the pref
+fetch queries as well all right nice
+that's pretty much it so let's go back
+to our code right here and let's once
+more have a final summ of all of this so
+you truly understand what's going on and
+yes this is a new library for us as well
+um I try to use something completely
+different and just because it's so much
+more powerful than just using axios and
+it's time we move to something more
+advanced and not just be beginner SAS
+developers right so the first thing here
+is we need use Query data okay we have a
+use Query data hook which is essentially
+used query under the hood it helps us
+helps us fetch or get data with a query
+key that's it okay that's the purpose of
+the used query data so we pass in the
+query key and we can also pass in the
+server action and it'll essentially just
+return that data to us okay next we have
+something called use mutation the Ed
+mutation is used when you need
+optimistic updates to the data and you
+also want to get data from uh get um
+sorry not get data you want to fire
+functions on settling and on completion
+right just think about it like this
+right so and you also want to revalidate
+the
+data okay this is why you would want
+this so use mutation as a way to create
+an optimistic entry into the data that
+we've already fetched that way you can
+render it out like a like a state on the
+component then we have the use mutation
+State and this helps us get whatever we
+added optimistically to this um data
+response right so in here if you added
+an object with new data you can access
+that data from the use mutation State
+okay and you can do that with the help
+of a query key again all right nice then
+prefetch queries help us make an API
+request and kind of store it and kind of
+render it on the server side that's
+pretty much it all right so I hope this
+makes sense rewatch this and come back
+to it when you need to so it makes a lot
+more sense as you go on as time moves on
+but I just wanted to point this out
+right uh because how this works is we
+would be the the reason why this could
+be confusing for a lot of people and it
+it is confusing for me as well is
+because in here we have something called
+mutation State data create folder but no
+one's going to know where this is coming
+from right there's no way there's no
+single source of Truth as to where to
+look for this so the way this work works
+and I know this Library could really be
+improved but the way this works is it
+gets entangled in code right but it
+helps you save like hundreds of lines of
+code and it's much more efficient and
+again it gives you a lot more power over
+just an axios response and request okay
+so that's the problem because it
+interven it it kind of interleaves all
+of the code files because here you have
+create folder and in a different file
+you have the create folder that's the
+reason why you're getting this in here
+right because if you're getting used
+mutation data state that means you need
+to have created the state using used
+mutation somewhere else right so that's
+the confusion where is that file coming
+from that's the problem so all you need
+to understand right now is when we're
+making when we're storing some
+optimistic data in one location we can
+access that optimistic data in another
+location in real time of course using
+the use mutation data State all right
+and use Query can help us fetch data
+with the query key and the prefetch
+queries help us pretty much pre-render
+data on the service side that's pretty
+much it okay now let's skip over this
+and let's go to the next part down here
+which is the Redux store so um the Redux
+store technically is not needed we don't
+even need Redux in here because the
+power of this the I mean react query is
+super powerful it pretty much like
+replaces Redux and if you watched my
+videos in the past you will know that I
+have pretty much created a Redux like
+Library completely from scratch and
+showed you how to use react context API
+under the hood right you can watch plura
+that's one of my biggest videos and that
+video went absolutely viral because of
+the capabilities of an of a software
+like that right and in that application
+we used Redux um sorry we did not use
+Redux we used react context API under
+the hood okay so I showed you in detail
+how we can build something exactly like
+Redux but but in this project I also
+wanted to introduce you to Redux
+Concepts that way you remember you know
+how Redux works and not just react
+context API and the reason is because in
+a production environment you will never
+want to use react context API if you
+want to keep track and you want to get
+the benefits of bug tracking the uh you
+know the Redux Dev tools and all this
+kind of fun stuff right so if you're
+using react context API you're not going
+to get all these features So eventually
+you're going to need to move to Redux so
+it's better to in ruce everything to you
+okay so let me first show you what we're
+going to I mean we're not really using
+Redux that much in here but I'll just
+show you what we're doing right so every
+time we add a folder let's say if this
+is um our folders array right every time
+we add an a folder in here we're going
+to put a folder like right here right so
+folder is going to be added in here and
+then we're going to add one more uh
+inside our Redux store and as we keep
+adding we're going to constantly keep
+updating this right now the question
+here is what if I want to move a video
+inside one of the folders right the way
+I would do this if I was using mutation
+I could just use use mutation and update
+the data right but we don't want to do
+that I want to show you how to do this
+through Redux so you understand Redux as
+well and that's why we're just using
+Redux okay there's nothing there's no
+clever reason why we're using Redux it's
+just that I want to help you guys
+understand Redux as well and that's
+pretty much it so the for now the main
+purpose as to why I would need Redux in
+here is we're going to need it to move
+videos from one folder to another folder
+okay that's pretty much it okay so now
+that we know what the latest variables
+is right here this is essentially those
+variables that we passed into the mutate
+function hopefully now you have more
+context as to why we need to render this
+out at the bottom because when we are
+adding a new folder we want to render
+this data right here okay because it's a
+new folder that was pretty much added um
+as optimistic UI okay so first thing now
+now hopefully you understand why we need
+these keys to be without any spelling
+errors right so something doesn't work
+the way you expect to First Look at the
+spellings you've written for the keys
+and then you can debug from there so now
+that we have this we have to go ahead
+and set up Redux right because um or
+actually not very important right now
+I'm just going to hide it for now we'll
+come back to this later okay so first
+thing is scroll down here and where it
+says CN function remember I told you we
+have to add some values in here based on
+the status right that's what we're going
+to do so we're going to say if status is
+not equal to 200 okay it's not equal to
+200 so something went wrong then we will
+render out a special style in here
+called justify
+Center okay and if not we'll render all
+of this okay cool the next thing is
+let's scroll down here and I'm going to
+remove this folder for now I'm going to
+open a curly bracket and I'm going to
+say if stat status is equal to oh sorry
+is not equal to 200 then we'll do
+something right here if not we'll do
+something right here now if this was
+successful uh if this was not successful
+right status is not equal to 200 we're
+going to return a paragraph with a class
+name text- neutral and I'll change this
+to 300 okay and we're all we're going to
+say is no folders okay so no folders in
+workspace like this all right so no
+folders in workspace nice and then down
+here um we want to return a react
+fragment and inside this react fragment
+I'm going to say if latest variables if
+this exist and latest variables. status
+equal to pending okay you see we're
+getting some states right this is coming
+from the react query under the hood okay
+if it's equal to pending why did it not
+give me
+pending pending then we're going to
+return the folder but this folder isch
+technically just going to be a um pretty
+much like a placeholder okay and we'll
+create the styles for that in just a
+second but let me first finish this
+section and now after this we're going
+to say folders. map because we have all
+the folder data that's coming from here
+right this one right here so this data
+pretty much because we used usequery to
+fetch the data right from workspace
+folders we're going to rename that to
+folders here and we're going to return
+that so we can render it down here so
+we're going to say map and for this
+we're going to get the folder itself and
+we're going to return another folder in
+here but we're going to put all of the
+values all of the props that it needs so
+we need name count ID and key okay and
+you can get it from this right here so
+uh you can type this out pause the video
+and just type it real quick okay now for
+this one we need to provide the name and
+the ID of the newly added folder right
+and of course you didn't see it I mean I
+did technically show you another slide
+of what it looks like but when we are
+calling the mutate function
+right the mutate function from another
+file which is the create folder file
+we're going to be passing in an object
+right that object is going to have the
+name and the ID so that's what we need
+in here to show the um optimistic UI so
+I'm going to say the name is going to be
+the latest variable so this one latest
+variables okay variables. name and the
+ID's latest variables. variables. ID
+okay cool that's pretty much it and down
+here we also have to pass pass
+optimistic because we're going to need
+to set up some stuff in here so let's go
+into this component so first let's
+render out the optimistic UI so down
+here in the first div based on the CN U
+sorry based on the optimistic prop that
+was passed in we're going to say if
+optimistic exist then we're going to
+show opacity of 60 okay so I'm going to
+put 50 for now and I'll change this to
+60 and put a comma right after this okay
+so that way it just shows like a blurred
+element so they can't really well
+technically they can click on it but
+just to show that it was just adding in
+there right you don't even have to do
+that because you can just uh pretty much
+roll back to the previous data it will
+do it automatically and uh react query
+does that for us so that's another
+amazing reason why to use react query
+okay all right then we also need this in
+one more location I think let me see
+okay I think we are good to go all right
+we're good to go in that so I'm going to
+go back to this uh folder right here and
+let me make sure I have everything in
+here as well okay for now I think we're
+good I'm going to add another work in
+progress flag saying add Redux stuff for
+folders okay so I can come back to this
+now I want to go into the page. TSX and
+I see uh something in here called create
+folders right so I want to complete this
+component so I can render out folders in
+the in this section so first thing is
+I'm going to render a button in here so
+I'm going to say button component and
+give it a class name and the class name
+is going to be as follows so it's going
+to look like this all right so please
+add the bg1 d1d 1D text 707070 Flex item
+Center Gap to padding y of 6 padding X
+of four and rounded to L and inside the
+button we're going to say we're going to
+add the folder plus do aone I made a
+spelling error there but that's fine
+create a folder like this and let's see
+what's wrong with this button why did it
+not import
+okay that should fix that error and it
+also needs an onclick Handler so as you
+can see here we have the create folder
+right so when you click this we want to
+create a folder but we're going to add
+the optimistic UI data which is we're
+going just going to call it Untitled
+folder okay so up here we're going to
+say const on create um actually sorry
+this is called const we're going to
+destructure something that gets returned
+from this it's called use create folders
+and this is another hook that's going to
+help us create folders using the
+mutation and stuff like that okay so go
+down here inside hooks I'm going to
+create another file looks like I just
+jump to a different file okay we're
+going to say use create folders.
+typescript and in here I'm going to
+return um okay I can't do that I have to
+sorry I thought this was a component so
+we're going to say use create folders
+equal to an arrow function right and
+this Arrow function is going to take in
+um the workspace ID which is going to be
+a string and in here first we're going
+to say equal to use mutation data right
+because we're making a change to our um
+our data that was previously returned
+back from the workspace folder key right
+that's the API request we made to fetch
+all the data for the workspace folders
+so since we're making a change on that
+we need to use the use mutation data and
+this is optimistic stuff that's pretty
+much it so now this is going to give us
+access to mutate so let's grab that and
+the first one is going to be our key so
+this is going to be be called create
+folder this is the mutation key okay not
+the query key and next we have to pass
+in a call back function this is actually
+the server action so the Ser action for
+this is going to be create folder and of
+course we don't have this right now so
+I'm just going to say create folder and
+I'm going to invoke why is it importing
+that create folder all right and we'll
+invoke this for now and then we'll get
+to that in a second and then next we
+need to pass in the query key itself
+right so the query key is going to be
+the third parameter so right here the
+query key is going to be workspace
+please don't make any errors here okay
+workspace Das folders just like this all
+right nice now let's go ahead and create
+the server action So This Server action
+can be inside the worksspace do
+typescript inside actions so I'm going
+to say export const so create workspace
+folder sorry create folder and inside
+this first changes to an async function
+and this is going to give us the
+workspace ID which is going to be a
+string and in here I'm going to use a TR
+catch block okay try catch const is new
+folder equal to await client import that
+client. workspace do update okay and for
+this we're essentially going to add a
+new worksspace to it right so where for
+the ID is workspace ID the data that we
+want to add is going to be like this so
+we're going to say data um folders and
+we're going to create uh we can pass a
+name and videos and I think that would
+probably make more sense but for now let
+me just do it like this you probably
+want to pass an Untitled in here right
+but um yeah you probably want to pass an
+Untitled in here let me see so name I'm
+just going to say Untitled okay that
+should be good and for ID I think that
+should be fine okay CU it's going to
+autogenerate and next we're going to say
+if new folders if this is successful and
+this is actually not folders this is
+folder so if this is successful right
+we're going to return an object and in
+here we're going to say status of 200
+and then we want to pass in the message
+and this message is going to be new
+folder created okay nice and I'm going
+to copy this and down here I'm going to
+catch an error and here also you can
+catch an error saying 400 uh could not
+create folder right and down here you
+can also pass actually this is already
+going to get caught by the bottom if
+there was any error so this can be 5 100
+server error and say oops something went
+wrong okay nice I'm going to go back and
+quickly import the create folder server
+action and I'm going to pass in the
+workspace ID okay now the reason why I'm
+using this Hook is I want to return a
+call back function that that they can
+use to invoke this mutate okay so all
+I'm going to do is I'm going to say on
+create new folder which is a call back
+and in here I'm going to in invoke
+mutate so let me remove this we don't
+need this really I'm going to invoke
+mutate and I'm going to pass in the name
+I'm going to call this Untitled right
+like this and for the ID I'm just going
+to pass an optimistic ID okay just
+something like this for now all right I
+think I made a spelling error there we
+go that should solve that problem nice
+and after this we also have to return
+the oncreate new folder right so on
+create new folder nice now let's go back
+and import the used create folder and
+let's also grab this one from here and
+this needs the workspace ID so I oh I
+have to actually first get it from here
+so workspace ID is going to be a string
+so I'm going to get it from here and in
+here as well so let me grab this all
+right nice and now I can use workspace
+ID cool oh sorry guys this has to be
+destructured here um workspace ID all
+right
+awesome so this okay so since this is a
+client component scroll up top and you
+want to change this to use client first
+thing nice and now this Handler click
+Handler can be passed in directly into
+this button so we're going to say
+onclick and we can pass in the oncreate
+new folder so when we click this button
+it's going to invoke this function the
+mutate and it's going to pass in this
+right and now inside our folders
+component this is a client component of
+course right we're using the used query
+hook uh sorry used mutation data state
+in here which is going to give us the
+latest variable so this will update in
+real time based on this query key right
+and uh this is mutation key sorry not
+query key so based on this mutation key
+the latest variable will update and
+accordingly we should show a folder
+right here okay and it should be gray
+out that's what should happen Okay so
+I'll go ahead give it a shot and
+hopefully it works if not we'll find the
+solution all right so let's go ahead
+click on create folder there we go looks
+awesome great job guys and now if you
+refresh you're going to you're going to
+notice this folder will still be in here
+okay let me try to rename this okay and
+if I click outside okay um I think the
+reason is because we don't have a hook
+to essentially or do we even have that
+let me just take a quick look okay so
+something is wrong with the rename
+functionality and of course I'm going to
+go ahead and try to fix that so just
+give me a second all right so I just
+went to Prisma studio and I just deleted
+all the folders I had so I can just
+start from scratch and first I want to
+see if my create is working as well so
+if you click on create instantly it
+shows a folder awesome and then the
+other thing is when I click on this
+right right here when we click outside
+it's supposed to save it but there's
+some issue happening inside our update
+so let's go ahead and fix that so you
+want to go inside the folder. TSX right
+and down here remember when we are
+saying data is the data. name right
+we're essentially passing this call back
+in here which is the server action and
+the server action is going to you know
+pretty much rename all the data but in
+here we need to pass in not name because
+name is coming from the prop right we
+need to passing data. name all right so
+that's the issue here so make sure you
+do that so make sure you pass data. name
+now when I change this you're going to
+notice let's change it to testing if I
+click out side there you go awesome it
+changed right so why is it making this
+quick flicker there's a tiny little
+flicker there right the flicker is
+because we are not rendering the latest
+values in this component okay because
+right now what we're doing is we're
+plugging in the name the name is coming
+directly from the prop right and we're
+plugging in that prop name instead so
+instead of this you want to do something
+that looks exact L like this which is
+down here you want to use the use
+mutation data State and you want to use
+the update or rename folder whatever the
+key is for that mutation let me actually
+see what that mutation is um let's go
+down to folder folder like this okay so
+that mutation key is called rename
+folders and then you're going to get the
+newly mutated data right with the help
+of this mutate remember whatever is
+being passed into this mutate value is
+essentially what we're sending then
+using the use mutation data State this
+hook right
+here where is this okay right here you
+can get the latest variables and then
+based on the latest variables you can
+render out a probably like a placeholder
+and you can change it to the original
+text that's pretty much it okay so
+there's nothing wrong here because if I
+refresh you see it shows testing
+everything looks good okay and another
+thing I would like to talk about is if
+you are not in a sort of a hydration
+error that's totally fine I think that's
+just a caching bug there is something
+known as a stale State and when the
+pretty much the data becomes stale that
+means it's already been fetched and
+based on a certain timeline I think
+maybe 1 second or I don't know if it's
+0er seconds or 1 second but based on the
+stale number that you provide the stale
+timer it will consider the data as stale
+and only then will it refresh refetch
+okay
+so it's fine you're good to go because
+users is not going to create folders and
+then immediately refresh CU we are using
+this uh feature right here to show the
+power of optimistic UI right so they're
+not going to refresh the data so you
+should be good to go all right now go
+ahead and pause this video and I would
+like for you to take this up as a
+challenge your goal is to solve this
+flicker bug I just gave you the solution
+I told you exactly what you need to do
+so go ahead pause it and try to give it
+a shot if you get the answer great if
+you don't I'll show you exactly what you
+need to do all right hopefully you got
+the right answer if not no problem so
+first thing is you want to scroll down
+here and you want to say const latest
+variables equal to use mutation data
+State and you're going to get rename
+folders in here okay then you don't have
+to do console but now that we have the
+latest variables this is the mutated
+data right the optimistic mutated data
+so we have to do is down here under our
+paragraph tag we want to look inside
+this and we want to say if latest
+variables exist and the status is
+pending and the ID of the variable is
+equal to ID then we want to render out
+that variable name or we're just going
+to render what's provided in the props
+okay now where are we getting this this
+ID from I added an extra property in
+here called ID okay that way we can help
+distinguish which folder is being
+rendered so now if I click on this and
+if I change it to something else and if
+I click outside there is no flicker okay
+awesome so our next step is when the
+user clicks on this card it's going to
+take them into that specific folder
+right so we want to accommodate a route
+that can essentially help this um no
+longer throw A4 for error so you want to
+go into your workspace ID right in here
+and you're going to create another
+folder called folder okay and inside
+this you're going to put the folder ID
+so inside it first create a uh Dynamic
+route call it call it folder ID and
+inside this you want to create an index
+all right guys looks like I made a small
+error here so I'm just going to quickly
+delete this and do this one more time so
+let's go back up top and inside my
+folder I'm going to create another
+folder which is a dynamic ID called
+folder ID okay and inside that I need a
+page. TSX now you can also create
+another route in the root folder in that
+folder you can essentially make an API
+call to the back end and you can get the
+first folder and you can just route the
+user to that folder okay just as a way
+to you know not show a 404 response
+that's what you want to do right so you
+can do that if you want but I'm going to
+save some time here and first thing I'm
+going to do is return a component and
+next I'm going to get the pams so I'm
+going to say pams just like this and
+this is going to give me the folder ID
+which is going to be a string and I'm
+also going to get the worksspace ID
+which will also be a string as well all
+right going to put it on their own line
+and now I'm also going to destructure
+the pams and from this destructure
+workspace and the folder ID now first
+thing is we need to create our client
+right because in this file first we need
+to prefetch our folder videos and the
+folder information okay such as you know
+the number of videos that are inside
+that and all that kind kind of stuff so
+we need to get this information prefetch
+it in this file and then we're going to
+use the hydration boundary to provide
+the state to all the components that are
+within that hydration boundary okay so
+first thing to to prefetch you need you
+need a query client right so we going to
+say const query equal new query client
+okay so this comes from tan stack react
+query so don't forget to import that as
+well next we're going to say query.
+await query do prefetch queries and
+we're going to invoke this but this has
+to change to an async component so I'm
+going to change that first and now the
+first thing I need to pass in is the
+query key so I'm going to paste this so
+I don't make any spelling errors please
+make sure you take a look at this and
+make cross check the spelling so you
+don't make any spelling errors as well
+okay next we're going to need a query
+function and this is an arrow function
+and it's going to need a server action
+that's going to help us fetch this data
+and This Server action is called get all
+um user videos okay so I'm going to
+invoke this so now we can get the videos
+that are respective for this folder and
+I need to pass in the folder ID as well
+okay and we've already created this
+right I hope you remember so all we're
+going to do is just um call this and
+pass in the folder ID so now we have
+this prefetched on the server side okay
+the next one is we're going to need the
+folder info so go ahead pause this video
+and just take it up as a a challenge see
+if you can create the get folder info
+server action and the prefetch query to
+get the folder uh information as well
+okay awesome hopefully you got it if not
+this is the answer first thing is we're
+going to say await query. prefetch query
+we're going to pass in the key but
+please recheck this key if you type
+something else but it's just folder info
+and then we're going to need the query
+function which is going to be get folder
+information and in that we're going to
+need to pass the folder ID so if you had
+a different name you can change it right
+now okay so I'm going to click on this
+and copy this name I'm going to go into
+my workspace typescript and under the
+actions folder and I'm going to scroll
+to the bottom and I'm going to export H
+the get folder info and this is going to
+take the folder ID first so folder ID
+which is going to be a string and inside
+this I'm going to have my TR catch block
+okay and first thing is I want to say
+con folder equal to await
+client. folder doind unique and all
+we're going to do is say where the ID is
+like the folder ID that the user
+provided okay this this has to be an
+async function okay so don't forget to
+change that as well and we're going to
+select the following data we're going to
+select the name so set this to true we
+also need the count and not count count
+and in count we're going to select um
+man sorry that just cracked me out we're
+going to have videos and we're going to
+set that to true as well okay so we have
+name count s and get the videos okay and
+now after this if the folder was
+returned then we're going to return an
+object with status set to 200 and data
+set to the folder awesome now if this
+failed down here we're going to return
+status of 400 and the data will be set
+to null okay and I'm going to copy this
+and do the same in here okay catch error
+and down here you can essentially uh
+return 44 500 I'll just return 500 okay
+makes more sense all right now let's go
+back and quickly import our server
+action okay nice now we can have our
+hydration boundary so remove all of uh
+all of this stuff in here I'm going to
+create the hydration boundary component
+I'm going to invoke it and import sorry
+import it and then next thing is for
+State we need to dehydrate the data
+and we're going to pass in our query
+client and now inside this we can
+essentially create the components so the
+first thing we need is a component
+called the folder info all right so I'm
+going to copy this name I'm going to
+open up the folder structure scroll down
+to components go right into folders and
+in here I'm going to create info. TSX or
+folder dasinfozentrum
+first prop we need in here is a folder
+ID which is a string so I'm going to go
+ahead and grab this right away and I can
+also go back and quickly import this
+component so I can pass in the prop okay
+so now we already have the folder ID so
+I'm going to say folder ID equal to the
+folder ID just like this and if I go
+into this component now in here I can
+basically proceed okay so the first
+thing is I want to use our use Query
+data right remember use Query is to pull
+data is to get data so I'm going to say
+const equal to use Query data I'm going
+to invoke it and I need to pass in the
+query key and the query key I need in
+here is folder info and I think we
+already have the folder info in here
+right so that's basically what we're
+doing so we're going to say folder
+dasinfozentrum
+ID in here so this way if the user try
+to access this page we're also fetching
+the data if needed or we're also going
+to get cache data right so now this is
+going to give us access to the data
+that's returned from here so I'm going
+to destructure and grab the data then
+I'm going to say rename this as folder
+and we're going to set this equal to
+data as folder props okay just like this
+and we already have this so we can
+import it right and now this data is
+going to have a um this specific type
+okay now in here first thing remove this
+also let's bring this back and if I
+click on this okay it takes me in here
+but there seems to be an error I'd like
+for you to think what do you think is
+the is a problem why am I seeing this
+error right
+here okay hopefully you got the right
+answer the answer is to change this to a
+use client component okay this error
+cost me hours all right so I hope you
+never make that issue that that error
+ever again but yeah so first thing is
+I'm going to set some Style on this so
+I'm going to set it to flex item Center
+and here for H2 I'm going to set the
+color of the text to the following okay
+so please copy this and next I'm going
+to set this to toxel and I'd like to
+also apologize on my side um my end
+because I had to hardcode the colors
+because it was a last minute thing and
+um it was it was a very difficult
+process because I did actually think
+about it in the beginning and I just
+wanted to get over with the project and
+get it done for you guys as fast as
+possible Right but usually you would
+have to take all of this and put it into
+your Tailwind config file all right
+right here you can create some Styles or
+you can also go into your CSS file and
+you can change the classes directly in
+there okay but sorry about this guys but
+it's it's pretty much the same thing um
+doesn't really matter I just wanted to
+let you know so I'm going to say folder
+name ins inside this something something
+looks wrong what's going on folder
+folder dot
+hm okay so I made a small error so this
+is folders props right we actually need
+one folder so what you can do is is I
+think can you do this is this possible
+no you can't I mean there is a way but I
+I just want to go create it right away
+so I'm going to go into the type folder
+down here okay and I'm going to create
+this type just like this so folder prop
+not folders but folder prop and in this
+I'm going to say status of why is this
+okay status number data name count and
+videos okay now I can go back and
+quickly import the folder props and let
+me delete the other one and now I can
+say. name okay so let's see what it
+renders out okay null is not an object
+what an amazing feeling let's see what's
+going on all right guys so I found the
+issue when I clicked on this and I took
+a look at the URL I noticed a percentage
+70 attached to the end which was really
+weird and then I checked my file to see
+where I'm doing that and I'm not doing
+it anyway right uh anywhere but I
+noticed I have a bracket here and that
+was getting converted into that weird ID
+so now if I go back and if I click on
+this Al have an alert message don't know
+why it's still showing that I thought I
+already removed it then I yeah I already
+did Let me refresh this one more time
+and let's click on this and now that
+should solve our problem oops sorry what
+am I doing all right so click and there
+you go now it takes me there okay so
+let's go back click once more awesome
+all right so that was the error
+hopefully you found it if not no problem
+that's all you have to do now the next
+component we need to show
+is the videos component all right that's
+pretty much it I mean our application
+isn't that complex but I mean that's all
+it takes right you don't always have to
+solve a complex problem just find a
+problem that the market is facing and
+solve it through a Simple Solution
+that's pretty much it so um first thing
+is we're going to show this video
+element here and then we're going to
+show cards down in here okay so I just
+wanted to show you this design so you
+know what we're building next so let's
+go in here first and write for the
+folders info we're going to create a
+videos component okay so copy this
+videos component and you're going to
+open up your folder structure you're
+going to scroll down to components right
+here and inside the global components
+you're going to create another folder in
+here and you're going to call it preview
+or sorry you're going to call it video
+videos and inside that you're going to
+create an index. TSX and I'm going to
+render out this videos component right
+in here so first thing is is this needs
+a couple props we need the location ID
+we need the videos key and the workspace
+ID as well and this location ID is just
+the folder ID okay don't get confused
+I'll actually change it right away okay
+it's folder ID next let's quickly go
+ahead and destructure all these values
+as well all right nice and now we're
+going to use again the usequery data to
+fetch all these videos okay so we're
+going to say const actually am I passing
+in this data all right so let's go in
+here first and pass in all the props
+that we need to right so the first one
+is the workspace ID and that is going to
+be not pam. workspace ID but it's just
+going to be workspace ID then we need
+the folder ID um what is this folder ID
+let me see if I'm even accepting oh I
+didn't even import the component so
+first go ahead and import this component
+okay and now you should get folder ID
+and this folder ID is equal to just
+folder ID from the props right and the
+next one is a videos key this is
+important it's called folder dvideos
+okay all right I already made a spelling
+error so yeah please make sure it's the
+same spelling okay now let's go back in
+here and first thing like I said we need
+to make that call right that API call to
+essentially get all our query data right
+so get the information first right and
+we're getting it from our cache data so
+first thing is we're going to say um use
+Query data invoke this and this is going
+to take in first the videos key right
+next we need a callback function and
+this callback function is get all users
+videos you want to invoke that and you
+want to pass in the folder ID as well
+okay now this is going to give us the
+data so I'm going to get it and I'm
+going to instantly rename it to video
+data okay just like this nice and now
+that I have this I can essentially use
+this name instead of the data itself now
+I also want to typ cast this and and so
+to do that I'm just going to first also
+uh destructure some more values so I'm
+going to say status is going to be
+videos status and data is going to be
+the videos itself and this is equal to
+video data and we're going to typ cast
+this as videos props okay so let's go
+ahead and create this so open up your
+folder structure you want to scroll all
+the way to the bottom under types and
+you're going to say video props equal to
+status number data which is an object
+that's going to have user which is going
+to have first name last name image which
+is string null string null or string
+null and or this user itself can also be
+null then ID string processing Boolean
+folder is going to be this essential
+data right so ID and name or it can be
+null created at date title string and
+null source is string as well and if you
+now remember the processing that's
+essentially what this is okay so let's
+go back and I'm going to import our
+video props okay nice awesome and and
+now at the bottom right here I'm going
+to remove whatever we're rendering right
+here and I'm going to render out a div
+and in here first thing is I'm going to
+provide a class name I'm going to say
+Flex Flex Das column gap of four and
+margin top of four and inside this I'm
+going to create another div Flex items D
+Center justify between and inside this
+we're going to create another div which
+is flex items Center and gap of four
+okay nice and now inside this we can
+create uh we can essentially show the
+videos header right this section right
+here so the first thing is we're going
+to say videos recorder
+duone okay and then we need an H2
+element with a class name text and I'm
+going to put this color okay and then
+I'm going to set text to Excel and
+inside the H2 I'm going to say videos so
+if I click inside this it should take me
+into uh if I click on this actually Let
+me refresh as well it should take me
+inside that all right so I'm seeing some
+errors because this needs to be a client
+component as well so I'm going to change
+that and now if I refresh awesome it
+shows the videos right cool next down
+here I want to essentially um actually
+not here I'm going to hit enter after
+this div I'm going to create a section
+tag and the class name is going to need
+CN function and for this I'm going to
+say if video status is equal to to sorry
+is not equal to 200 then I'm going to do
+something in here or I'm going to do
+something else so essentially we're just
+rendering uh some sort of a placeholder
+right that's pretty much it and the
+placeholder is just going to have
+padding of five okay and if not if
+everything is successful then we're
+going to pretty much render out a grid
+for all of our cards and it's going to
+be like this so grid grid column 1 Gap
+10 from medium devices grid column 2 two
+if I'm large grid column 3 on Excel
+devices grid columns 4 to Xcel is grid
+column 5 okay I'm also going to remove
+this double quote here all right nice
+and that's it now inside the section if
+the video status is equal to 200 then
+we'll do something in here or we'll do
+something else all right first if it's
+successful then we're going to Loop over
+the videos so videos. map and for this
+we're going to get access to the video
+itself so let's grab that and in here
+we're going to return a video card okay
+so card element just like this now of
+course we don't have this so we're going
+to create that but before this I also
+want to return a paragraph tag um

@@ -1,0 +1,1172 @@
+ create arrays
+here right so you can say multiple media
+settings in here as well whatever you
+want but I just just want to show you
+how this works all right next thing is
+I'm going to create another model here
+called workspace and this is going to
+have the following type of data so first
+we're going to need an ID the name and
+since each user can also have workspaces
+right we're going to say workspace and
+set it to an array of workspaces because
+one user can have multiple workspaces
+okay so we're going to create multiple
+here right and that's how we're linking
+it right here we're saying user and the
+relation is with this field right here
+and it references this ID field right
+here now there's another enum we have to
+create in here and this enum is called
+type so let's go ahead and create that
+as well so let's say enum type is going
+to be personal and public because there
+are different type of workspaces right
+we have public and personal workspaces
+so that's why we're providing that in
+here okay so now I have showed you
+everything so now I'm not going to sit
+and type every single thing I'm going to
+Leverage What I've already done inside
+the GitHub and then we'll walk through
+every single thing
+okay okay so this is the new updated
+schema so please go into GitHub copy the
+schema and paste it in here and follow
+along with me okay so we finished
+workspaces next is each user can also
+have multiple videos that are assigned
+to them and the video model is going to
+look like this down here we're going to
+have ID title description The Source
+right we're going to have created ATS
+we're going to have the folder that it
+belongs under we're going to have the
+folder ID as well because that's how we
+are linking it and now since this is a
+different type again of course we're
+going to need another uh model right
+here right so we created one more model
+called folder and this is going to have
+ID name created at and the workspace it
+belongs to okay and the workspace ID as
+well and videos right here and then down
+here we're going to also link the user
+with the user ID right same thing and
+each video can also be processing
+remember this so when we were explaining
+the architecture I mentioned the
+processing part right this is what that
+does and then this also belongs to a
+workspace so we're going to create the
+relation here and pass in the work
+workspace ID then views for each video
+and the summary okay I made a spelling
+error here but that's fine and that's it
+for videos Okay so let's go go back up
+top and then let's understand
+subscriptions so subscriptions is going
+to look as follows so we're going to
+have the ID again the user and the user
+ID so we can link a subscription to a
+specific user and there's only one
+subscription right so that's why it's
+not an array it's just one right here
+and then we're going to have the plan
+and their plan is essentially um a a
+different type right a different enum
+which is pro and free plan and that's
+the only plans that our application is
+offering right now you can custom
+customize it but we're just going to say
+free as default okay and then we need
+the customer ID and the updated ads so
+this actually comes from stripe all
+right we're getting stripe stuff and
+storing it in our database next the
+exact same thing for members so users
+and members right here are also a way to
+essentially show which um which member
+is assigned to the specific user
+accounts so you see we have the member
+table right so each workspace so let's
+go back to workspace right each
+workspace is going to have a bunch of
+members and a member is nothing else but
+a user so when you when we first created
+the workspaces right here we created the
+member then we um created these specific
+types so let me scroll down which is ID
+user ID and stuff like this because
+remember a member is a user and that's
+why we have to create this relation
+right here as well okay so don't think
+that okay the user goes into the member
+I mean yes they do technically but a
+user is a member that's why it's a
+relation right here okay so more
+specifically speaking um the member is a
+part of a workspace okay and a member is
+nothing else but a user so users are
+members that's why we have that
+connection there next we have
+notifications pretty same I mean pretty
+similar I'm not going to explain that
+then we have invites which is again the
+exact same thing we just have another
+model and we have a bunch of data stored
+in there and we have the receiver which
+which is you know someone who's sending
+it and the person who's receiving this
+invite as well and we're passing the
+same type of model in here and then we
+have the trial okay this is just going
+to help us understand if the user is on
+a trial period or not and the reason why
+we need this is I think we can leverage
+this when we're using AI features right
+so in your in our Express backend that
+time okay that took a very long time but
+I just wanted to help you out so I
+pretty much don't have to do it ever
+again okay so now you know what a Prisma
+schema means it's just it's literal
+English right you can read it and
+understand what it is and because you're
+using cursor you don't need my help
+anymore just doubleclick this click on
+chat and just ask it a question right so
+what is Media or how are things
+connected and it will give you an
+in-depth explanation of how your
+codebase works and it will pretty much
+break it down for you so once you're
+done with this open up your folder
+structure you're going to say bun X
+Prisma generate and you want to hit
+enter and next you want to say bun X
+Prisma DB push and hit enter okay and
+that's going to push all of our schemas
+and the data to our database awesome now
+to confirm that everything is working
+one thing is you can go into neon Tech
+and take a look at any changes that were
+made or you can also use B uh bun X
+Prisma studio and as you can see right
+here we have a bunch of models that were
+created awesome now let's move on to our
+authentication part so now we want to
+say const user exists right so user
+exists like that and we're going to go
+into client. user. find unique where
+their email is actually we don't need
+this we can use a clerk ID itself right
+so I'm going to say where clerk ID is
+like the user ID and we want to include
+the following data which is the
+workspace itself and for this specific
+user so when we create I mean when we're
+looking for the user if the user exist
+we're going to get this data along with
+that next if the user exists then we're
+going to send a status of 200 and we're
+going to also return the user data
+itself now if that's not the case then
+we need to create the user data and just
+taking a look at how intelligent cursor
+AI is this is insane like I don't have
+to even do anything but I'm just going
+to say um we're going to create the new
+data here but we also need some extra
+information so let's go ahead and pass
+that in as well so we passed in the
+clerk ID but then we also want to pass
+in the user's first name and last name
+okay so go ahead and pass it in as well
+next the Avatar image also comes back
+from the user data right so we're going
+to pass in the user data in here next
+for our studio settings we're going to
+create an empty object right and just
+store it like this and of course for
+subscriptions we're just going to click
+on I mean we're just going to enter
+create and this will use all the default
+values right so now the user has a free
+plan by default and then we need to
+create a workspace but by default every
+workspace a user gets once they sign
+sign into the application is considered
+a personal workspace so we're going to
+put their personal name right so first
+name comma apostrophe s workspace so for
+example web prodigies is workspace or
+parents workspace okay and the type is
+personal next once all of this is
+completed we're going to include the
+following data so we're going to get the
+workspace where the user for the user
+where the user's clerk ID is like this
+user ID and I think you actually don't
+have to do this you could just return
+workspace true but since I have it in
+the code like this I'm just going to
+type it like this for now right so you
+can technically just change this to true
+I think it's the same thing and finally
+we also have to return the subscription
+plan right so we're going to return
+their subscription plan and we're going
+to select plan and get all the
+information in that all right done so
+we're going to scroll to the bottom here
+and I'm actually going to remove this
+200 response right here because I have
+to do something else so if the new user
+was successful we're going to return 200
+and we're going to return the new user
+that we just created and if not we can
+return response of 500 or 400 whatever
+you like and down here we're going to
+return 500 okay so I think this is
+better because it gives us more
+information on what error took place so
+now let's go back to our code inside our
+dashboard page. TSX and now we can
+continue and invoke this authentication
+okay so we're going to say const o equal
+to await on authenticated user we're
+going to invoke this and change this to
+an async function and now if the au.
+status is equal to 200 or au. status is
+equal to 2011 all right so I just want
+to make a quick change so I'm going to
+go back into the server action and I'm
+going to change this one to Ser to 2011
+because we created an entry right so if
+this is equal to 200 or 2011 then we're
+going to need to do something in here
+we're going to return redirect to the
+dashboard page but this is not the right
+page we're going to send them to another
+page we're going to send them to the o.
+first user so your first name and after
+this we're going to pass in the next
+variable which is o. last name and then
+finally if the O status is 44 or it's
+400 or 500 or even you can put 44 in
+here too right so I'm going to say 400
+and 44 as well then we want to redirect
+the user to o/s signin okay awesome so
+now we have this part of the application
+set up that means when the user is uh
+pretty much when the account is created
+we're sending the user to the dashboard
+page right and the dashboard page is
+going to decide sorry guys when the user
+is authenticated we're sending the user
+to the dashboard page and the dashboard
+page is going to is going to decide
+whether we need to create the user or
+the users already you know authenticated
+and ready to go now our clerk
+authentication is going to send us a
+response and that response is going to
+go to our call back URL so we also have
+to keep track of that so let's go to our
+call back page and in here we're going
+to create a loading. TSX oops great SP
+great spellings all right it's loading.
+TSX and we also need ap. TSX and this is
+essentially the exact same thing as the
+other components okay so all we're going
+to do is I'm just going to copy exactly
+what's in the other page right so you
+can go to the dashboard page copy
+exactly what's in there and paste it in
+here as well so we're going to
+essentially create the user in here if
+we need to do it and inside our loading.
+TSX we're going to return a component in
+here called off loading just like this
+now we're going to return some class
+names we're going to say Flex height Das
+screen with full and item Center and we
+can also say justify Center like this
+and in here we're going to return a new
+component called the spinner components
+so open up your folder structure you
+want to go into components create
+another folder in here called Global and
+inside this you're going to create a
+folder called loader and you want an
+index. TSX sorry guys this is TSX not TS
+and you also want a spinner. TSX and
+this is an SVG so I'm not going to of
+course I'm not going to type it so
+please go to GitHub click on the global
+spinner. TSX and you can paste this in
+here okay it's just a SVG file and this
+way we don't have to sit and type all
+this stuff but yeah so paste that in
+here and the next thing is we're going
+to go into the index file
+and I'm going to return a component call
+it loader and this is going to take in
+some props I'm going to set State set to
+Boolean and the class name is going to
+be optional but this is going to be a
+string then we need color which is also
+a string which is optional and we also
+need children which comes from uh which
+is react props react. react node and
+we're going to go ahead and destructure
+everything from here and now we have to
+check if the state is true and if the
+state is true we're going to return the
+spinner components with the color prop
+passed into it so you see how cursor AI
+is already given it to me so I'm just
+going to go ahead and pass this in like
+this and also make sure you import the
+components and we also want to return
+all the children components if um if you
+know this was not satisfied right so
+have a better way to write this guys
+let's write it this way so we're going
+to say return State and in here we're
+going to pass in a div and if this is
+true awesome if not we're just going to
+return the children elements right and
+inside this div let's invoke this and
+we're going to pass in the CN function
+which comes from my utils file let's
+invoke that and pass in our class name
+as well and in here we're going to
+return that spinner component that we
+just imported okay so just import it
+like this and after this if you hit
+enter and just save the file that should
+reformat everything and this looks so
+much better now I can go back to the
+other file the Callback file and I'm
+going to import my spinner components
+okay all right looks like I mentioned
+justify Center twice I'm just going to
+remove that okay so now I think I pretty
+much set up the authentication so let's
+go ahead and give this a shot all right
+guys so I tried it of course it didn't
+work right and this is great because now
+I can show you the solution and you also
+have an opportunity to think like a SAS
+developer so go ahead and pause this
+video and try to guess what do you think
+happened here why did the user not get
+redirected to our callback route or the
+dashboard page okay awesome hopefully
+you said the answer is because we did
+not set up our redirect URL or we did
+not complete our environment file so
+that's the answer okay now there are two
+ways to do this one which is a slightly
+bit more complex and the other one which
+is the simpler approach and that's
+exactly what I want you to do which is
+the simpler approach now how this works
+is once the user signed in clerk gives
+us the options to essentially send us a
+web hook response okay now what you can
+do is you can set up web Hooks and to
+set up web hooks you need to go into
+your clerk dashboard and you'd have to
+go into endpoints and you have to create
+an endpoints in here but since we are on
+Local Host clerk is not going to know
+how to send the request to our Local
+Host right so as a result you will need
+to use an external tool like enro or
+other web hook listening tools that can
+essentially host your Local Host server
+on a published URL and that way enro can
+fire to that uh to that new address but
+of course that's very complex I don't
+have the patience to do that so the much
+simpler approach is just go to your
+environment file and you should all I
+mean you should probably already have
+this in there but all you have to do is
+add the next public clerk signin Force
+redirect URL and we're going to send the
+user to the call back route and if you
+notice we are doing the exact same thing
+even in the dashboard route right so you
+can do the same thing in there as well
+okay but now because I already signed in
+I got to sign out the user but I don't
+have the sign out button so how do I do
+this well that's exactly what I'm going
+to show you now so I'm glad this
+actually took place so just give me a
+second and U I'll show you what you need
+to do all right so go ahead open up
+inspect elements and you can go into
+your cookies you want to delete all the
+cookies right here so if you are on
+Chrome which you probably are I'm using
+Safari you would have clear cookies in
+there as well so you can clear the
+cookies uh by you know deleting
+everything from here and we also have
+some session storage I'm just going to
+delete all this stuff I don't even know
+why we need this um I think this might
+just be all clerk related stuff right so
+select everything and just clear all the
+cookies clear all local storage and
+session storage variables okay then
+you're going to go into your dashboard
+you're going to scroll down to users so
+right here and you're going to find your
+first user okay so if you have the
+sidebar open it's probably going to look
+oh maybe they changed it I'm not sure
+all right well I have users right here
+so I'm just going to click on this and
+if you have a sidebar guys just click on
+users okay it's going to take you to the
+same page and then you want to click on
+this and just delete the user okay so
+delete this user permanently from here
+and now if you refresh of course if you
+try to login it's going to take you to
+the signin page okay so that's how you
+can clear the session without having the
+sign sign up button okay the other
+alternative is of course get the sign up
+button and put it onto the you know onto
+the screen and then click on that and
+then it's too much work okay I I don't
+want to do that okay I just want to do
+it this way anyway so I'm going to close
+this and now I can sign our user in so
+let me make sure okay so we have A/C
+callback and I'm going to also take a
+look at my callback page. TSX okay we
+have the authenticator right here I'm
+going to also keep the terminal open in
+case something crash okay in in case
+something crashes okay so let me go
+ahead and sign in guys give me one
+second all right I see loading there we
+go nice so we see dashboard here and
+it's sent us to a specific ID as well
+all right this is exactly what we want
+to see and all right I think there's one
+more fix we need to make so copy this
+line guys right here from our callback
+page. TSX page right here just copy this
+and we're going to go back into our
+dashboard page. TSX and right here we're
+actually redirecting the user to first
+name/ last name and the reason why I did
+this initially is because I wanted to
+send the user to the you know if it's a
+personal account it looks so much cooler
+right to have the workspace or the
+personal name you can do that if you
+want to there's there's nothing that's
+stopping you but just you just have to
+make sure that everything is unique
+that's the only problem okay so using
+first name last name might cause some
+problems I'm just going to change this
+and I'm going to use the workspace ID of
+the user okay now of course we don't
+have that workspace ID so let's go ahead
+and create that as well okay so what I
+meant is we do have the workspace ID we
+just don't have the page. TSX inside the
+workspace ID Dynamic route that's what I
+meant okay so go into this route you're
+first going to create a page. TSX a
+layout. TSX and in here we're going to
+have all the sub routes right so for
+example the Builder uh the billing
+folder or the billing route the
+notifications route the settings route
+all that stuff is going to go in here
+okay so we're going to go into page. TSX
+and let me just stop real quick because
+someone in the Discord asked why is this
+showing up okay so if you see this error
+just read the error the default export
+is not a react component in SL dasboard
+and workspace ID so what is the default
+route first it's page. TSX so something
+is going on here the default export is
+not a react component there's nothing in
+here there's no react component right so
+because there's nothing being exported
+default export right there's no default
+export from this file it's going to show
+this error so even if you had another
+type of format uh let's see export on
+component stuff something like this
+right and this was an arrow function
+even if you had something like this it's
+still going to show you the same error
+because the default export from this
+component component is not from this
+page is not a component okay so read
+what you're typing so if this is export
+default and then we have cons something
+like this we would have to create sorry
+not like this guys what am I typing so
+at the bottom you can essentially export
+this component right so export default
+component stuff this is good to go okay
+and of course same thing for layout. TSX
+as well right because we didn't have
+anything in layout. TSX so it was screen
+you know there's an error in here all
+right so that's why it was showing it
+but that's pretty much what I wanted to
+help you understand which is the export
+default and if you don't have any
+component in here it's going to show
+this error so please don't ask me this
+error anymore inside the Discord okay
+all right so I'm going to go ahead and
+return a component from here I'm just
+going to call this page. TSX and same
+for the layouts. TSX as well okay please
+follow with me as well now this layout
+is going to get access to this ID right
+we want to get access to this ID and
+that way we can perform some actions in
+here so to get a param you can grab it
+from the props okay it comes through
+something called pams and you can
+destructure the pams itself to get the
+specific Dynamic ID that you passed in
+here okay so this is workspace ID so you
+can grab it like this and even nested
+elements also get access to the pams as
+well so you can grab it from there using
+uh the same pretty much the same thing
+okay so you can destructure like this
+and you can grab the other params that
+you need as well so I'm going to go
+ahead and just grab the first params
+prop and I'll also destructure this and
+store it under the workspace ID okay
+just like this and the next prop that I
+need from here is the children prop so
+I'm going to grab this as well from here
+and of course Let's uh put it in here as
+well so we don't get that error okay so
+first thing is we need to authenticate
+the user so we're going to change this
+to an async function and in here we're
+going to first authenticate to make sure
+the user is logged in Okay then if the
+user does is not logged in that means
+the user does not have a work sorry if
+the user does not have a workspace ID uh
+of course they are logged in because if
+they're not then you know this is just
+going to immediately send them back to
+the signin page or the default route
+right but if the user does not have a
+workspace ID for some reason then we're
+going to send them to the signin page
+okay because remember the workspace ID
+is created um when the user signs up
+right but for some reason if that does
+not exist then we have to check in here
+and redirect them to the signin page so
+let's go ahead and import this so all
+you have to say is if au. user. workpace
+if this does not exist then we're going
+to send the user to the signin page and
+then we also want to make sure that
+there's something inside here right and
+if that does exist that does not exist
+as well we'll send them to the signin
+page as well so this is just to satisfy
+typescript so we get don't get
+typescript errors later down this code
+okay the next thing is what if a user is
+trying to access a workspace that they
+don't have access to right you would
+want to check to make sure and verify
+that they have access to that specific
+workspace that they're trying to open so
+you can say const has access equal to
+await verify access to workspace and you
+can pass in the workspace ID so This
+Server action can help us look through
+the workspaces in our database and it
+can tell the user if they have access to
+it or not okay so let's go ahead and
+create the server action so scroll up
+right top right up top here into actions
+and we're going to create workspace do
+typescript first thing is change this to
+a use ser server page next we're going
+to say export const verify access to
+workspace equal to an async arrow
+function and as PMS we're going to
+change this to workspace ID because
+that's what we're getting in here and
+this is going to be of type string and
+next we need the tri catch block so I'm
+going to get the TR catch template from
+here and also get the current user so
+const user equal a weit current user and
+let's invoke that next step is if there
+is no user we're going to return a
+status of 403 awesome and if this is
+good then now we can go into the
+workspaces so is user in workspace equal
+to await client from Prisma workspaces
+or workspace doind uniique and inside
+this we have to pass in our query right
+so where the ID is like the workspace ID
+that the user just provided in the pams
+or where the user is a part of another
+uh you know workspace as well so if they
+if they are a member of another
+workspace right so we're going to say or
+right here and first thing is user and
+from this type we're going to select the
+clerk ID and say the clerk ID is equal
+to the current user's ID okay so if this
+is true and
+the other one is members for every where
+the user has the following clerk ID okay
+so if you don't know all this guys then
+I would suggest you just take some time
+after this course and try to learn a
+little bit more about Prisma or here's
+the best thing you can do just copy it
+and chat with the with the AI assistant
+just ask it to please explain what this
+means in more detail and it will tell
+you right so that's why I really like
+cursor and I suggest you use cursor as
+well okay so down here now if everything
+is successful just return a status of
+200 and the other thing is we also need
+to return the data so we're going to say
+data workpace equal is user inside this
+workspace and if an error took place
+then we also have to return the error
+right so I'm just going to copy this and
+I'll paste this in here change the error
+message to 400 or 403 or uh I think this
+one is appropriate so change it to 403
+and for the workspace we'll set the data
+to null all right awesome now of course
+we're getting this error that's because
+we did not import the verify access to
+workspace so let's go ahead and grab
+that as well and one more thing I want
+to point out so this is because of how
+nextjs Works under the hood so layouts.
+TSX pages are technically cached okay
+but I think in next 15 we are not using
+next 15 because it's very unstable but
+in next5 they're going to remove caching
+completely and as a result you would
+have to type it out individually if you
+want something to get cached right so
+because of that first we're going to be
+using a new library called react quer
+and this time we are just using the you
+know the basic thing which is we're just
+going to get cash responses from react
+query that's pretty much it okay we're
+not going to go above and beyond like
+last time and use um optimistic UI
+principles or all that kind of stuff you
+can pretty much handle that all right
+but right now we're just going to cash
+responses using the react query library
+and you can also set it according to
+what you want to cache and what you
+don't want to cash that's completely up
+to you so I'm kind of setting this up in
+such a way that if you choose to use
+next 15 in the future you're still fine
+right good to go because nothing's going
+to get uh I mean even then you should be
+fine cuz it's just new data right you're
+just not going to get cashing straight
+out the out the box you just have to set
+it up all right so I just want to point
+that out and the other thing that I want
+to point out is the layout. TSX page I
+think that's what I was talking about
+first so in layout. TSX Pages the layout
+itself is cached okay this is the
+behavior of nextjs under the hood and
+what that means is the layout
+essentially is going to be reused
+anyways right nothing is going to change
+in a layout it's called a layout because
+it wraps that component with a
+predefined layout usually a styling okay
+so if we make all these requests inside
+the layout page what's going to happen
+is the user will always be verified to
+access this workspace because it is all
+getting cached right so in next1 14
+since the response is cached we would
+have to uh I mean we we would basically
+be getting outdated data right cuz if
+the user has disconnected or the user is
+removed as a member then our layout page
+does not get rendered so as a result it
+does not get the upto-date information
+right so just keep this in mind all
+right in next 15 you probably would not
+have this problem but I just want to
+bring this up right but for now I'm
+setting it up in such a way that if you
+switch to next1 15 you're not going to
+have that problem as well because it's
+going to be new data every single
+request okay but not sure how the
+layout. TSX Works in next 15 but I just
+wanted to inform you and educate you on
+how the layout. TSX page truly works
+under the hood okay it is Cash stuff
+that means it's not going to fire again
+so anytime you're making requests in
+here and you want to store that
+information and pass it as a prop or
+something like that just keep in mind
+that that data is always going to be
+cashed at least in next1 14 okay awesome
+so here's what we're going to do now we
+have this first thing is we're going to
+say if has access so the user has access
+and the status is not equal to 200 then
+we need to essentially return of
+redirect so we're going to say redirect
+right here let me see if I have to
+import this okay I don't need to so
+redirect the UR uh the user to their
+correct uh workspace ID right because we
+already we know that the user has a
+workspace so we're going to send them
+right here anyway and next we're going
+to say if they don't have access so has
+access. dat. workspaces right so
+workspace we're going to return null
+okay so even after all of this if
+there's something weird then we're just
+going to return null next we're going to
+say const query equal new query client
+and this is when we need react query
+okay so query client like this so we
+need to go ahead and install that so
+open up your terminal and let's go ahead
+and install query um react query okay so
+I just went to the website right here
+and if I clicked on installation and I
+see the bun command so I'm just going to
+copy that I'm going to quit the terminal
+and I'm going to paste this command in
+here all right awesome next I'm going to
+shrink this and now I can import this
+from here which is the query CL client
+itself from tanack react query okay so
+this should no longer throw that error
+and now that I have the query clients
+and guys you can also create the same
+query client in a in your lib file and
+you can just export it right the same
+way we did for Prisma you can do that as
+well all right I'm just going to write
+it here because it's just a habit for me
+but you can put it in that file if you'd
+like okay so now I'm going to say
+query. prefetch query okay and this way
+we can store this data in here right and
+we are prefetching and kind of like
+caching this stuff and you can take a
+look at it actually just look through
+this and read all the documentation so
+take a look at this right so prefetch
+query is an asynchronous method that can
+be used to prefetch a query before it's
+needed okay and this used query hook if
+you remember our last project we use
+this a lot right this used query Hook is
+essentially going to give us access to
+the data based on a key that we provide
+no as the query key okay and you can
+take a look at all that stuff let's
+click on this and see if it shows us the
+query key okay there's a lot more to
+read but um there is a query key that
+you can essentially pass some data into
+and then you can leverage that to pull
+it out of use Query later on all right
+there you go so I found it so at its
+core tan stack query manages to manages
+query caching for you based on query
+Keys okay exactly what I just mentioned
+so you can take a look at all this stuff
+there's plenty of resources in here to
+help you so I just wanted to give you
+that so you can go ahead and read more
+okay so first thing we need to pass in
+our query key right so our query key has
+to be inside an array and you have to
+pass in a string here and we're going to
+call this workspace folders okay that's
+the first thing and we're going to also
+pass in uh the function right here which
+is to get those folders so it's kind of
+like the server action and this this one
+is called workspace folders like this uh
+workspace folders all right this should
+be good and okay I need to pass in the
+ID as well right so that's for that and
+just keep this in mind we're just
+prefetching all of this data here that's
+pretty much it so we don't need it to
+store it somewhere and pass it as a prop
+or anything like that okay that's the
+benefits of using react query it would
+make no sense for us to pass it as as a
+prop or else it just beats the whole
+purpose right we're using this because
+we can cach all this data and use it
+anywhere it's kind of like State
+Management but for a server component
+right all right so um let's go ahead and
+build out the server action so we need a
+couple here so I'll also build those out
+real quick so the first thing we need is
+a workspace folders the next one is the
+user videos so all of their content then
+we need the user- workspaces and then
+finally we need the users
+notifications okay so a bunch right here
+please don't make any spelling errors in
+this inside the keys as well just copy
+paste or just verify look at my screen
+and make sure you have the exact same
+IDs and now of course I'm going to
+change this one to get all uh user
+videos this one I'm going to change it
+to get
+workspaces and here I'm going to pass in
+get notifications now for getting the
+users videos we need the workspace ID
+but to get the workspaces it's only for
+one user right so we can use the
+authenticated user and the same for
+notifications as well so now let's go
+ahead and create the first one so we
+want to scroll all the way here and I'm
+going to create workspace do typescript
+oh we already have it guys sorry about
+that so I'm just going to click on this
+one because we already created this and
+down here I'm going to say export cons
+get workspace folders and this is going
+to be an arrow function and we need the
+workspace ID which is going to be a
+string and this needs to be an async
+function as well and down here we need
+the TR catch block so let's grab that
+and we're going to say is folders equal
+to await client.
+folder. find many and in here we need to
+say where for this specific workspace ID
+right so we're going to say workspace ID
+is the workspace ID that was provided so
+you can technically just do it like this
+workspace ID all right let's change this
+okay there we go and next we also want
+to include some data from this so we
+want to include underscore count okay
+and select for the videos so how many
+videos are inside each um inside each
+workspace as well right so we're going
+to change this to videos and set it to
+true and at the bottom if is
+folders so if this exist and is folders.
+length Okay if this is greater than zero
+then we know it's good to go so we'll
+return a status of
+200 and we're going to set the data to
+his folders next we're going to return a
+status of 404 if nothing exists and for
+data we're going to return an empty
+array now I'm going to copy this as well
+and under the error I'm just going to
+mention 500 okay or you can also say 403
+this is more appropriate okay and same
+thing return an empt array all right so
+let's go back now and import our get
+workspace folders great so we're done
+with that next is the get all user
+videos server action so go back into the
+same file right the workspace typescript
+and at the bottom I'm going to export
+const get all user uh videos which is
+going to be an async function what
+what's going on async ER function all
+right not sure what was going on there
+and in here we also have to get the
+location or the workspace ID so I'm just
+going to say workspace ID like this and
+this is going to be a string as well and
+now let's get the TR catch block and in
+here we're going to say const user equal
+await current user and let's invoke this
+if there's no user return status of 404
+next we're going to say const video or
+videos equal to await
+client. video. find many okay and we're
+going to find many for the following so
+please follow this okay we're going to
+say or here okay we're going to oops I
+made a spelling error so or like this
+and this is going to be an array okay
+because there's uh two different types
+here first one is workspace ID so we
+want to pass that in okay and the next
+one is the folder ID is also equal to
+this workspace ID okay so I made a
+spelling error here I'm just going to
+copy this and I'm going to replace this
+here so I can use the same format okay
+so just change the case sensitivity okay
+so workspace ID same exact thing here
+okay so for each of these and we're
+going to select the following data so we
+need the ID we're going to set this to
+true we're going to need Title created
+at source processing next we also need
+the folder right and we're going to
+select the ID and the name for that
+video then we can get the user
+information such as the first last and
+image then after that we're going to
+order by sorry guys it's after this so
+use user right here after the green uh
+bracket you want to say order by created
+at ascending order and next at the
+bottom we're going to say if the video
+if the videos and the videos actually
+exist we'll return 200 and send all the
+data now return 4 404 if there's any
+error and same thing for here as well
+I'm just going to return a 400 error
+okay that's pretty much it so let's go
+back and I'm going to import this one
+awesome now here's a challenge for you
+here's the next server action you need
+to create a server action that can get
+all the workspaces for the current
+logged in user so go ahead pause this
+video and try to give this a shot if you
+don't know how to do it I'm going to
+show you exactly how to do it okay
+hopefully you got the right answer if
+you didn't this is the right answer so
+we're going to say the exact same thing
+which is export cons get workspaces so
+please type with me okay it's an async
+arrow function and now we need the TR
+catch block and inside the try first
+we're going to get the current user so
+who's logged in right if there's no user
+the same thing we're going to return 404
+now for workspaces we're going to do
+await clients. user. find unique for
+this clerk ID so the this exact user
+who's logged in okay now this part you
+might have gotten wrong and that's
+totally fine because this is just
+additional data that we're going to need
+so please follow through so first thing
+is we want to select the subscription
+plan so subscription we want to select
+the plan and set set it to true then we
+also need the workspace and the members
+inside the workspace as well so for
+workspace we need ID name and type for
+members we need the members who are part
+of this workspace so select for the
+workspace where we want to select only
+those that have the ID name and the type
+okay and that's it now we're going to go
+down here and we're going to return all
+the data if the status is 200 right so
+if work spaces exist return 200 if not
+we're going to return 400 awesome so I
+showed you how to do this now I want you
+to do get notifications as well okay so
+pause the video and try to do this and
+if you don't know how to I'll show you
+the answer okay awesome hopefully you
+got the right answer but if you didn't
+no problem now this is get notifications
+which is tailor to one user so the best
+way is to put it uh I think the best
+thing to do is to put it inside the user
+file right so that's the first thing I
+would do which is export const get
+notifications
+equal to an async arrow function which
+is going to have uh we don't need any
+params right here so I'm just going to
+remove this and in here we're going to
+have the TR catch block and first we
+need the user so const user equal await
+current user let's invoke that and now
+if there's no user you're going to
+return a status of 400 okay 404 actually
+and later uh the next thing we need to
+do is get all the notifications so this
+was the main part you had to do okay
+notifications equal A8 client. user.
+find unique or not find first find
+unique and in here we're going to say
+where this client or this clerk ID is
+set to user. ID okay and now we need to
+select the notification oops what's
+going on
+notification and we want to set this to
+True okay so we want all the
+notifications but we're also going to
+count them okay so select and we're
+going to select notifications set this
+to
+True okay so now we get a number as to
+how many notifications they have as well
+all right next if notification and and
+notifications.
+length notifications. notifications.
+length Okay like this then uh sorry it
+ALS has to be greater than zero and
+actually you can also pass in just the
+thing as well right because it's truthy
+value but this should be good so if this
+is true we're going to return status of
+200 and data we're going to set it to
+Notifications okay just like this
+awesome and after this down here if this
+fails we're going to return oops sorry
+we're going to return status of 400 and
+we're also going to return the data but
+set it to an empty array I'm going to
+copy this and in here I'm going to paste
+the same thing and actually I'll change
+this to 404 okay now let's go back and
+I'm going to import my get notification
+server action as well okay awesome guys
+great job so far now when you're using
+query client all components that need to
+get access to use Query or to get access
+to this specific query that was
+prefetched and the data we need to wrap
+everything inside something called a
+hydration boundary if you don't know
+what that is you can take a look at the
+query uh T tanack queries documentation
+but it's essentially going to give us
+access to that state okay so that's
+exactly what we're going to do right now
+so create the hydration boundary first
+and we're going to set the state equal
+to and this is going to have a function
+in here which we need to invoke which is
+called dehydrate okay and that comes
+from tanack react query as well and go
+ahead invoke that and you want to pass
+in our query client so now it's going to
+give us all the state and pass it in
+here it's kind of like Redux guys okay
+it's basically a provider that gives
+states to our components okay next thing
+is we need a div in here so I'm going to
+create this div and this is going to
+have Flex height of screen and width of
+screen and in here we're going to pass
+in first component which is the sidebar
+okay and after the sidebar we're going
+to have some other components down here
+so first we'll finish the sidebar
+component and then we'll come to the
+rest okay so in our sidebar we're also
+going to need the default um active
+workspace correct so we're going to say
+active workspace ID is equal to the
+workspace ID we currently just cre just
+got okay or the user is trying to access
+sorry okay which which the user is
+trying to access is what is called the
+active workspace ID right because that's
+what they try to click on so now we're
+going to go down here and we're going to
+scroll down to components and inside
+Global we're going to create another
+folder fer called sidebar and inside
+this an index. TSX okay so go ahead and
+return a new component and rename it to
+sidebar and the first thing we need
+right here is the active workspace ID
+now before this error happens I'm going
+to go back and quickly import the
+sidebar component as well so we can see
+what we're doing and let's go back to
+Local Host let's make sure we say Bun
+Run Dev okay awesome and let's just give
+that a second to to restart okay great
+so the first thing we see is no query
+client set use Query client provider to
+set one so query client provider is
+essentially you you need to wrap your
+entire application inside this provider
+to get access to all this query client
+related stuff as well right we have the
+hydration boundary of course and that's
+going to give us the state of what we
+just created right here but we also have
+to wrap this around the entire component
+and if you're wondering how I know it I
+just read documentation okay so I'm
+going to go down all the way to our
+layout. TSX which is in the root file
+and you see the children components
+right here right we're going to create
+the react query provider like this so
+react query uh provider and we're going
+to pass in the children elements
+directly in here now the reason why I
+like to have this in a different file is
+because I don't like to do anything in
+the root layout file so I'm going to go
+down into our root folder right here and
+outside this I'm going to create react
+dqu and index provider or index. TSX
+okay and now I can return this react
+query provider new component right here
+and the reason why I said I like to do
+it this way is because now I can create
+the new query client and I can pass the
+client down here right and uh I don't
+want to do anything in the the root
+layout file so const client equal new
+query client just invoke it like this
+and import it from

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Architecture and Real-Time Flow</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="masthead">
+  <p class="kicker">Lesson 0002</p>
+  <h1>System Architecture and Real-Time Flow</h1>
+  <p class="lede">Map the moving parts of Opal: web app, desktop app, Express server, sockets, storage, and AI.</p>
+  <p class="meta"><span class="pill">Architecture</span><span class="pill">Realtime</span><span class="pill">System Design</span></p>
+</div>
+
+<section id="story">
+  <h2>Story / Concept</h2>
+  <p>Opal uses two main client experiences: a Next.js web application and an Electron desktop application. The web app handles authentication, dashboard, folders, video management, billing, and AI results. The desktop app handles native capture — screen, camera, and microphone.</p>
+<p>Real-time upload is the core technical challenge. The desktop recorder captures media chunks and sends them through Socket.IO to an Express server. The server processes chunks and assembles/upload flows so video becomes available quickly.</p>
+<p>The architecture also includes cloud and AI services. AWS S3 stores video assets, CloudFront helps deliver them, Whisper/OpenAI power transcription and generated metadata, and a Voiceflow/Wix knowledge-base flow supports AI assistance around video content.</p>
+</section>
+
+<section id="concept">
+  <h2>Concept diagram</h2>
+  <figure class="illus" data-illus="concept">
+  <svg role="img" aria-label="Opal architecture map" viewBox="0 0 520 240">
+    <title>Opal architecture map</title>
+    <rect x="24" y="26" width="150" height="44" rx="10" fill="var(--accent)"/>
+    <text x="40" y="53" fill="#fff" font-size="15">Desktop capture</text>
+    <rect x="194" y="26" width="132" height="44" rx="10" fill="var(--gold)"/>
+    <text x="208" y="53" fill="#111" font-size="15">Express + Socket.IO</text>
+    <rect x="346" y="26" width="150" height="44" rx="10" fill="var(--accent)"/>
+    <text x="362" y="53" fill="#fff" font-size="15">S3/CloudFront + AI</text>
+    <path d="M174 48h14" stroke="var(--ink)" stroke-width="2"/>
+    <polygon points="194,48 184,43 184,53" fill="var(--ink)"/>
+    <path d="M326 48h14" stroke="var(--ink)" stroke-width="2"/>
+    <polygon points="346,48 336,43 336,53" fill="var(--ink)"/>
+    <rect x="60" y="122" width="400" height="58" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="84" y="149" fill="var(--ink)" font-size="14">Next.js dashboard controls the user experience</text>
+    <text x="84" y="169" fill="var(--muted)" font-size="13">Each service has one clear responsibility</text>
+  </svg>
+  <figcaption>The system splits capture, transport, storage, delivery, and AI into focused components.</figcaption>
+</figure>
+</section>
+
+<section id="quiz">
+  <h2>Check yourself</h2>
+  <p><strong>Q1.</strong> Why does Opal need a desktop app?</p>
+<span class="drill-gap" data-answer="To access native screen, camera, and microphone recording reliably." data-explain="Browser-only capture is limited for a full Loom-like desktop experience.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="1"></textarea>
+<p><strong>Q2.</strong> What is Socket.IO used for in this project?</p>
+<span class="drill-gap" data-answer="Sending recording chunks/events in real time between client and server." data-explain="The transcript emphasizes real-time chunk upload.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="2"></textarea>
+<p><strong>Q3.</strong> What role does Express play?</p>
+<span class="drill-gap" data-answer="It receives and processes uploaded chunks and handles backend routes." data-explain="Express is the server-side bridge for upload logic.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="3"></textarea>
+<p><strong>Q4.</strong> Why use S3 and CloudFront together?</p>
+<span class="drill-gap" data-answer="S3 stores media; CloudFront delivers it efficiently." data-explain="Storage and delivery are separate concerns.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="4"></textarea>
+</section>
+
+<section id="vocab">
+  <h2>Vocabulary</h2>
+  <p><strong>Electron</strong> — A framework for building desktop apps with web technologies.</p>
+<span class="audio" data-say="Electron">Electron</span>
+<p><strong>Socket.IO</strong> — A realtime library for event-based communication between client and server.</p>
+<span class="audio" data-say="Socket.IO">Socket.IO</span>
+<p><strong>Express</strong> — A Node.js server framework used to handle HTTP and backend logic.</p>
+<span class="audio" data-say="Express">Express</span>
+<p><strong>CloudFront</strong> — An AWS CDN used to deliver stored content efficiently.</p>
+<span class="audio" data-say="CloudFront">CloudFront</span>
+  <figure class="illus" data-illus="vocab">
+  <svg role="img" aria-label="Key vocabulary map" viewBox="0 0 520 240">
+    <title>Key vocabulary map</title>
+    <rect x="10" y="20" width="500" height="170" rx="14" fill="var(--panel-2)" stroke="var(--rule)"/>
+    <text x="24" y="48" fill="var(--muted)" font-size="13">System Architecture and Real-Time Flow — key terms</text>
+    <rect x="30" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="40" y="102" fill="var(--ink)" font-size="13">Electron</text><rect x="150" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="160" y="102" fill="var(--ink)" font-size="13">Socket.IO</text><rect x="270" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="280" y="102" fill="var(--ink)" font-size="13">Express</text><rect x="390" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="400" y="102" fill="var(--ink)" font-size="13">CloudFront</text>
+    <path d="M130 96h20M250 96h20M370 96h20" stroke="var(--gold)" stroke-width="2"/>
+  </svg>
+  <figcaption>The key terms you will use in this lesson.</figcaption>
+</figure>
+</section>
+
+<section id="grammar">
+  <h2>Rule / Pattern focus</h2>
+  <p><strong>Rule:</strong> When explaining architecture, name each component with its responsibility.</p>
+  <p><strong>Why:</strong> A clear responsibility map prevents confusion. Socket.IO moves events, Express handles server logic, S3 stores files, and CloudFront delivers them.</p>
+  <figure class="illus" data-illus="chart">
+  <svg role="img" aria-label="Core system components" viewBox="0 0 520 240">
+    <title>Core system components</title>
+    <line x1="40" y1="170" x2="490" y2="170" stroke="var(--rule)" stroke-width="2"/>
+    <rect x="60" y="110" width="70" height="60" rx="6" fill="var(--accent)"/>
+    <text x="68" y="102" fill="var(--ink)" font-size="13">1</text>
+    <text x="60" y="196" fill="var(--muted)" font-size="12">Web app</text>
+    <rect x="160" y="110" width="70" height="60" rx="6" fill="var(--gold)"/>
+    <text x="168" y="102" fill="var(--ink)" font-size="13">1</text>
+    <text x="160" y="196" fill="var(--muted)" font-size="12">Desktop</text>
+    <rect x="260" y="110" width="70" height="60" rx="6" fill="var(--accent)"/>
+    <text x="268" y="102" fill="var(--ink)" font-size="13">1</text>
+    <text x="260" y="196" fill="var(--muted)" font-size="12">Express</text>
+    <rect x="360" y="110" width="70" height="60" rx="6" fill="var(--gold)"/>
+    <text x="368" y="102" fill="var(--ink)" font-size="13">1</text>
+    <text x="360" y="196" fill="var(--muted)" font-size="12">Socket.IO</text>
+    <rect x="460" y="50" width="70" height="120" rx="6" fill="var(--accent)"/>
+    <text x="468" y="42" fill="var(--ink)" font-size="13">2</text>
+    <text x="460" y="196" fill="var(--muted)" font-size="12">AWS</text>
+  </svg>
+  <figcaption>Opal is multi-surface: one product, several cooperating services.</figcaption>
+</figure>
+</section>
+
+<section id="speak">
+  <h2>Speaking tasks</h2>
+  <div class="sprechen-item" data-say="The desktop app captures media while the web app manages the workspace.">
+  <p class="sprechen-target">Read this aloud: The desktop app captures media while the web app manages the workspace.</p>
+  <button class="speak-btn">Read aloud</button>
+</div>
+<div class="sprechen-item" data-say="Socket.IO sends video chunks to Express for real-time processing.">
+  <p class="sprechen-target">Read this aloud: Socket.IO sends video chunks to Express for real-time processing.</p>
+  <button class="speak-btn">Read aloud</button>
+</div>
+  <figure class="illus" data-illus="sound">
+  <svg role="img" aria-label="Pronunciation focus" viewBox="0 0 520 240">
+    <title>Pronunciation focus</title>
+    <path d="M50 170 Q90 60 130 170" fill="none" stroke="var(--accent)" stroke-width="4"/>
+    <path d="M70 170 Q90 100 110 170" fill="none" stroke="var(--gold)" stroke-width="3"/>
+    <text x="55" y="198" fill="var(--ink)" font-size="13">The desktop app captures m…</text>
+    <path d="M290 170 Q330 60 370 170" fill="none" stroke="var(--accent)" stroke-width="4"/>
+    <path d="M310 170 Q330 100 350 170" fill="none" stroke="var(--gold)" stroke-width="3"/>
+    <text x="285" y="198" fill="var(--ink)" font-size="13">Socket.IO sends video chun…</text>
+    <text x="40" y="40" fill="var(--muted)" font-size="13">Stress the key technical words clearly.</text>
+  </svg>
+  <figcaption>Say the key sentences aloud and stress the technical terms.</figcaption>
+</figure>
+</section>
+
+<section id="writing">
+  <h2>Writing task</h2>
+  <p>Explain the Opal architecture in 6-8 sentences. Mention the web app, desktop app, Socket.IO, Express, S3, CloudFront, and one AI feature.</p>
+  <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+</section>
+
+<div id="practice-actions" class="no-print">
+  <button id="btn-check" class="action-btn">Check answers</button>
+  <button id="btn-create" class="action-btn action-btn--gold" hidden>Create next lesson</button>
+  <span id="practice-status"></span>
+</div>
+<div id="correction-extra"></div>
+
+<footer>Lesson 0002 — System Architecture and Real-Time Flow</footer>
+<script src="../assets/speak.js"></script>
+<script src="../assets/drill.js"></script>
+<script src="../assets/sprechen.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

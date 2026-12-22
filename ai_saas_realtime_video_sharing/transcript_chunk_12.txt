@@ -1,0 +1,1219 @@
+ node mailer to essentially
+send an email so open up your terminal
+I'm going to open one right here and I'm
+going to say bun add no mod mailer like
+this and go ahead and hit enter okay
+awesome and now that we have that
+installed I'm going to create another
+server action and This Server action is
+called send email okay so you can scroll
+down or actually scroll up top all the
+way to the top of the file because we
+might need this for any other server
+actions right and I'm going to say
+export const send email this is a server
+action and this one is well it's not
+really a server action it's just inside
+the Ser action file but it's a helper
+that's going to help us send an email
+okay and in here we're going to need
+four different parameters so first we
+need the two subject the text and the
+HTML okay and inside this we're going to
+first need to create our transporter
+okay now the transporter is also going
+to need an email and password and that's
+some setup that I'm going to show you
+later on because we have to populate our
+environment file okay but essentially
+what we need to do in here is we're
+going to say const
+transporter equal to node mailer and we
+have to also install I'm sorry import
+node mailer so I'm going to say import
+node mailer just like this what seems to
+be the issue here okay so it's telling
+me to add this types for node mailer so
+I'm going to open up my terminal I'm
+going to say bun add I'm going to paste
+exactly what they gave me and hit enter
+okay and let's just let's just give this
+a second all right that solved our
+problem awesome awesome now I'm going to
+say node mailer doc creat transporter
+notate create account create transport
+transport and inside this first I'm
+going to create a host and this host is
+going to be
+smtp.gmail.com
+and then down here we're going to have
+the port and this port is going to be
+set to
+465 then we also need secure set to true
+and then we're going to need the off
+credentials okay now for for now I'm
+just going to pass in the user which is
+user the mailer node mailer email and
+the node mailer password okay but again
+we need to populate these values because
+we don't really have them but I just
+want to provide them in here so that way
+we can go to our environment and we can
+populate it with those two values okay
+next I'm going to create something
+called mail options just put all these
+values inside this so I can return it
+back and I'm going to return the trans
+along with the mail options okay so
+let's scroll all the way down down here
+into invitation and inside this
+invitation now I can use that send mail
+um function helper function that we just
+created so I'm going to say
+const transporter or first let's say
+send mail send email let's invoke
+that okay and now the second one is
+going to be mail options and the first
+in here and the first parameter is let's
+see it's the two so I'm going to put the
+email ID and then I need to put the
+subject right the subject and then the
+text so I'm going to say you got an
+invitation right like this and next I'm
+just going to create another string in
+here and this is the text
+itself so let's go ahead and put
+something in
+here okay have a huge space here so let
+me fix that nice and then I'm going to
+need to put something else after this
+what is this let's see we need the HTML
+okay and this is going to be a link tag
+that's going to take the user to a
+special page called invitation inside
+our application okay we'll create that
+as well but in here first I'm going to
+create an anchor tag just uh pause the
+video and type with me okay I'm also
+going to explain don't worry about it
+but essentially it's anchor tag like
+this and we're going to have hrf set to
+dollar sign process. environment. nextt
+public host URL because when we deploy
+we want to use this URL right and then
+we're going to use slash invite
+invitation. ID and the style is set to
+background color we're just going to use
+black for now and then just padding five
+pixel uh 10 pixels right here this is
+top and bottom this is left and right
+okay and if you don't know the syntax
+that means you don't know CSS all right
+it really sucks the Tailwinds really
+changed a lot of stuff but um this is
+the traditional CSS guys okay hope you
+remember and then here is border radius
+I'm just going to set it to 10 pixels
+and I'm going to say accept invite okay
+you can make this as pretty as you want
+I don't have too much time to waste here
+so this is more than enough okay now
+once this is done we have to go ahead
+and send this email so right here after
+this const at the bottom I'm going to
+say transporter. sendmail and I'm going
+to pass in the mail options and it's
+going to take in a callback function
+here so I'm going to create an async
+function and inside this I'm going to
+pass I'm going to get access to the
+error and information so let's grab that
+and first if there's any error in
+sending this then I'm going to
+console.log and first I'm going to put a
+little Le red icon like this and after
+this I'm going to say error.
+message okay error. message awesome and
+if not else we're going to say
+console.log and I'm going to pass a
+green icon so I'm going to say or just
+say check for
+now and I'm going to
+say email
+sent plus we also have to have the info
+so I'm going to pass in the info as well
+cool now after this down here I'm going
+to return a 200 100 saying invitation
+sent and after this 4 400 saying
+invitation failed and after this one 44
+saying workspace itself is not found and
+after all of this down here I'm going to
+say 404 recipient is not found and down
+here I'm going to say 400 oops something
+went wrong now let's uncomment I'm sorry
+unlock this browser and now we can go
+ahead and use this hook in here or use
+this server action so I'm going to
+import the server action real quick and
+now inside this I have to pass in first
+the workspace ID or yeah workspace ID
+then I need data. receiver ID and then I
+need data. email okay so I'm going to
+pass all these values in here and that
+should be it let me also check the
+spelling invite member okay good I don't
+want to mess up any of the queries query
+or the mutation Keys okay so now that
+this is done um if we scroll all the way
+to the bottom here in our onclick
+Handler we have to essentially pass in
+the mutate function right so I'm going
+to invoke mutate like this and I'm going
+to pass in the receiver and the email
+okay and behind the scenes it's going to
+use that and it's going to send that for
+us now for this I'm going to change this
+to is
+pending okay and is pending comes from
+here so let's just give that a second to
+okay cool nice so now we pretty much
+have this set but again we need to set
+up node Mailer on Gmail right we need
+that email and the password stuff so let
+me go ahead and show you how to get all
+that information please follow these
+instructions this is how you can get
+your app password because we are going
+to be sending emails through our Google
+accounts okay so first thing you need to
+do is of course get your email right get
+that ready then you want to sign in to
+Google and you want to click on the
+manage your Google account now please
+keep in mind this might or probably
+hasn't changed but this might change in
+the future okay all you have to do is
+just make a Google Search and you'll
+find it okay it's not the end of the
+world all right it's still going to be
+there so don't be confused if something
+changed okay it's the same exact idea
+all you have to do is create an app
+password okay so click on manage your
+Google account and then the next page is
+it's going to take you into the Google
+account itself so click on security
+right in here then it's going to show
+you um if you scroll to the bottom it's
+going to show you this two-step
+verification
+you have to get this set up okay this is
+done to prevent people from spamming or
+some fraudulent abuse and that's why
+they have two Factor authentication here
+so go ahead and set this up if you don't
+set it up this will not work okay just
+keep that in mind so once you set up
+two-step
+verification of course you're going to
+see a green check mark like you know
+like I do right here and then you're
+going to go back to your Google account
+same way so go back here and click on
+Google accounts then you want to in
+search you want to search app passwords
+inside the search field and then click
+on this one right here okay that's going
+to take you into a page that looks like
+this and all you have to do is down here
+you want to put the app password sorry
+the app name and just hit create so I
+already went ahead and said opal web
+prodigies do the same thing and then hit
+create and it's going to give you a
+password you're going to copy that
+password and you're going to populate
+the respective environment variable
+inside
+environment file okay I am not going to
+show you that because that's private
+information but I'll also delete it it
+doesn't really matter I'm going to go
+ahead and delete this after this project
+um but I just want to let you know that
+you're not supposed to share this with
+anybody else okay any of the environment
+files are supposed to be kept private
+I'm only if I'm sharing anything with
+you it's just because I don't I mean
+it's not that important or I either
+deleted it okay so please be careful
+with all your environment variables do
+not push it to your GitHub or make an a
+stupid error like that okay all right
+that's pretty much it okay so now I
+think we have almost everything set up
+we can go ahead and try I'm going to
+invite this person if it doesn't work
+I'll come back and see how we can fix
+this but I'm first thing is I'm going to
+open the terminal so I can see any
+console messages and I'm going to click
+on
+invite okay awesome uh but it it shows
+200 here but it said error so let me see
+what's the problem guys all right guys
+so it turns out I just needed needed to
+reset the server that was the first
+thing so I just quit everything in my
+terminal and I restart it once more then
+the other thing I noticed is this return
+statement I think I accidentally put it
+inside the transporter block so inside
+the Callback function so you want to
+bring it down below right in here okay
+so make sure you do that and also once
+you update your environment file go
+ahead and reset everything okay you want
+to go and quit your terminal and then
+restart that one as well and then up top
+in here everything else looked fine I
+really know why that was happening um
+everything else looks per perfectly okay
+and I went ahead and also sent an email
+to this person and let me Al just show
+you here so it says success invite sent
+nice and uh I already have the email but
+you see I just received another one
+right so I can click on this right here
+and as you can see I just got that email
+right here okay now if I click on it
+it's going to take me to the correct
+link but the problem is this link does
+not have the public ql okay so because
+we don't have that it's not going to
+take us to that specific login page okay
+if not um I mean if it's in production
+then it's going to work but just because
+of this it's not sending us to the
+correct URL and it says invalid URL okay
+so we're on the right track great job so
+far okay so I just went into my
+environment file and I set the next
+public host URL to local host. 3000 and
+slash okay I don't even think we need
+this but let me see if I just add this
+one right here and also don't forget to
+start up your terminal I think I already
+have the auto reboot so it's going to
+solve that problem for me I don't have
+to care about it but down here um it's
+going to just render out that address
+right so I think putting a slash here
+would be better so we have
+HTTP
+slash hm okay I think this should work
+let's just give it a shot okay so I'm
+going to invite another user once more
+and let me go to the email address and
+take a look at the
+email okay nice and I think this is the
+one so looks like or maybe this is the
+one which one is it exactly all right so
+I think I need to restart my server
+never mind let me do that guys all right
+awesome guys so it worked all I had to
+do was add add HTTP do like this turns
+out that it doesn't added for you I
+don't know why it was so misleading
+because if you look at the link above
+right if you click on the accept link
+it's showing HTTP I don't know why they
+did that but anyway so right here if you
+click on this link it takes you to Local
+Host 3000 SL invite and it has a unique
+ID so we can use that ID to pretty much
+um give the user access okay so let's go
+ahead and set that up so open up your
+folder structure you want to shrink the
+workspace folders okay so click on this
+one and then you want to create an
+invite route and in oops I made a
+spelling
+error invite and then inside this you
+want to create a dynamic folder called
+invite ID and of course inside this a
+page. TSX and now I'm going to return a
+component like this and call this page
+okay now inside this first we're going
+to get access to pram so let's go ahead
+and grab the invite ID from our pams and
+let's also destructure it right here
+okay so pams and the invite ID now down
+here first thing is we're going to need
+to accept the invite so for this we're
+going to need a server action okay so
+let me say const also change this to an
+async function because we're going to
+need it anyway and I'm going to say
+const um maybe I'll call this invitation
+or invite equal to await accept invite
+and I'm going to invoke this and I'm
+going to need to pass in the invitation
+ID Okay so let's copy this and I'm going
+to go into users scroll to the bottom
+and I'm going to say export
+const accept invitation or accept invite
+and this is going to receive the invite
+ID which is going to be a string okay
+and this is of course going to need to
+be an async arrow function and now
+inside this let's go ahead and use a TR
+catch and I'm going to say const user
+equal A8 current user so we want to make
+sure that user is authenticated and if
+there is no user then we're going to
+return status of
+44 okay and if everything else looks
+good we're going to say invitation equal
+to A8 client. invite. find
+unique and we want to find where the
+ID is like the invitation ID and we also
+want to select some information from
+this right so we're going to get the
+workspace ID of the user um I mean of
+the workspace itself from this
+invitation and then we're going to get
+the receiver
+information and from that we only need
+to select the clerk ID okay so I'm going
+to say clerk ID and set this to True
+next I want to make sure that the user
+that is signed in is the same user who
+was who received the invitation right so
+I'm going to make sure that the user ID
+so if the user ID
+id. ID is not equal to the
+invitation so if there were someone else
+then we want to return a401 okay so I'm
+going to say receiver do clerk ID so if
+it's not the same user then we want to
+return status of not status bar status
+of 401 okay but if everything looks good
+we're going to accept the invite so
+we're going to say accept invite equal
+to await client.
+invite do update and in here we're going
+to set for this one so where the ID is
+like the same ID in here so invitation
+ID no it's invite
+ID and we're going to update the data
+and we're going to set accepted to True
+okay awesome and then after that if we
+need to update we also need to update
+the users information right because we
+need to add the add a add the user as a
+member of a workspace so we're going to
+say const create member or update member
+equal to client or await
+client dot or I have a better way to do
+this guys let's use a transaction
+because we don't want this to end up in
+a race condition right so we're going to
+say
+client. user
+dot update and we're going to update
+this user info so where this their clerk
+ID is the same as the user. ID and for
+data that we're going to update we want
+to specifically update the members and
+we want to add that means we want to
+create a new workspace under their
+membership so workspace ID and we're
+going to set that to set that to
+invitation. workspace ID okay nice now
+now down here to avoid this race
+condition we're going to use a
+transaction and if you don't know what
+this is you can take a look you can
+research in Prisma okay so I'm going to
+say members
+transaction okay and this is equal to
+await client do dollar sign
+transaction why is that not showing up
+okay dollar sign transaction and you
+have to provide an array of different um
+different values right so here we made
+two calls so let's go ahead and pass
+those in so accept invitation and create
+member sorry not create member it's
+update member okay update member nice so
+and make sure this one has await as well
+okay now if we have a response here and
+the response is going to look like this
+we're going to say if the member's
+transaction is true we're going to
+return 200 response okay if not we'll
+return a 400 and a 400 right here here
+now let's go back to our component and
+let's import our accept invite server
+action and now that we have accepted the
+user's invite and also verified the user
+even has an invitation in the first
+place we're going to check the status so
+if invite. status is equal to
+404 do we even have a 404 let me take a
+quick look okay right here that means
+there's no user not verified and 400
+right okay so if it's 404 then we're
+going to return and redirect the user to
+the sign-in page okay and this one comes
+from next navigation so I'm going to
+return them to au/ signin and then after
+that down here if it's 401 that means
+they are not authorized to see the page
+I'm going to say if invite status is for
+a one then go ahead and return a div
+with an H2 and a paragraph okay so I'm
+going to say div height screen like this
+return div hide screen container Flex
+Flex column gap of Gap of two and
+justify Center item Center so we have an
+H2 and a paragraph tag so I'm instead of
+saying this actually I'm going to say
+not authorized okay much better and
+that's it now down here if everything
+was good and the user was uh pretty much
+you know they have access they're
+verified to access this information
+we're going to see if it's 200 and then
+we're going to redirect the user to a/
+callback okay awesome and the Callback
+route will essentially handle routing
+them to their first workspace that's
+pretty much it
+so now let's go ahead and give this a
+shot and see what happens and I also
+want to make sure that the user that's
+signed in is the exact user that got
+this request so just give me one second
+guys all right so I'm I'm going to go
+ahead and click on this link so I just
+sent a new invite back to myself and
+just to make sure there's no confusion I
+also deleted all the entries from our
+Prisma Studio okay and I sent a brand
+new invite so now if I click on this
+let's see what happens so it takes me to
+Local Host 3000 SL invite and something
+looks wrong it's saying 404 cannot find
+let me take a look guys just give me a
+second okay so the problem here is I
+created this invitation route inside the
+workspace ID so you want to bring it to
+the root of our app directory right here
+and you want to move it in there and
+let's see so we have invitation okay
+nice and that should do the job so let
+me go ahead and see what happened in
+here okay item.
+workpace uh let me try this one more
+time okay all right so it almost worked
+it took the user to the Callback route
+and it took the user to the dashboard
+route but something happened here the ID
+was undefined so let me see what
+happened here all right guys so we got
+to make a couple changes so go into your
+sidebar index. TSX and now wherever you
+find the workspace do uh workspace do
+members like this right you want to
+refer to the workspace here with a
+capital S okay so change this before
+this had used to be I think work work
+space like this change it to capital S
+you're going to see red squiggly lines
+in the in the beginning that's fine
+because we need to change the types as
+well okay but first change that in here
+so I Chang it here here here and here as
+well okay then there's one more place I
+think it's above this
+somewhere right here uh no not right
+there where okay right here so workspace
+members. map and I returned the same
+thing okay so workspace capital s
+capital S capital S now we need to go
+into the types so we can change that so
+I'm going to click on workspace props
+and inside this this used to be small
+letter so I just changed it to Capital
+as well so that should solve your
+problem and the other problem is because
+I sent like probably four or five emails
+to the user they were accepted into that
+account four times okay so that's
+something that you might also want to uh
+prevent from happening but apart from
+that everything else looks great so
+great job so far so for example if I
+create a folder inside my prodes
+University um workspace right here just
+like this and if I go into the other
+user you're going to see they're going
+to see this in here as well now this is
+not real time okay it's not real time
+the reason is because we are using react
+query okay react query is super super
+powerful it's just a little Annoying to
+work with just like Redux but the
+benefit of it is much more than you were
+than if you were just using axios so
+essentially if you hop out of the page
+or if the screen goes out of focus it
+refetch data right so it almost feels
+like things are in real time so with the
+power of react query and optimistic UI
+you can create the illusion of realtime
+data inside your application okay but
+yeah that's pretty much it so this
+section works as well great job now we
+can also see the private um workspace in
+here and of course this is private to
+this user only okay so they can also
+swap back and forth nice looks amazing
+guys great job all right now the next
+thing we want to do is I notice there's
+another um work in progress flag so I'm
+going to go ahead and set this up okay
+so let's remove this and the first thing
+we want to do is let's keep this uh
+let's move this up top
+this is good to go and first thing is we
+need to make a request to essentially
+send an email for the first view right
+so you're going to send an email to the
+user the owner of this workspace saying
+someone just viewed your video and we'll
+also send them a notification so I'm
+going to say notify first View and this
+is going to be a new server action that
+we need to complete uh create so I'm
+going to copy this uh server action and
+also I'm passing the video ID in here so
+we can send that link or whatever we
+need to do essentially right so let's go
+back into our into our server action
+file right up here and inside workspace
+I'm going to scroll to the
+bottom and I'm going to say
+export const send email for first View
+and this is going to be an async
+function and this is going to take in
+the video ID now inside here I'm going
+to have a TR catch block and inside this
+TR catch first I need to get the current
+user so I'm going to say await get
+current user if there's no user return
+a44 error and then I'm going to go into
+my
+database so I'm going to go in and then
+find a user um with this user ID and I'm
+going to essentially get their first
+view okay so I'm going to say const
+first view settings equal to await
+client . user. find
+unique and inside this I'm going to pass
+in
+where and I'm going to say clerk ID is
+user. ID and down here I'm going to
+select the following information so I
+need the first View and I'm going to set
+this to
+true and now I can look into this and
+say if the first view settings do first
+view exist sorry if this does not exist
+then I'm just going to return
+a44 right or just return this is fine as
+well
+and if everything else I mean if um if
+essentially we need to set that then
+here I'm going to update that video okay
+so I'm going to say const video equal
+await client.
+video. find
+unique and and for this specific video
+ID I'm going to update the following
+information or actually I'm not updating
+guys sorry I'm going to grab the video
+itself all right so sorry about this so
+I'm going to say select and in here I
+need the following information so I need
+Title I also want the views of the video
+and then I also want the user
+information and I'm going to get your
+email okay then after this I'm going to
+check if the views if the video views
+are
+zero or and there's something in here
+and the video views are zero then I'm
+going to update the views okay and I'm
+also going to send a notification to the
+user saying that someone view the video
+so I'm going to say await client. video.
+update and inside this I'm going to say
+where the ID is video
+ID and I'm going to update the data and
+I'm going to set the views why is this
+not okay sorry okay let me do this and
+I'm going to say views in here and
+essentially I want
+to add this so I'm going to say video.
+views
+hello plus one okay nice the next thing
+we got to do in here is we have to send
+that email so I'm going to say send
+email and I'm going to import this okay
+and H okay so I think this is a slightly
+different version so just give me one
+second guys okay so first thing is I
+have to say await here so await send
+email and now I have to pass in this
+data so if there's no video then I'm
+going to return here and I'm going to
+say video. user and we're going to get
+the email then we're going to send um a
+the what what is this called essentially
+I think this the subject right so we're
+going to send the subject and then we're
+going to send some text and you can send
+HTML if you want I'm not going to waste
+any time but that's pretty much it and
+now we have to send this email right so
+this was setting up the settings getting
+mailing options and the transporter now
+we need to send the email itself so
+we're going to say send
+mail and let me see if I did it the same
+way in the other components as well
+okay so I said transporter oh this is
+the this a different
+one okay transporter. sendmail all right
+and then Okay cool so transporter.
+sendmail we're going to pass in the mail
+options and we need a function in here
+so I'm just going to call an arrow
+function and this is going to give us
+access to error and the info okay and
+now inside this I'm going to say if
+there's an error we're going to
+console.log the error.
+message right and after this I'm going
+to say else and in here I'm going to say
+const
+notifications notification equal A8
+client. user. update and in here I'm
+going to say where the clerk ID clerk ID
+is like user. ID okay and what's the
+issue here okay this needs to be an AC
+function and after this if there's no
+error then down here we're going to need
+to also update some data so I'm going to
+say data is going to
+be notification and in here we're going
+to
+create the following data why do I keep
+typing P my fingers are mismatched guys
+so I'm going to say content and in here
+I'm going to say mail options. text okay
+nice now that I have this if the
+notifications exist so right after this
+then I'm going to return 200 so
+notification notification okay cool and
+that's it and then if there's an error
+I'm just going to print this error out
+so I can see what's going on and uh
+that's pretty much it okay so let's go
+back now to this
+component and this is our sidebar
+component actually so I'm going to go
+into the send mail okay this one which
+is a video preview components and I'm
+going to import This Server action next
+we're going to have a use effect down
+here that is essentially going to look
+for the video views and depending on
+that if it's equal to zero then we're
+going to notify the first view so we're
+going to call this function in here okay
+so I'm going to say use effect like this
+and if it's equal to zero notify and
+then we're also going to return this
+that's pretty much it okay so I'll try
+and see what happens here
+let me just take a look so right now I'm
+on this account let me go into prodigies
+University or I think I have I have one
+in here right okay cool so if I view
+this it's probably going to do the same
+thing let me just take a quick look okay
+nice I just received an email saying
+your video um prodigies University is
+just watched or something okay nice
+great job and just to show you that
+right here as you can see I just opened
+the email it was just sent 0o minutes
+ago okay awesome okay and I made another
+quick change which is inside the global
+header in here I added if the path um
+and the path should also not be equal to
+should not include video in the title
+okay so not path name. includes video
+and down here I'm just saying path name
+that includes the video if this is true
+then I'm going to render an empty string
+so I'm removing the ugly title okay cuz
+I realize I don't really need it anymore
+okay so yeah I can go ahead and remove
+that and also same thing and that's
+pretty much it and then you can render
+my library if uh as the else option and
+you can also remove this one so based on
+this so you can say if path name.
+video if this is true then you can
+render out an empty string
+or you can render out the workspace
+title okay it's not really important
+right or you can also look at which type
+of path name we are looking at so if it
+includes the preview then you know you
+can change it all right so this is a
+good time to pretty much set up stripe
+so let's go ahead and get started with
+this part so I'm going to remove this
+button in here and as the footer I'm
+going to create another button called
+the payment button okay so let me also
+see if okay I think this should be fine
+so I'm going to call this payment
+button okay like this awesome and I'm
+going to open up my folder structure and
+I'm going to create that payment button
+in here so I'm going to say payment dasb
+button and index.
+TSX and I'm going to return this and
+call this payment button okay and I can
+pretty much just replace whatever I have
+with this button for now and then I'm
+going to
+essentially put the logic inside the
+payment button itself so the first thing
+is we're going to need a a hook called
+use subscription and this use
+subscription Hook is going to
+essentially help us get the user to
+subscribe it's also going to you know
+take them to whatever page we need to
+send them to and this time we're not
+going to be using the custom payment
+form because I already did it in the
+past four videos so you can take a look
+at that if you want to learn how to
+build custom forms custom payment flows
+and all that kind of fun stuff okay this
+video is only the important stuff
+remember your goal when you're building
+a SAS is only to get an MVP out okay
+I've worked with so many students and
+you guys think your application should
+look beautiful before you go live trust
+me if you are not embarrassed with your
+SAS application when you go live you
+built way too much okay and this is a
+pretty decent experience I still know
+SAS business owners who till date still
+have the S the uh not SAS uh checkout
+they have the stripe checkout page right
+they haven't even upgraded that section
+because people are still you know people
+find Value in your service so as long as
+you have something that's solving a
+problem and you're helping people and
+you genuinely care about people and not
+just a sale and your solution is not
+just a want it's a need you will sell
+like crazy okay but all you need first
+is to get an MVP out there as fast as
+possible now there's more to this like
+the illusion funnel and the sell first
+strategy and so much more that I have
+broken down inside prodigies University
+in a course called the ultimate SAS
+course now this may not be for you if
+you are not a SAS business owner or a
+SAS developer you might not want to
+start your own SAS company you might
+probably just want to build fun
+applications like this and that's
+totally fine as well but if you are
+serious about your SAS Journey and you
+want to start a SAS the right way get
+guidance from hundreds of SAS business
+owners including myself and our team so
+you can get technical support pretty
+much whatever you need through weekly
+coaching calls and unlimited courses
+then you can join prodigies University
+and learn from there okay awesome
+anyways let's proceed now so the first
+thing is I'm going to say uh I'm going
+to create this hook so this Hook is
+going to give us access to ons subscribe
+and is processing and it's called use
+subscription hook so scroll down here
+and I'm going to create this hook here
+called use
+subscription. typescript and in here
+first
+export a variable called use
+subscription or sorry uh actually yeah
+use subscription and this is an arrow
+function
+and this is first going to need a state
+in here okay so we're going to say const
+is
+processing and set is
+processing and this is going to be equal
+to use State and we're going to invoke
+that and we're going to pass in false
+okay next we have to also create the
+unsubscribe function and this
+unsubscribe function is essentially what
+we're going to return back to that
+component okay so you're going to say on
+subscribe equal to
+async and in here we want to pass in the
+following so first we're going to set is
+processing to
+True okay awesome and then down here we
+need to get a response we're going to
+say const response equal a weit axio so
+right here only here I'm going to be
+using axios so go ahead and say bun add
+axios like this and go ahead and hit
+enter
+and now in here I'm going to say axios
+if it I don't think it's going to let me
+import so I'm going to say import axos
+from
+axios okay nice and down here I'm going
+to say axios like this I'm going to
+invoke it and in here I have to also
+tell which method which it whether it's
+get post or whatever right so I'm going
+to say get and we need to go into the
+API folder and inside the payment folder
+okay and this is the route that's
+essentially going to give us an endpoint
+okay we need to render out that endpoint
+essentially we're going to use wind
+window.location.href and we're going to
+push the user to that um to that
+location okay that's pretty much it so
+in here we're going to say if not off if
+response.
+dat. status equal to 200 then what we're
+going to do is we're going to say return
+we're going to say
+window.location.href is going to be
+equal to we're going to put quotations
+in here and I'm going to say dollar sign
+the curly bracket response.data do
+session URL okay please don't make an
+error in here with the spellings copy
+this correctly okay it's session s SS i
+o ncore URL okay then once this is done
+we can set is processing to false and
+down here we can return the value which
+is on subscribe and is
+processing okay nice awesome now let's
+go into our folder structure and I'm
+going to go into our API folder if we
+have one I don't think we have one all
+right I thought that actually comes by
+default anyway so you're going to go
+ahead and create an API folder in here
+so under app I'm going to say API just
+like this and inside that I'm going to
+create a folder and this folder what did
+I just do here I opened the settings
+file sorry about that so inside this API
+folder I'm going to create another
+folder and this one is called payment
+okay and inside this we need a route.
+typescript file so inside this file all
+we're going to do is first we're going
+to get the current user and then we're
+also going to get our stripe keys right
+and I'll show you how to do all that
+stuff don't worry about it and once we
+do that we're just going to create
+something called as a checkout session
+okay we're going to pass in all the
+values that we need such as the mode the
+price the quantity all that stuff and
+then we're going to essentially create a
+checkout session and return that session
+with the session URL to the front end
+okay that's pretty much it so this is
+going to be a get endpoint so don't
+forget about that so export async
+function why can't I type today
+okay
+function
+and this is going to be called get okay
+so function like this nice let me shrink
+this so you guys can see clear and first
+thing is I'm going to get the current
+user so I'm going to say await get
+current user just like this nice and if
+there's no user let's return
+404 okay and this is next response and
+you can import it from next server and
+then after this we need to get our price
+now we don't have the price uh ID yet
+that's totally fine all we have to do is
+go into our stripe dashboard and we need
+to just create the stripe stripe price
+ID for a product okay and then we're
+going to get a price ID from that and
+then we can just set that in here but
+for now this is all we need okay just
+say like this and then we'll populate it
+inside our environment file okay now
+we're going to need Stripes to open up
+your terminal we're going to say bun add
+stripe like this and hit enter and now
+that's it that's all you need for stripe
+okay um and then right here you're going
+to say import Stripe from stripe and now
+we need to create our checkout session
+so we're going to say const sorry where
+am I typing okay const
+session equal to
+A8 stripe stripe like this okay and oh I
+need to First create a client guys sorry
+about that so const stripe equal new
+stripe and I'm going to invoke it and of
+course we don't have this right now but
+I have to pass in our our stripe client
+secret key okay so I'm going to say
+process. environment client secret key
+as string okay next down here I'm going
+to invoke uh I'm going to call stripe
+and I'm going to say checkout. sessions.
+creates and inside this session I'm
+going to say mode and I want it to be a
+subscription
+payment and next I'm going to create
+some line items and this is going to be
+an array of multiple items or just one
+so we just need one right now so for
+this I'm going to pass in our price and
+the quantity so price quantity one
+that's it next after this array we need
+to pass in the success URL so once
+everything is completed we want to we
+want to send the user back to the
+payment page okay and this is a custom
+page of course which we haven't created
+and it's going to be inside our um our
+main route okay so inside the route
+inside app so success URL is going to be
+our um our public host URL SL payment
+session ID and that's going to be equal
+to the checkout session ID okay and this
+checkout session ID is essentially what
+we get from from stripe okay
+next in here we're going to take the
+cancel URL and we're going to pass this
+in here as well this is just the payment
+and cancel set to true that's it okay
+next if the session exists we got
+everything and everything successful
+we're going to return a next response
+and we got to return Json data send
+status 200 the session URL and the
+customer ID as well if none of this was
+successful then we're going to return a
+400 response okay simple stuff not too
+complex but do I see something red in
+here okay it's because I haven't
+completed this section yet sorry about
+that so let's go back into that
+component and first thing is I'm going
+to need to pass in something right use
+subscription okay I don't think it need
+oh it doesn't need anything all right
+we're good to go so it gives us access
+to this all we have to do is get
+unsubscribe and I'm going to set on
+click on this button to unsubscribe so
+when you click on this it's essentially
+just going to render out that page right
+and now we also have to pass the is
+processing inside our loading State okay
+nice and now we have our endpoint setup
+we can go ahead and import this payment
+button just like this and let me see if
+we need to pass some
+props okay no props for this component
+so nice all right now all we need is
+let's go ahead and grab our stripe keys
+and our stripe ID so I'm going to open
+up my API right here go into route so I
+can keep this first thing I need is a
+price so let's go ahead and do that now
+before we go into stripe I just want to
+show you a stripe quicklink guide that I
+created I put it up for the cheapest
+price I possibly could okay so you can
+go ahead and grab this right now it it's
+essentially all the links that you need
+for every single page or integration
+type in stripe and trust me when I say
+this stripe is massive you need you
+literally need to know how to look and
+where to look inside stripe in order in
+in order to find what you're trying to
+look for okay so that's why I went above
+and beyond and I created a simple
+document it's not too complex it's just
+straight to the point for example if
+you're trying to do how to accept a
+payment we know exactly where to go how
+to create a direct charge how to create
+subscriptions and how to do stripe
+connect stuff so this took me literally
+two weeks to find out and I just put it
+in a simple document so it can save you
+a ton of time so if you click on that
+you can purchase it um it's right here
+and inside this I also have a bonus
+stripe direct support um support link
+where essentially you can get 247
+support from their uh private Discord
+chat okay so you guys are not going to
+find it very easily if you try to search
+for it but this is the best support I've
+received from stripe and I've put the
+link in here it's a little secret link
+if you click it's going to take you
+directly into their support Channel and
+you can get um support from their tech
+leads okay awesome so I went ahead and
+logged into stripe and make and I also
+made sure that I turned it on to test
+mode okay now first thing is I'm going
+to go into products and as you can see
+I've created a bunch of products right
+here I'm going to create another product
+and I'm going to call this opal pay tier
+okay not t e a okay and or just say opal
+paid or just say the price right I think
+our platform is how much are we even
+charging I'm just going to set $99 to
+make it easy and simple all right that's
+what everybody charges so it's at 99 for
+opal so I'm going to say opal 99 and
+down here I have to charge $99 every
+single month okay now go ahead and add
+this product it's going to create the
+product for you click on the product and
+then it's going to take you into this
+section right here now you're going to
+notice a new price called this was
+created
+right you can go ahead and copy this
+price ID so let me make sure it's the
+exact same price ID 107 or 1 Q7 and ends
+with 23 1 Q7 and ends with 23 okay so if
+it will let me copy this oh man why
+can't I even copy this see all lines
+okay I have to copy it this way great
+nice so now that I have copied this I
+can go into my environment and I can
+populate that okay so go into your
+environment file and you're going to
+scroll down right here you're going to
+find something called price ID and just
+put it into that okay and once you're
+done with this you're going to go back
+into your dashboard okay and if you have
+the document you can directly click on
+the stripe link which is the dashboard
+link to get the API documentation if not
+this is what you have to do so first you
+have to look up for Developers then it's
+going to take you into this page just
+note how you there's no way you can
+access this page right so you have to
+search for this so don't forget okay
+then you're going to click on API keys
+and you're going to find a bunch of
+stuff right here first copy the
+publishable key okay and paste it in
+here I'm going to put it inside
+quotations and then you're going to have
+a secret key so you can delete this and
+you can pretty much create another key
+if you want but I already have a test
+key so I'm going to copy this and go
+into your stripe uh client secret key
+and you can paste this in here okay
+awesome now that we have all these
+values I'm also going to make sure my
+stripe publishable key has the right ID
+let me go ahead and take a look just
+give me one second okay so we don't need
+that because that one is only for if
+we're using custom stripe forms okay
+we're just using the custom U the
+default stripe page so I don't think we
+need that but it's okay for now I'm just
+going to put it in here okay now let's
+go back
+and essentially let's just give this a
+shot and let's see what happens okay so
+I just clicked on this button and I see
+an error so status code of 500 API
+payment so let's go ahead and take a
+look at
+that man I hate this dude it I literally
+spent a whole day a whole day trying to
+figure out the solution as to why I'm
+not able to upgrade a user to a pay
+tier and if I tell you the if I tell you
+the problem you're going to laugh at me
+but what I did wrong was down here I had
+the same key duplicated twice and one
+had a value and one did not how stupid
+is that okay and because of that the the
+terminal was throwing a 500 and my app
+was throwing a 500 and I went into
+stripe documentation I went into every
+possible resource on the internet to get
+you guys the answer because I was so
+determined that you need that I have to
+give you guys the answer to this problem
+all right well I've also done this in
+the past the same exact issue and I it
+turns out I did it again but I just
+wanted to say that was the problem okay
+see my goal here is I don't care if I
+have to go above and beyond and spend an
+extra two three days of sleepless nights
+to get you guys to your goals because my
+goal is I want each and every single
+Prodigy every every single person who's
+watching

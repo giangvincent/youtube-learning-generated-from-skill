@@ -1,0 +1,1177 @@
+ invitations okay we can
+come back to this when we need it so
+let's go back here and I'm going to
+create a div with the class name Flex
+Flex D column Gap D
+y-5 and inside this we're going to
+create an input component from
+components UI and first an on change and
+this onchange is going to be the on
+search query okay we're going to pass
+that function in here and that's going
+to handle itself behind the scenes but
+the next one we need is the value here
+and this is going to be the query itself
+and then we need a class name so I'm
+going to say class name like this and
+set it to BG D- transparent border -2
+outline dnone okay okay so when we click
+this we can't really see anything so
+let's go back and try to import that
+component so it's called search right
+like this okay nice and it also needs
+some props it needs a workspace ID so
+let's go ahead and pass the workspace ID
+equal to workspace ID where is that
+workspace at ID no I thought we had it
+from the params right active workspace
+ID I think that's what we need to pass
+it in here okay yeah that's it all right
+and now we have an input field in here
+next I'm going to pass in a placeholder
+and some and the type I'm going to set
+it to text okay so search for um this is
+wrong I'm going to say search for user
+just like that okay now after this if is
+fetching um it's coming from here so
+this is good if is fetching is true then
+we're going to render something in here
+so just render a div okay or we're going
+to render something else
+so for this div here first I'll pass in
+the class names of flex Flex Das column
+Gap D
+y-2 and inside this div I'm going to
+return the skeleton component and this
+skeleton I think is okay it's coming
+from shatan I believe so let me see if
+it's coming from shatan or can I create
+one I mean can I just create okay we'll
+just use this one okay so skeleton
+component we're going to set class name
+to width of full height of 8 and rounded
+DXL okay next after this so if we are
+still fetching for data then we're going
+to show this but if not then we're going
+to check to see if on users exist and if
+they if it doesn't exist then we'll send
+a message saying no users are found and
+if we found users then we're going to
+map over the users and render each user
+out okay pretty straightforward right
+awesome so here first step is we're
+going to check so remove this brackets
+and we're going to create um actually we
+don't need to create this we can just
+search for if no on users no on users
+like this there's no on users then we
+need to return something which is
+question mark nothing exist do something
+do something else okay so if this exists
+then we'll return a paragraph tag with
+the class last name set to text- Center
+text- smm and text- with a specific
+color code which is A4 A4 A4 okay and in
+here we're going to say no users found
+so okay there you go you see it all
+right and then if we got users we need
+to return a div and inside the div we're
+going to look Loop over the on
+users map and for each of these sorry I
+think I'm making an error here okay this
+is correct and for each of these we'll
+return another div okay awesome first
+we're going to pass in the key so user.
+idid and this user is going to come from
+this user right so we're going to say
+user. ID like this pass it in here and
+then we need some class names for some
+styling which is flex Gap D x-3 items -
+Center border D2 with a full
+p-3 rounded - XL okay and and awesome
+and the other thing is inside this we're
+going to create an avatar so what I'll
+do right now guys is let me remove this
+section here and I'll just add some text
+here for now and above this I'm just
+going to render it so we can see what
+that looks like Okay so let's see on
+users what is it saying so if on users
+exist then we'll render something out so
+let's see what that looks like okay it's
+not able to map over Okay so so I just
+commented this one out so all you have
+to do is copy paste it in the bottom
+okay but I want to see what I'm write uh
+what I'm typing so I just created an
+empty array an array with one element
+and I said id to something okay so as we
+go I'll keep adding to this but right
+now I think this is the first thing we
+need so return a div inside this do map
+and don't forget to get users here put
+in the key and the class name okay next
+is we need the Avatar and this Avatar
+comes from Shad ceni okay so I copied it
+from shat CI and paste it in here and
+I'm just going to go ahead and import
+this as well so import the fallback
+component and the user from Lucid react
+and now we need image in here so I'm
+going to say image and just set this to
+something for now so let's go in here
+put a comma like this and just put
+something in here I think they already
+have a fallback all right nice and the I
+mean we already put the fallback so it's
+going to show a fallback in here and
+after this is done down here you're
+going to say div and inside this div
+give it a class name of flex I made a
+spelling error this is flex Flex D
+column items
+Dart okay and in here we want to create
+an H3 or yeah H3 would be better and
+inside this we're going to say class
+text- bold text- LG and capitalize okay
+and inside the H3 we're going to say
+user Dot and now we need to create first
+name first name like this or first name
+this should be fine as well and I'm just
+going to say
+parent and let's also create the last
+name while we're already at it okay nice
+and down here we're going to say first
+name and then put a space or yeah okay
+you can put a space if you want and just
+say user. last name okay
+user. last name awesome let's see what
+that looks like hey look at that nice
+and after this we we need a paragraph
+tag with the class name lowercase text-
+Xs and then we need BG D white padding X
+of two rounded
+dlg then we need text Dash and we're
+going to need a specific color which is
+1 E 1e 1e okay or H okay yeah this is
+good and after that inside this we're
+going to say user dot now we have
+subscription do plan okay so in here
+we're going to also add that
+subscription so scroll up top we're
+going to say subscription okay and this
+is going to have plan and I'm just going
+to say free plan for now okay just see
+what that looks like look at that looks
+nice right so if you have Pro Plan it'll
+look like this okay nice all right so
+what I'm going to do now is I still have
+some more to show in here which is the
+invite button so after this div we're
+going to create another div with the
+following class name so Flex -1 Flex
+justify justify end items Center okay
+and inside this we're going to create a
+button and this button is going to have
+an on click Handler it's is going to be
+an arrow function and we'll get to that
+in just a second but or we can actually
+do it right now so or we'll we'll wait
+for that okay because we don't need
+we're not going to be submitting the
+user yet right we still have a work in
+progress flag for them so we'll come
+back to inviting users in a second let's
+just finish the layout stuff because
+that's the most important right so after
+this we're going to say variant and set
+the variant to default and then we also
+need a class name of width of five
+divided by 12 and then we're going to
+have font Das bolt okay and inside this
+we're going to create a loader component
+loader from our loader file and you want
+to import and inside this you want to
+essentially put the
+invite like this okay invite like this
+but you also have to show the state the
+is pending state so I'll set the state
+right now to true and color I will set
+it to 0 Z okay so it looks like this and
+right now you see it's going to kind of
+show this loading animation when you
+click on it right or else it's just
+going to stay as is and something else
+is wrong here let me see what's going on
+okay nothing is wrong it's just because
+the state here is um when you set this
+to true the color of the loader is white
+so maybe you can change the color if
+you'd like or um you know change the
+button color but for now I'm just going
+to say State equal false okay just like
+this nice and that's it you see invite
+here so when you click this our onclick
+Handler will get fired and our onclick
+handler comes from this one right here
+which we're yet to create so we have
+wire up send invitations and we also
+have to wire up the button so I'm going
+to have two work in progress Flags wire
+up invite button in UI okay awesome
+great job guys next I'm going to copy
+this remove all of this so till this div
+please follow with me okay this div till
+here remove it and you're going to find
+this map right we just created this so
+remove this one as well and then in here
+you want to uncomment whatever we have
+in here here remove the string cuz I had
+that before and I'm going to remove this
+div on the inside and return the new div
+that we just created okay that's pretty
+much it so now it's not no longer going
+to show cuz we have wired it up with
+this I see some errors here I think this
+might just be typescript okay it's just
+typescript nice and that's it so now
+after this model we want to also wrap
+this model only if the user has a Pro
+Plan right so how can we do this well
+one way we can do this is we can use
+this button to kind of show that the
+user has to upgrade to Pro or we can
+keep this model as is and remove it for
+people who are on the public of the
+public account sorry it's not pro
+account what what that means is each
+workspace can be of type Pro or public
+right so sorry it can be personal or
+public so we want the user to be on a
+Pro Plan and they it has to be a public
+workspace so that's the most important
+part right so first thing we're going to
+do is wrap all of this in a bracket like
+this and we're going to say current
+workspace and if this exist and this is
+equal to equal to public okay public but
+from this we need to actually get the
+type and of course we don't have this
+right now so we're going to go grab that
+first but I just want to say if this is
+public workspace then render out the
+model so let's go ahead and grab the
+current workspace details so we're going
+to say const current workspace equal
+workspace do workspace
+doind all right invoke that and in the
+Callback function we're going to get the
+workspace here so I'm just going to say
+s something like this should be good and
+remove this so s. ID equal to equal to
+active workspace ID okay so that
+specific one is the only thing we're
+going to render out here so boom there
+you go it disappears because this is no
+longer a public workspace this is a
+private workspace okay and the other
+thing is only users who are on a paid
+plan can do this so I'm going to go
+ahead and create one more right here so
+I'm going to say workspace dos
+subscription. plan so if this exists
+oops I'm making some errors here okay
+plan if this is equal to Pro Plan then
+we're going to render the following okay
+so it has to be public and a pro
+workspace awesome now scroll down here
+after modal we're going to create a
+paragraph tag and pl pass in the
+following class name which is with full
+text
+dash9 D9 d9d okay and inside this we're
+going to Al actually there's one more we
+need to pass in here which is font Das
+bold and margin top of four okay and in
+here we're going to say menu like this
+all right looks nice and after this
+we're going to create a nav element okay
+and we're going to create a class name
+say with- full and inside this create a
+unordered list now I did something a
+little creative creative here and I want
+to show you how to do this instead of
+just copy pasting this okay so please
+follow with me so it makes sense and you
+understand what's going on so if we
+create a constant that holds all the
+different type of menu items along with
+their icons or the title itself and we
+render out those titles right here that
+will work right we'll have all of the
+different menu items and the icons so
+users can see the menu bar right here
+but I hope you realize that this is a
+dynamic route and what that means is for
+this specific workspace we have to also
+have access to things like library or
+other you know other um pths as well
+like notifications and settings and so
+on right so this ID has to be D damic so
+we can't just create an object and wire
+it up in here right we can do it in here
+of course we can get the active
+workspace ID and we can just passen the
+ID into that and create all of the you
+know the constant variables in here but
+that also means that it's not really
+reusable right and more than reusable
+it's just going to look so ugly all
+right you probably want to put it in a
+constants file this is only supposed to
+do nothing else but have you know only
+The Styling and code for these things
+anything that is a constant reusable
+variable you can remove it and put it in
+a different file so the way I approached
+this was first I created a constants
+folder in the root folder right so
+inside source and then index. TSX and
+now instead of creating an a function
+sorry a variable like export const menu
+items equal to and an array with all the
+different objects we're going to return
+an arrow function instead okay and this
+Arrow function will taken the workspace
+ID which is going to be a string and now
+we can use this workspace idid
+dynamically and pass it into the
+returned array and that's pretty much it
+that's all we need to do okay and we can
+also get type intellisense here so I'm
+going to create an object here we're
+going to say title which is going to be
+string hre please follow with me okay
+please type each and every single thing
+you're going to learn I'm doing it
+myself because you guys wanted it okay
+so I expect you to at least practice and
+do this with me so you truly learn um
+how to develop SAS applications okay so
+this is react. react node so I'm going
+to import that one as well and this is
+going to be an array now I see something
+wrong here let me see what's going on so
+the reason why this is screaming is I'm
+not returning an array of this stuff so
+I'm going to change this to an array and
+the next thing is I'm going to create an
+object with all of the following so
+title we're going to set it to home the
+href is going to be we're going to use
+the back ticks and we're going to say
+slash dashboard slash dollar sign and
+the curly bracket workspace ID and then
+we're going to say homepage okay and the
+homepage is kind of like an onboarding
+page it's not really this page where we
+have um you know all of the the users
+videos that's the library page the
+homepage is like an onboarding where we
+can share our own videos right I hope
+you saw the demo and finally we need the
+icons now here's what I want you to do
+go into our GitHub repository and please
+follow each step that I tell you okay so
+inside the source folder inside our
+GitHub you're going to find an icons
+folder please download this entire icons
+folder and drag and drop it into your
+components folder right here okay so go
+ahead pause this video and please do
+that that and then we'll continue from
+there all right hopefully you did it as
+well but you should have something that
+looks exactly like this okay a bunch of
+really nice components that you can use
+in your application okay so just keep
+one thing in mind that um eventually
+like we would want you guys to type more
+code and learn and as a result we won't
+be having the code base open right cuz
+right now it's completely free so please
+download this right now and keep it with
+you okay um but yeah that's pretty much
+it so let's move on now the first thing
+we need is the icon here so let's grab
+the icon and this icon is going to be
+the home icon from our folder so
+components SL ion and just import that
+okay and this is Duo te icons that um
+that we have from our figma that we
+directly exported as svgs and we stor it
+in here okay that's pretty much it next
+we're going to need this for multiple
+different
+um path I'm just going to duplicate this
+real quick all right that looks good
+this one is going to be called my
+library okay oops I made a spelling
+error here all right nice notifications
+and then the next one is billing and
+finally we have settings okay I'm going
+to remove the final one here and now we
+got to change these icons and stuff as
+well so I'm going to go ahead and do
+that so for the library I'm going to use
+the file Duo tone um maybe the white one
+okay use the black one okay I think it's
+the dark mode icon so use that one and
+we're going to change this here to just
+the default route because that's what
+the library folder is okay the library
+routes is for notifications you want to
+change this to
+Notifications okay and we're going to
+remove this and import the Bell icon all
+right awesome and down here this is the
+billing page so we're going to change
+this to billing and I'm going to change
+all of this to the billing or I think
+it's a card credit card icon yep so
+import the credit card icon as well and
+this one is a settings page so change
+this to settings and the icon is going
+to change to settings okay nice so now
+we have all the elements all the menu
+items so we can simply Loop over this
+passing a dynamic ID and we can also get
+the href for that ID as well so let's go
+back and down here we can now render
+these elements so inside this unordered
+list I'm going to say menu item items so
+menu or actually let me go up here and
+directly do it here so it makes more
+sense so const menu items equal to menu
+items invoke it and you want to pass in
+the active workspace ID okay nice and
+now you can also get type intellisense
+from this awesome so let's scroll all
+the way down and we're going to say menu
+items. map and for each of this we're
+going to return something in here okay
+so I'm just going to create a
+placeholder or I can remove this and I
+can pass in the sidebar item as a
+placeholder instead sidebar item okay or
+I think we had a select item or let's do
+this guys let me create a custom
+component called sidebar item and then
+we will we will fix this okay so open up
+your folder structure you're going to go
+into your sidebar create another file in
+here called sidebar D item. TSX and
+inside this return a new component and
+rename it now this is going to have the
+following props please pause and type
+okay they have icon title HF selected
+and notifications which is a number okay
+and it's optional next down here I'm
+going to also destructure all these
+values and that should do it and here
+I'm going to create a list item element
+okay so create an Li element with the
+following class name so cursor Das
+pointer okay and then we need margin y
+of 5 pixels
+like this and inside this we need to
+create the link item from next link okay
+and this is going to have a class name
+we're going to invoke this and pass in
+the CN function invoke that as well and
+then we're going to say Flex items Das
+Center justify between group rounded dlg
+hover BG Das and we're going to change
+this color so please type this hex code
+with me okay it's 1D 1D 1D and in here
+after this part we can put a comma and
+we can say selected if this is true then
+we're going to return something else if
+not we'll return something else here so
+what we going to return if this is true
+the background is going to be set to a
+different color Okay so let's change
+this one more time okay like this nice
+and if not we'll just return an empty
+string okay cool and now it's screaming
+for the hre so let's pass in the hre and
+let's get it from our props and pass it
+down in here and then finally we're
+going to need to pass some data in here
+right so create a div I created properly
+all right there we go class name of flex
+item Center gap of two transition all
+and then we need padding of five pixels
+and then we need cursor cursor pointer
+why is it not giving me cursor pointer
+okay nice and in here I'm going to pass
+in the
+icon okay and after the icon we need a
+span with the following class names so
+we're going to invoke this oh sorry
+we're going to open this and we're going
+to pass in CN function and in CN we're
+going to say font D medium we're going
+to say group- hover group- hover so
+basically when we hover over this one
+right so if you don't know how group
+works it's really cool Tailwind has a
+way for you to change child elements
+based on a parent element action okay so
+group is a pseudo element so you can use
+this group um and based on sorry hover
+is so you can use group and based on it
+being hovered you can set a certain type
+of style okay so here first thing is
+font medium for hover we're going to set
+the text to a different color okay this
+is the color we want and then I'm going
+to say transition transition all
+truncate and then width of 32 okay and
+then here put a comma and say selected
+if this is selected then we're going to
+change uh we're going to do something
+here and then if not return another
+string so for this we're going to change
+the text to a different color so 9090
+and here if this did not work so if it's
+not selected then we're going to return
+a different color so this is 54 54 54
+okay nice and inside the span now you
+can render the title like this awesome
+looks great and after this div you can
+now render any notifications for that
+okay so I'm going to go back and also
+open this and let's import this element
+so we can see what we did so sidebar
+item and let's pass in the href first so
+we have the href here which comes from
+item right here so item. tile pass in if
+this is sorry if this is my library then
+we're going to pass in the following
+href or technically let's just remove
+all of this and we don't really need
+this right we can say item. hre okay if
+I need to change this later just to show
+the um the users their Library itself
+instead of the other workspace and I'll
+come back to that but for now I'm just
+going to keep it like this okay then we
+need the icon so let's go ahead and pass
+in the icon and then selected is going
+to be a Boolean value so let's scroll
+all the way up top and we're going to
+say const path name equal to use path
+name okay use path name invoke that and
+now we can move this all the way up top
+cuz it's a hook all right and we can get
+this path name down here here and we can
+say if path name is equal to the title
+sorry path name is equal to item. hre
+then we will render uh we will render it
+as selected right and then next one is
+the title is going to be equal to the
+item. tile and then we have key which is
+going to be equal to item. key item.
+tile as well and for notifications item.
+title if it's equal to Notifications
+then we're going to pass in account for
+the notification okay so let's go ahead
+and grab that as well so scroll all the
+way up top and right below this we're
+going to say const data count so we're
+destructuring count from a notifications
+and these notifications come from a
+different query data so let's go ahead
+and say const data
+notifications equal to use Query data
+and let's invoke that and let's pass in
+the query key right so we need the user-
+notifications like this and after this
+we need to pass in the server action to
+perform so we don't have this right now
+or do oh we do Okay cool so let's import
+the get notifications itself and we also
+need to create a prop for this right but
+essentially all we're doing is we're
+destructuring from data we are
+destructuring the counts okay so let's
+go ahead and create the notification
+props so I'll scroll down in my folder
+structure go to types and inside this at
+the bottom I'm going to say export type
+notification props equal to an object
+like this and inside this first status
+is going to be of type number right and
+then data oops I'm making some errors
+data is going to be an object here as
+well but we're going to have count which
+is going to have notification set to a
+number okay like this nice and now we
+can export this from here so we can
+import it directly from here why is it
+not
+showing let me see if I made some errors
+here okay so just import notification
+props and that should solve our problem
+okay nice now let's scroll down okay so
+I made a spelling error here as well
+guys so go back into notification props
+and remove this count that's why I hate
+typing man copy pasting is easier for me
+guys CU you guys get to see the same
+thing just let me know okay if that's
+easier it makes my life easy I don't
+make stupid spelling errors um but
+anyway so now we have this so we're
+essentially saying return the counts
+right so if it's notifications and
+counts exist right we'll return that if
+not we'll check notifications as well
+okay or so if this is true it will use
+this value if not it will render number
+zero that's basically what we're doing
+in here okay so hopefully that was
+slightly easier to understand and I'm
+also going to remove this and just
+change it to a closed component okay
+nice and there you go beautiful navbar
+looks super minimalistic and if you
+click on one of these of course right
+now it's going to take me directly to
+the to that page but I'm also going to
+get a 44 right but let's click and see
+what happens boom so we go to the right
+page dashboard SL this slome that's
+exactly what we want to see all right
+great job guys now after this nav we're
+going to have a separator component so
+please do this and put the following
+class name then we need a paragraph with
+withd full text 90 909d font both and
+margin top of four because now we're
+going to render out the workspaces all
+right so just need to refresh for some
+reason but there you go now we can see
+the workspaces in here now this again is
+another nav so we're going to create
+another nav here with a class name set
+to full and let's create a unordered
+list with a class name set to height of
+100 oops 150 pixels um hello okay there
+we go overflow set to Auto okay and then
+we need overflow X set to Hidden we're
+going to need fade layer so remember we
+created this this cool class name right
+that creates a fade effects you're going
+to see that really quick so fade layer
+and then for now what I'm going to do is
+instead of having the uh what do you
+call that instead of pretty much
+rendering out the element inside the if
+condition I'm just going to render the
+element so we can see what it looks like
+okay I think we're going to be able to
+see it anyway because because we're
+going to have two sections right first
+one of the workspace will be private
+workspaces or sorry the their own
+workspaces right and then after that
+we'll show workspaces that they are a
+part of so other workspaces that they
+have been invited to right so let's go
+ahead and do that so workspaceworkspace
+do length if this is greater than one
+and the workspaceworkspace do map oops
+what what is this okay so this is and
+like that and then here we're going to
+map over this and we're going to render
+something out okay so we're going to
+return um first let's grab the item from
+here but we're going to return the
+sidebar item component all right the
+same thing let's go ahead and return
+that one but this is going to need the
+following uh details so first we're
+going to pass in the dashboard but the
+item and the item id okay then the next
+thing we need is the icon itself but
+before I get to Icon let me also pass in
+these selected so for selected if the
+path name is equal to dashboard and this
+specific ID then it's true so it'll be
+selected inside okay I mean under the
+hood we're essentially selecting it I
+showed you right that's right here okay
+and then after this we're going to pass
+in the title we're going to pass in
+notifications as zero and we also need
+the key so let's go ahead and pass the
+key in as well and it's still yelling at
+me and the reason is because I still
+need the icon so for the icon we're
+going to create an another custom
+component and this component is called
+workspace PL uh workspace placeholder
+okay so icon is equal to workspace
+placeholder and I'm going to select this
+and let's go ahead and create this
+component inside this file you want to
+create the workspace Place holder. TSX
+return a new component and rename this
+component as well so first we're going
+to get children elements from the props
+so I'm going to import that and let's
+also structure the children elements
+down here next remove this and we're
+going to return a span okay a span
+element with a class name so first the
+BG so background is set to the following
+color Flex items Center we have font
+bold justify Center as well we have W of
+8 so width 8 padding X of two height of
+seven rounded of small text of the
+following color so it's T 1 D 1D 1D all
+right and inside this we're going to
+pass in those children elements okay so
+let's go back and quickly import this
+element and now inside this we can pass
+in the item and the name of the element
+itself right the workspace so we're
+going to say item. workspace sorry item.
+name. character at because I only want
+the first element at zero okay so let's
+see what that looks like all right
+awesome we don't see anything that's
+because let's see what's the condition
+here workspace do workspace do length
+Okay this is fine no problem don't worry
+about it I think we're just not
+rendering it rending rendering it out
+correctly so let me see what's going on
+all right guys so the mistake I made in
+here was I set this to one so this needs
+to become zero okay and I just console
+logged the stuff just to see what's
+going on so I'll just remove that real
+quick but that's pretty much it so now
+you can see the fade layer right so if
+you have multiple of these components
+going to look really really cool so let
+me see if I can show you more in here
+all right and there you go now we have
+all the workspaces showing in here and
+all I did was just duplicate a workspace
+under this and put everything inside a
+react fragment okay so one thing I want
+to clear up let me first remove all of
+this we no longer need it all right and
+also remove our react fragments nice so
+the thing I want to clear up here is
+what are we rendering here so if there
+was any confusion hopefully this can
+clear that confusion okay the first half
+is going to be all the workspaces that
+the user owns but that are not a
+personal workspace okay so I'll say that
+one more time the first render here are
+all the workspaces that the user owns
+but they are not personal workspaces
+okay so if they create another workspace
+then we'll show it in here that's pretty
+much it all right then the other one is
+the second render which we're going to
+do right below this which is pretty much
+the same thing but we're going to show
+another set of workspaces and these
+workspaces are all the workspaces that
+they are members of okay I hope that
+makes sense because remember we can
+invite team members right so that's why
+we want to um render two different
+halves it doesn't really matter but the
+reason why I'm doing it this way is it's
+just easier to understand first half is
+all workspaces they own second half is
+all shared workspaces okay you can also
+be a little creative and create a
+separator put a title all that kind of
+stuff but for now this is what I think I
+mean this is all we need pretty much all
+right we understand what we're doing
+right so how do we do this item. type is
+not equal to personal and only then are
+we going to render this out okay then
+down here I want you to create another
+bracket like this curly brace and inside
+this we're going to say workspace do
+members okay so length if this is
+greater than zero I made a spelling
+error here let me just fix this so if it
+is greater than zero then we're going to
+Loop over the uh the memberships that
+they have so do map why is it doing this
+okay map and we're going to return an
+element down here as well so the element
+we're going to return is pretty much the
+exact same thing so for now what I'm
+going to do is I'm just going to copy
+this element right and down here I'll
+just return this looks like I made an
+error here as well okay this should
+solve that problem nice now we do have
+to change some stuff so please just
+follow with me so I'm going to say item
+in here now down here instead of item.
+we're going to change this to workspace
+doid okay and same thing here as well so
+this is the selected and we want to make
+sure this is workspace doid like this
+nice and down here for title it's going
+to be
+workspace do name this is good to go
+okay and same thing here as well
+workspace do name and let's see okay so
+for this one pretty much the same thing
+as well
+workspace why is it not showing okay
+there we go name. character at all right
+awesome and yeah that's pretty much it
+so now we're rendering all the
+membership workspaces as well now down
+here guys right here you're going to say
+you're going to open another curly
+brackets and inside this we're
+essentially going to say workspace do
+workspace do length Okay if this is
+equal to one then we're going to say
+workspace do members. length if this is
+equal to zero then we're going to return
+a divin here that gives the user the u a
+message that says upgrade to create a
+workspace okay and that's only if they
+are on a free tier so that's what we're
+going to do down here so basically kind
+of restricting all of their access right
+so let's go down here and for this div
+I'm going to give the following class
+name width of full like this height of
+full as well Flex justify center items
+Center and inside the paragraph So
+create another paragraph tool we're
+going to create another class name and
+this text is I mean we're going to add
+some Styles here too and this one is
+going to be as follows please type this
+out with me and after that we're going
+to say font medium not mono medium okay
+and then text- smm okay and in here
+whatever we render will pretty much just
+show up like this okay so we're going to
+say if the workspace dos subscription.
+plan I made an error here again do
+subscription. plan like this is equal to
+free
+tier then we're going to render
+something if not we'll render or
+something else and in this part we're
+going to say upgrade to create
+workspaces okay and down here we can say
+no workspaces at all all right guys so I
+made a quick change as well so remember
+whatever was down here right what we
+just entered just grab all of that and
+you want to scroll up top and after the
+workspaces you want to paste it down
+here okay that way it shows in here and
+it doesn't look weird cuz showing it
+right in the center now that I look at
+it it looks really weird so uh put it
+right below this and you can put like a
+little bubble or an icon maybe let me go
+ahead and try to do that as well okay
+that actually looks even worse so I'm
+just going to leave it at what it is now
+first thing is for the div just change
+the class name you want to say with full
+margin top of Nega 10 pixels okay and
+padding I mean sorry paragraph This can
+stay as is no problem um and yeah that's
+pretty much it so now it's going to be
+right here and you can also change the
+color of the text if you want I like the
+low Contrast Design it doesn't hurt my
+my eye so I'm going to use these colors
+all right now scroll all the way down
+here after this nav you want to create a
+separator component with a class name
+and this class name is going to have
+width four / 5 so 4 F and down here
+we're going to say workspace dos
+subscription. plan if this is equal to
+free then we're going to render out a
+message uh basically we're going to show
+them a button and through this button
+they can essentially connect uh sorry
+upgrade to the Pro Plan okay so I'm
+going to say and and down here we're
+going to render a fragment just for now
+and let's go ahead and create that card
+so open up your folder structure go into
+components under Global and you want to
+call this Global Das card because we're
+going to use this a lot okay now give
+this an index. TSX return a new
+component and change it to Global Card
+just like this and the first thing is
+we're going to need a bunch of props
+right so we're going to need title which
+is a string description which is going
+to be a string as well all right we're
+going to need children which is react.
+react node and footer element which is
+optional which is also a react node then
+go ahead and destructure everything
+right here and now we can return that
+card component so first thing is I've
+already pasted all the Imports here so I
+don't have to struggle but first thing
+is we need a card component with
+background transparent margin top of
+four and now inside this we'll paste
+whatever we want but let's go back and
+quickly render this component out so we
+can see what's going on so I'm going to
+say global card and we're going to
+import it like this and inside this we
+can essentially I guess we don't really
+need to show anything for now let's just
+go back to the component itself and
+let's complete this component next
+inside this you want to provide the card
+header and you want to give it padding
+of four next the header is going to have
+the title and the description simple
+right so render the title with text
+medium and with this color for the fonts
+and render render the title inside this
+and the description right after with the
+following text color and I'm going to
+render the description inside that and
+then we're going to also need to render
+the children so I'm going to say div and
+actually I'll put this after the header
+right so class name padding top of four
+and we're going to render all the
+children elements now let's go back and
+let's provide whatever we need to
+provide in here so the first thing we
+need is the title so title is going to
+be upgrade to Pro very simple right and
+the description is going to be unlock AI
+features like transcription AI summary
+and more and now inside This Global Card
+component I'm just going to render out a
+button with the following class name so
+please type this with me text small with
+full and margin top of two and inside
+this button I'm going to show a loader
+component okay and it comes from our
+loader file so let me render that as
+well and I'm just going to say update in
+here and let me go ahead and also change
+some stuff or actually this should be
+called upgrade sorry about that so
+upgrade nice all right now I'm going to
+make some more changes to this because I
+did not like what we did before so go
+back into your Global Card change
+children to um basically be optional and
+after that down here we're going to
+condition render them so if children are
+available render the children components
+if footer is available render a card
+footer and we're going to provide the
+following and the next thing is for this
+div for the children elements give it
+padding of four and let's go back and
+now we can provide the button as a
+footer now in the future we are going to
+of course change this to a payment
+component so I'm going to scroll up top
+right up top here and I'm going to say
+work in progress add the upgrade button
+okay and that upgrade buttons
+functionality I would like for you to
+also reuse for other sections as well
+but I will show you how to do it here so
+you can reuse the same logic okay all
+right now here's a kind of like a
+strategy all right or like a trick of
+how you can render the same Navar for
+two different devices so now we're on a
+desktop so if I shrink the device you
+see it's going to be the same width and
+this nav bar is kind of like in the way
+right I don't actually like that I don't
+know if if you like it or not but I hate
+it so it would be very redundant for us
+to create a whole different file with a
+different navbar and pretty much copy
+paste the entire thing here right
+instead what we can do is render all the
+elements that are inside the sidebar
+inside the mobile sidebar as well so
+here's the the trick you want to go up
+top and instead of returning this
+component we're actually going to set
+const sidebar section okay and we're
+going to set it to this variable of
+course everything's going to disappear
+don't worry about it we want to scroll
+down to all the way to the bottom right
+so this the last thing you should see
+here is Overflow hidden all right if you
+don't see this that means you're that
+means you deleted something so please
+make sure it's the exact same component
+okay so scroll all the way down and
+after this right at the bottom where you
+see this bracket down here you want to
+return another element so we're going to
+return a div and this div is going to
+have a class name of full and inside
+this we can add more stuff in here but
+for now I'm going to first add the um
+let me actually tell you what's in here
+so the first one is going to be the info
+bar okay but we don't have this right
+now but we'll create that later and the
+next one is going to be a sheet
+component that's going to help us open
+up this sidebar on mobile and the
+desktop component okay so let's go ahead
+and grab that so first let's do this
+section so create a div here not a
+directory sorry a div element and we're
+going to create a class say from medium
+devices we want this to be hidden right
+so then you'll have to add this class
+right here and we're going to change
+this to fixed and my of four okay now
+inside this we're going to create that
+sheet component so grab sheet from
+components UI and inside this first
+thing we need is the sheet trigger so
+let's import that one as well and this
+has to be set as as child and let's give
+it some styling as well so I'm going to
+say margin left of two and inside the
+trigger we're going to create a button
+component and I think I already imported
+it for the other side right for the
+other uh component up here so it should
+be good and we need the variant and the
+variant is going to be ghost all right
+and let's give it a class name of margin
+top of two pixels okay made a spelling
+error here so let's just move this
+all right so margin top of two pixels
+and inside this button we're going to
+use our menu component that we created
+that we used previously right this is
+actually sorry guys this is not we
+didn't create this it's an icon so go
+ahead and import this menu component
+from Lucid react all right nice and now
+after the trigger we have to render the
+sheet content so let's go ahead and say
+side we want this to be left side right
+and then class class name padding of
+zero with Oops why is it not okay class
+name and we're going to do padding of
+zero with a fit uh width fit and height
+full okay I think I made another
+spelling error here so let's remove that
+all right nice and now inside this we're
+going to render out the sidebar section
+that we just created so let's just give
+that a second okay so now when you
+shrink the page you're going to see the
+mobile version of our sidebar so if you
+click on it awesome there you go super
+simple right we didn't have to build a
+whole different sidebar but you're going
+to notice that after medium devices it's
+going to disappear so let's go ahead in
+build the element to render that one out
+as well so create a div and the class
+name is going to be from medium devices
+set it to block but by default we want
+it to be hidden and then we're going to
+set the height to full and now we can
+render out the sidebar section that we
+created in here as well so now if you
+open this you see from medium devices it
+shows but on small devices it disappears
+so this is much more efficient because
+that way you don't have to create
+another file called mobile sidebar and
+then need to render that out it's just a
+big headache okay so let's go ahead and
+create our info bar so scroll up top
+right here and let's remove this and
+we're going to say infobar component
+like this now copy this go into your
+Global components create another folder
+call it info dasar and inside that U you
+can create an index. TSX file and return
+return a component in here and rename it
+to infobar first thing is let's return a
+header element okay just like this and
+this is going to have the following
+class name now to solve this error I'm
+also going to go back real quick and
+import this infobar component so let's
+refresh and see if that solved our
+problem all right awesome and now inside
+this we need to create a div so create
+it like this and give it the following
+class name as well and inside this one
+we're we going to use a an icon okay and
+the first one is the search icon so
+right here we're essentially creating
+that search field right so I'm going to
+say search like this and I'm going to
+import it from Lucid react please pause
+and type with me okay and we're going to
+give the size and the following class
+name for it as well and next we have to
+create that input component so I'm going
+to say input and let's import this
+component as well the first thing it
+needs is class name so BG D- transparent
+order- none we need important
+placeholder Das neutral 50 or actually
+let's make this
+500 and as you can see it's also forming
+right up top here right you can see this
+awesome and after the uh actually one
+more we need the placeholder as well and
+the placeholder is going to be set to
+search for people projects tags and
+folders all right something like this so
+does it pop all right awesome there we
+go so just keep this in mind this is
+just for UI sake okay just for things to
+look nicer I have already created a

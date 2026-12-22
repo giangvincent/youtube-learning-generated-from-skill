@@ -1,0 +1,1204 @@
+ copy this entire thing
+right here remove this and we're going
+to paste this right here okay and for if
+it was if the statement is true then
+we'll just return um an empty react
+fragment okay let's scroll down here and
+I I also want to pass in some class
+names on this div so I'm going to say
+class name no draggable okay I'm going
+to set it to rounded full cursor pointer
+relative hover opacity 80 recording if
+this is true then we're going to make it
+red color if not we'll make it this kind
+of like salmon color okay all right so I
+went ahead and fixed this bug and
+essentially what was going on is right
+here when we are trying to set let me
+see if I can show you so you can also
+see it right so this is how this works
+initially when we start our application
+this is the main window and this does
+everything right this is going to send
+all of the resources to all other
+windows through events okay and of
+course some of them are also we're also
+listening to on this place itself so for
+example the media sources right if you
+take a look at where we're firing this
+you'll notice that we're doing this
+inside one of the um one of the compon
+this component right there's a hook
+called use Studio Ser uh use Studio
+settings and that's firing in this
+component so when that's being fired the
+first problem is right here the user
+does not have any kind of preset right
+we had something called add and preset
+right here but when we're getting data
+from the database the user does not have
+that preset by default so because of
+that it was never entering this IPC
+render do sendevent okay and so that's
+the first thing so once I saw this
+problem that means I removed it it it
+was then running the use effect itself
+so that's good news but down here we
+never had a dependency and the screen
+and audio essentially was updated after
+the first render because it takes some
+time right and the EAS effect usually
+fires twice right it fires the first
+time and then when the dependencies
+update as well so that was a problem so
+remove this keep it like this and add
+these two values in the dependency array
+and now just to show you that it
+actually works I'm going to quit this
+and I'm going to go ahead and say npm
+run Dev and now it's going to spin up
+the first one and then few seconds after
+once I get the resources boom there we
+go okay and as you can see in here I
+have the event which is now fired and
+this event comes from our main file
+right here okay so you see I put some
+cool Emoji so I can it can help me debug
+and you see right here it's saying this
+is the payload and this is the event so
+media sources so this is how I was able
+to kind of debug okay all right this
+application's insane man I'm having so
+much fun I really like electron it's a
+little bit I mean it's a little annoying
+but I think it's it's really cool
+because I'm communicating with a web
+application and I have a native
+application as well right really really
+cool all right so now right here I'm
+going to remove this and we never had
+this as well well okay just assume you
+never saw that and what we're going to
+render here is if the user is recording
+then we want to show a pause icon okay
+and if they are not right we're just
+going to keep it like this so what do we
+do for this well inside this inside this
+div first we're going to say if the user
+was recording so recording like this if
+they were recording then we want to
+render out a span okay a span tag and
+inside this I'm going to set the
+following class name so this is going to
+have um absolute right 16 top I made an
+error here so right okay -6 top half
+transform Translate Y half negative half
+and text white okay and inside this I'm
+going to put the timer in here okay and
+the timer is something that of course I
+need to create so I'm going to go up top
+all the way up here and I'm going to say
+cons timer and set timer and this is
+equal to UST State it's a string and by
+default we're going to put 0 0 0 okay
+put the same way I have it right in here
+now down here I'm going to change this
+to ontimer okay awesome and now I'm
+rendering the timer down in here okay
+now the other thing is when do we start
+this timer well when we start recording
+right so when the State updates then we
+want to essentially start our timer and
+do pretty much whatever we need to all
+right now to keep track of this timer I
+might also need a counter so I'm going
+to say const counter or count and set
+count and I'm going to set this equal to
+UST State and this is going to be a
+number and it's going to be Zero by
+default and now to activate this I'm
+going to say uh use effect okay and I'm
+going to pass in an empty depend not an
+empty sorry I'm going to pass in this
+value which is recording because only
+once this updates do we want to fire
+this use effect right so once this
+updates we're going to first make sure
+that the user is recording so if they're
+not recording then we want to return
+okay and we're going to say const record
+time interval so
+interal equal to set interval we're
+going to invoke this and as the Callback
+function we're going to do the following
+so we're going to say let time equal
+count
+plus we're going to say new date
+not data transfer sorry new date we're
+going to invoke this and uh after this
+we're going to say get
+time and we're going to invoke this as
+well minus the initial time and for we
+can also store this initial time
+somewhere up here so let me go ahead and
+create a value all the way up here and
+I'm going to say initial time is new
+date okay so when we start the
+application we're going to essentially
+subtract we're going to create this new
+time here and then down here here we're
+going to subtract this from it so I'm
+going to say uh initial time. get time
+like this okay and then I'm going to set
+the counter the count to this time okay
+what seems to be the error here use
+const
+instead oh okay cool well it just wants
+me to do that no problem and then I'm
+going to also need to essentially um get
+this in terms of in in like a format
+right so I'm going to use a
+um a helper function and this helper
+function is called video recording time
+so let's go ahead and open up our util
+folder our utils file okay right here
+and at the bottom I'm going to do export
+const video recording time which is
+going to be an arrow function it's going
+to take milliseconds which is a number
+and in here I'm going to say const
+second equal math. floor and I'm
+actually going to copy this formula so I
+don't make any spelling errors but I'm
+I'm going to say math. floor
+milliseconds / th000 divide uh
+percentage 60.2 string pad start 2 to
+zero okay and next just copy this guys
+all right this is just like a formula
+it's not important uh I'm just going to
+paste the minute and hour as well pretty
+much the same thing just make sure you
+make these adjustments and then after
+this I'm going to return an object with
+length set to the following so I'm going
+to to create a string literal and I'm
+going to pass in the hour minute and the
+second and then after that I need to
+also pass in the minute here return the
+minute as well okay now let's go back
+and let's go back
+here and now we can invoke this video
+recording time so I'm going to set it to
+a variable I'm going to say const
+recording time equal video recording
+time and I'm going to pass in this time
+inside this okay next if the user has a
+free tier then we're going to only limit
+them to uh record only for 5 minutes so
+I'm going to say if sources. plan if on
+sources. plan is equal to free tier then
+I'm going to say recording time do uh
+and recording time. minute is equal to 5
+then I'm only going to allow them to uh
+set recording to FS okay or actually
+sorry guys here I'm doing it by default
+so if they are in a freeer and it's 5
+minutes we're going to instantly stop
+recording okay and for Clear time it's
+going to be a helper function I'm going
+to go all the way up top right here
+after this and I'm going to say clear
+time equal to an error function that
+essentially sets our timer to zero and
+sets count to zero as well okay and then
+we're going to have our stop recording
+uh helper this is going to need the
+media recorder right remember we created
+a media recorder and um or maybe I don't
+think think we did that let me just take
+a look so if you scroll down and go into
+our
+recorder where is this inside the libs
+folder okay we did create the media
+recorder all right no problem so all we
+need to do now is we're going to say
+export const stop recording and this is
+going to invoke the media recorder and
+we're going to essentially stop
+recording itself all right now let's go
+back and let's import the stop recording
+awesome and then after this we want to
+also set our timer so we're going to say
+set on timer to the recording time that
+we just got from here length Okay so
+that pretty much that string and then if
+time is less than or equal to zero then
+we're going to set our timer to zero
+right reset it all the way and we're
+also going to need to clear our clear
+the interval so let me go ahead and
+clear this interval here all right
+awesome and now after this part where is
+this right here the interval right this
+is the first parameter we're going to
+have a second parameter which is what is
+the type of interval itself so I'm just
+going to put one in here it's like the
+number right so you can this is
+milliseconds essentially and you can
+hover over this and you can check okay
+so after this we're going to return a
+cleanup function that's going to
+essentially clear this interval for us
+so clear interval and we're going to
+pass in the timer interval the record
+time interval okay awesome
+so every time recording gets updated
+we're essentially doing something in
+here okay why is this uh okay it wants
+count we don't need that okay don't put
+all this stuff in here okay anyways now
+scrolling let's scroll down after this
+after this div right here we're going to
+say if the user is not
+recording then we're going to return
+something or we'll return something else
+and then here we're going to return a
+pause button okay okay and this pause
+button is actually an icon so I'm going
+to import the pause icon and I'm going
+to pass in the class name no non-
+draggable opacity of 50 size 32 Phill
+white stroke none
+okay then after this down here if they
+were
+recording um then we also want to give
+them the ability to stop right so for
+this I'm going to render a square
+component and this is an icon from Lucid
+react and it's going to have size equal
+to 32 class non-d draggable cursor
+pointer hover scale one 110 transform
+transition dur duration 150 The Fill is
+going to be white and for on click when
+the user clicks on this we're going to
+set recording to false we're going to
+clear the timer and we're going to stop
+recording itself and this is the action
+that we created here okay so let's go
+back and now after this the next one is
+going to be a Cast icon okay so hit
+enter here and you're going to say cast
+from Lucid
+reacts okay and let's give that a second
+and in here we're essentially going to
+pass in the on click and the size 32
+fill white non- draggable and cursor
+pointer hover opacity of 60 and then
+stroke white all right guys now it turns
+out that this is technically it is still
+there but sometimes this is uh kind of
+like you can you can change the height
+and width and I don't really know why
+that's happening but let me just take a
+look at our main file and in here we
+have our studio settings right and the
+height is set to 50 pixels um not sure
+if you change it to 300 what what
+exactly is going to happen but okay well
+nothing really did happen um it looks
+good so you can set it to 300 and then
+if you click on this you can see the
+preview okay and if you're seeing a
+little square what I did was inside here
+uh which is inside the studio tray I
+just remove this and I put this behind a
+preview flag okay so the same thing that
+was inside here I removed the styling
+instead and I said preview video just
+like this and I put it in here okay now
+when we change this by default we're not
+going to actually save it in the
+database that's because even though we
+are making the on change right here so
+for example inside the widget media
+configuration when we're making the
+change right here you see we are
+actually firing this behind the scenes
+cuz we are using the watch function and
+with the help of watch we are you know
+firing the mutate function right so the
+mutate is going to go behind the scenes
+and it's going to update the studio
+settings and it's going to make an a
+request to our SL Studio endpoint but of
+course we don't have this so let's go
+ahead and set this up so open up your uh
+app
+which is the web application version and
+then you want to go into your API folder
+you want to create another folder called
+studio and inside that you want to
+create another studio called ID okay
+this is the dynamic route and that way
+we can call this endpoint and then
+inside this you want to create a route.
+typescript and go ahead and return a
+function like this okay and it's going
+to be a post function because we're
+making a change right and down here
+first I'm going to get request and the
+pams and from the pams I'm going to get
+ID specifically so I'm just going to
+create those um the string right here
+sorry I'm going to destructure and only
+get pams in here then I'm going to print
+a message saying console.log called and
+then down here I'm going to say ID pams
+okay I'm going to destructure ID from
+here and then I'm going to say body
+equal await request. Json and in here
+we're essentially passing the data
+through the body right so that's how
+we're going to get all the data in here
+then we're going to say await client.
+user. update for this ID we're going to
+update the studio settings and we're
+going to update the screen the mic and
+the preset and then we'll return a 200
+response and then in here once this is
+successful because we're using the use
+mutation hook we will essentially um
+fire a toast message so that's it and
+then here you can return a 400 message
+if something went wrong so now when we
+change this you're going to see we're
+going to have a success message great
+job okay so now the next problem that I
+need to solve here is the preview I want
+to essentially render our video or
+screen or whatever we're recording on
+this page so let me go ahead and do this
+next so in order for us to render an
+element inside this we could either make
+the call here to get all of our media
+resources and then we could send that
+into this ref right the video element
+itself we could do that or a much better
+way to do this would be to create
+something um outside maybe like not a
+hook exactly but we could create a
+helper function that essentially takes
+in all of the values we need and
+accordingly we can pass in the ref as
+well so it can mount the video to that
+element
+right so go down here and you want to
+scroll down into your Libs folder right
+here I'm going to click on recorder.
+typescript and inside this file I'm
+going to create a function here called
+select sources so I'm going to say
+export cons select course select sources
+equal to an arrow function and this is
+going to be an async function that's
+going to take in the on sources okay S
+oou I think I made some spell errors
+okay like this and this is going to be
+an object it's going to be of the three
+types the first one is screen audio ID
+and the preset which is HD or SD okay
+and then inside this we're also going to
+get the second parameter and this one is
+the video element itself and this is
+going to be react do uhre object and
+inside this we can pass in HTML video
+elements okay nice
+and inside this now we're going to make
+sure if on sources exist and these
+sources which sorry on sources what did
+I type here this is and all right and um
+the sources on sources. screen exists
+and the on sources. audio exist and also
+the on sources. ID exist so if this is
+true
+then we're going to do the following so
+in here we're going to say const
+constraints I think I spelled this wrong
+okay constraints and this is going to be
+of type any for now and this is going to
+be equal to an object and this object in
+here is going to have the following
+properties so we're going to say audio
+is going to be false and then video here
+is going to be an object again and we're
+going to set a property here called
+mandatory okay and this property is
+going to be another object and please
+copy this and paste it or pause and type
+so you don't make any spelling errors
+okay first we're going to say Chrome
+media source is going to be of type
+desktop then we need Chrome media Source
+ID is going to be the sources. screen
+and then we also have to set some
+minimum and maximum width stuff so I'm
+going to say Min and Max width Min
+height and Max Heights and for that I'm
+going to set on sources. preset if it's
+HD it's going to be 1920 if not it'll be
+1280 okay and for height it's going to
+be 1080 or
+720 okay next frame rate is another
+property that we're going to create here
+but for now I'm not limiting the user on
+frame rate I'm just doing 30 frames per
+second but you could go ahead and you
+know do whatever settings you want and
+down here I'm going to say user ID is
+going to be equal to or user ID not use
+ID equal to on
+sources. ID okay I'm just going to store
+it in here why is this not setting okay
+and this user ID is going to be a
+variable that I'm going to store all the
+way up top right in here okay awesome so
+now that we have this user ID first
+we're going to create the stream so
+we're going to say const stream equal
+await
+Navigator do medad
+devices. getet user media and we're
+going to pass in all of our constraints
+okay so I'll put some notes here for you
+as well this is creating the stream
+okay next we're going to get the audio
+and the webcam Stream So audio and
+webcam stream so down here we're going
+to say const audio
+stream is equal to a weight Navigator do
+media
+devices. getet user media we're going to
+invoke this and we're going to pass in
+some values so I'm going to pass in
+video and for audio uh video I'm going
+to set it to false and for audio I'm
+going to set it to on sources. audio if
+that exists we're going to return an
+object here that is devices device ID
+and for that exact on sources. audio and
+then we're going to set or we're going
+to set it to
+faults okay now after this down here
+we're going to say if the video element
+exist and this video elements because
+it's a ref we want to make sure current
+also exists so we're going to say if
+video element and video element. Curren
+exist then we're going to say video
+element. current. Source
+subject is equal to the
+stream okay and then down here we're
+going to say await video element do
+current.
+playay okay awesome now down here go
+ahead and hit enter and now we need to
+combine our streams right the tracks the
+audio tracks and the stream itself so
+this one right so what we're going to do
+here is we're going to say const
+combined stream equal to New Media so
+New Media stream we're going to invoke
+this and we're going to pass it an array
+and this is going to use the spread
+operator for stream. getet
+tracks okay and the second one
+is audio
+stream. gett
+trcks okay cool then go ahead and hit
+enter and now we're going to create uh
+now we have something called media
+recorder right so down here we're going
+to set our media recorder equal to a new
+media
+recorder and we're going to pass in our
+combined stream and we're going to pass
+in an object with MIM type set to
+video okay it's not giving it to me so
+let me just go ahead and copy this so I
+don't make any errors so it's video/
+webm with a colon semicolon here and c o
+d CS equal to vp9 okay and then I'm
+going to say on data available so we're
+going to say media recorder do on Dat
+available equal to on data
+available um where do I have this one
+okay so before we create the on data
+available we want to make sure that our
+socket is set up now this is why I said
+the first video is so important okay so
+go back all the way to the starting and
+watch that video If you skipped it it's
+still not late go watch it okay only
+after you watch that will all of this
+make sense
+so first thing is we're going to need
+socket IO so let's go ahead and import
+the socket IO package and let me go
+ahead and grab that real quick so go
+ahead say npm I and I'm going to say
+socket IO client like this and then go
+ahead and install that and I don't think
+we need anything else all right no big
+deal if we need something we'll just go
+grab it okay and what we're going to do
+now is we're going to scroll up top
+right up top right here here and I'm
+going to say export const on data
+available so data available equal to an
+aror function and looks like there's
+another eror here okay let me just
+comment this out for now so this is an
+error function and this aror function is
+going to get a blob event okay so we're
+going to say blob event like this as a
+type and inside here we're going to
+essentially emit this uh event with
+socket.io so let's scroll all the way up
+top and I'm going to say import IO from
+socket IO client and I think we might
+need types okay we don't need types all
+right that's cool and down here we can
+essentially emit that data okay so we're
+going to say socket um or first we need
+to create a client uh we need to create
+a socket client right so let's go ahead
+and do that so down here I'm going to
+say const socket equal to IO and we're
+going to import IO uh invoke IO and then
+in here we have to pass in our URL that
+is the Vite socket URL okay and our Vite
+socket URL is pretty much the same thing
+as this one I believe let me just take a
+look so inside our environment file
+we're going to create V socket URL and
+we're going to set it to http localhost
+sl5000 okay 5000 and slash you can add
+this or remove it that's fine but don't
+forget to put it in here so let me bring
+this in here so we can see this now on
+top we're going to instantiate socket.io
+by saying imports. met. environment vit
+socket URL as string okay now that we
+have this let's scroll all the way down
+here okay so we need to create our media
+recorder so first thing I'm going to say
+is let's uncomment this media recorder.
+on Dat available and let me make sure I
+didn't make any spelling errors okay
+this is equal to on data available what
+we created up here okay and inside this
+blob we're essentially going to do the
+following so we need to First say
+socket. Emit and we're going to send
+something called video-
+chunks okay again please do not make any
+spelling errors even I'm going to copy
+this and paste it okay and we're going
+to get an arrow function as a call back
+so we're going to get this and actually
+sorry guys not an arrow function we have
+to pass it an object okay with the data
+so the Chunk in here so chunks is set to
+e. dat and we're getting E from this
+blob and then the file name is going to
+be set to the video transfer file name
+okay essentially what we created up here
+sorry right here okay cool
+now let's go down and where we're saying
+on data available after this we're going
+to say media recorder do
+onstop we're going to say equal to stop
+recording and stop recording is going to
+be another helper function so scroll up
+top right here and you're going to say
+const stop recording equal to an arrow
+function and in here we're going to
+essentially use the hide plugin and
+we're going to set it to false right and
+we also need to emit a socket uh event
+so I'm going to say socket. Emit and I'm
+going to pass in
+process-id and the object for this or
+the data for this is going to be file
+name and we're going to pass in the
+video transfer file name and the user ID
+okay user ID like this awesome
+now let's go back to our component also
+see an error here okay it's just some
+typescript stuff so I'm just going to do
+at TS ignore for now and it looks like
+expect error instead of this we'll do
+nothing okay so let's add
+that okay this did not do anything as
+well so we can just ignore it okay it
+should shouldn't make a shouldn't cause
+any problems for us now we have to go
+ahead and invoke the select resource
+right we have to call this so let's go
+ahead and at the on top here right above
+this use effect I'm going to create
+another use effect so let's create our
+callback function and this is going to
+be a dependency array with on sources
+passed into it and in here we're going
+to say if on sources exist and on
+sources. screen exist then we're going
+to invoke the select sources and pass in
+on sources as well as video
+elements okay nice now we also need to
+return a cleanup function so I'm going
+to say return and inside this I'm going
+to say select sources and I'm going to
+invoke it and I'm going to pass in the
+on uh sources as well and the video
+elements too okay and you can put this
+in here if you see an error okay nice
+now let let's scroll down or just
+restart the server and when you click on
+this button it's going to ask you for
+Access so I'm going to say allow and
+there we go now we can see our screen
+how awesome is this and you can change
+to whatever screen you want so if I
+change to screen number one as you can
+see um I don't think you can well you
+can see it's the you can probably see
+the cursor right it's moving in there so
+it is a screen recording itself and you
+can also change this to screen two so we
+can record this screen and again you can
+see the cursor on this screen as well
+okay awesome guys looks amazing now
+another thing is inside our main.
+typescript if you scroll down you're
+going to find something called resize
+window okay so essentially when this is
+being fired we want to set the studio
+size to the following so let's go back
+and also fire this event okay and for
+that we're going to need the a helper
+called resize window
+so I'm going to create a use effect and
+inside the use effect I'm going to pass
+in preview like this and in here I'm
+going to say if or actually we don't
+need to check I'm just going to create
+the resize window Helper and pass in
+preview for now so let's copy this and
+I'm going to go into my uols file right
+here and at the bottom I'm going to
+essentially say export const resize
+window equal to an equal to an aror
+function and we're going to have a
+Boolean here called shrink and inside
+this we're going to send the event with
+the IPC renderer so we're going to say
+IPC renderer do send resize uh resize
+studio and we're going to pass in the
+Boolean okay now let's go back in here
+and let's import our resize window
+Helper and we also need to well since
+it's an event handler or I mean it's an
+event emiter I think we all yeah we also
+have to return this right so I'm going
+to say return and invoke resize window
+and pass in the preview so now that I
+look at this you may not actually need
+this because the reason why I needed
+this in the first place is and again
+guys the the whole confusion is
+happening because of different devices
+right um first coded this in Windows so
+we're going to have that discrepancy so
+if you can see here if I click on this
+essentially what we're doing is we're
+firing the set preview and that's going
+to invoke our resize window and
+essentially we're accommodating for the
+square that's basically what's happening
+so technically speaking you don't even
+need this right and I'm just going to
+select something in here for now so it
+brings this up and the reason is because
+we can essentially click on the um we
+can click on this oh I think I
+accidentally
+moved okay so you can click on this and
+you can drag it or you can set the
+height or whatever you need right oh
+also we need to refresh everything so
+now you see it does not remove it so
+completely up to you it's just personal
+preference I think this looks great so
+I'm going to keep it like this now the
+other component or the other file that
+we need to load is the webcam right so
+let's go ahead and try to set that up as
+well so first thing is we're going to go
+into our webcam main. TSX and click on
+this app right here here and now we need
+to build the component itself the webcam
+itself inside this so remove whatever is
+in here and let me increase the screen
+size so you guys can see clearly and I'm
+going to call this webcam okay so let's
+copy this open up our folder structure
+and inside Global components I'm going
+to create another folder call it webcam
+and then index. TSX file TSX file and
+inside this I'm going to do the
+following so the first thing is I don't
+need any props so I'm going to remove
+this and in here I'm going to say const
+cam element equal to use ref not use
+reducer it's use ref like this and we're
+going to invoke that and we're going to
+pass a null and this is going to need a
+type right so the type is HTML video
+element or it's going to be null so
+essentially what we're doing guys is
+we're just going to R something exactly
+like this but we're just it's not like
+we're individually recording that
+element and then streaming whatever is
+coming through the through the webcam
+but we're just placing it like an
+overlay okay but this will be hidden I
+believe and this one will not be hidden
+right so essentially all we're doing is
+we're placing the camera and we're just
+kind of making it an overlay all right
+so next thing is in here I'm going to
+say const or let's just go down here
+first and let's return the video element
+right so I'm going to say video like
+this and inside this I'm going to pass
+in my ref so the ref is equal to cam
+elements and I also need a class name so
+my class name is going to say height
+screen draggable like this okay we're
+going to say object cover rounded large
+aspect video border 2 relative and
+border white and now if I put something
+in here you may not be able to see this
+uh let me see if I can find this element
+okay so I need to First import this
+component right so once I imported it
+now I can see it but you're not able to
+let me go ahead and show you all right
+there we go looks awesome right so it's
+going to show up kind of like in the
+bottom left corner something like this
+okay all right now the next thing you're
+going to do is go into your main.
+typescript file and if you scroll up top
+right here essentially we say window.
+set visibility on all workspaces and
+also we put it on full screen devices we
+need to do the same thing for our
+floating device okay floating webcam so
+you're going to say floating webcam
+floating webcam like this copy this and
+do the same thing for this as well okay
+now I'm going to give it a second to
+spin up and I'll show you what it does
+as well so as you can see when all our
+resources show up now we have this
+circle right and all we have to do is do
+exactly what we did with this part which
+is fill it with the video that's pretty
+much it okay so let me go ahead and do
+that as well so inside this webcam
+component essentially when it spins up
+we need to have we need to have a use
+effect that will stream our web camera
+into that element right so first thing
+we're going to do is we're going to
+create a use effect like this and we're
+going to give it a empty dependency
+array and when it first streams uh when
+it first gets set up we have to we have
+to call a function called stream webcam
+so I'm going to go ahead and call this
+and this is of course the um helper
+function that's going to do all of this
+so right here for now I'm going to say
+const stream webcam equal to an arrow
+function and this is going to be an
+async function as well and in here I'm
+going to say const stream equal await
+Navigator Dot media
+devices. getet user media and I want to
+invoke it and I'm going to pass in some
+information I'm going to pass in the
+video set it to true and the audio
+itself okay so it's already calling this
+so I'm just going to hit allow okay and
+I also want to set the audio and set it
+to true as well so it might ask for that
+too okay it's not asking good to go and
+down here I'm going to say if we have
+Cam if we have the cam element right so
+there's something inside cam element.
+current then we're going to say cam
+element. current. Source object equal to
+the stream and then we're going to await
+cam
+element. current. playay okay very
+similar to what we did for the other um
+for the stream for streaming the video
+cam as well and there you go guys that's
+me how's it going so as you can see the
+camera is also set up and um if you got
+that prompt just make sure to click
+allow okay if that goes away then make
+sure you go into um you want to go into
+your settings and you want to change it
+from there okay so I'm going to move
+this now all right awesome our
+application is working amazingly well
+now the next thing we need to test which
+we haven't tested yet is our socket and
+to see whether it's emiting all of these
+values now I know for fact that it's
+going to because socket does work okay
+socket will do what it's intended to do
+which is it will just simply emit this
+event but I want to make sure that my on
+data available is being invoked based on
+the interval that we gave it okay that
+is every second so all I'm going to do
+is I'm going to say alert running in
+here and I'm also going to say npm
+runev and if everything is working and
+when I click the record button I should
+see the um I should essentially see an
+alert message and the timer so I'm going
+to bring these two up here and I'm also
+going to select a screen so I can see a
+screen right here okay awesome and now
+I'm going to click on record all right
+we see our timer awesome and we also see
+the alert message showing up every
+single second great job guys now go
+ahead quickly open your open up your
+terminal and just quit the terminal so
+it doesn't you know that keeps spamming
+you but that's it that's all we needed
+to do now all we need to do now is send
+these chunks to that endpoints and we're
+already doing that right we're emiting
+this to this specific endpoint so once
+we have our Express server that's
+listening for these events that are
+going to come in we're going to take
+these chunks and then do whatever we
+need to do on the express server and
+then we'll store it as a file and then
+we'll upload it to to our S3 buckets
+okay so many cool things you're learning
+in this one single video so I'd really
+really appreciate it if you supported us
+by Smashing that subscribe button okay
+all right let's move on now all right so
+go ahead and create a folder wherever
+you like I'm just going to put it in the
+same place where I have all of the
+projects related to this uh opal project
+and I'm going to call this one Express
+so first I'm going to say opal D web
+prodigies Das Express okay and next
+thing is I'm going to go in here and
+open a new window okay awesome and I'm
+going to bring this window right here
+and I'm going to drag this folder and
+put it inside this file okay next you're
+going to open up your terminal and
+you're going to say npm in it and I
+think we just need this this should be
+fine and for the package name you can
+pretty much set whatever you want I'm
+just going to go ahead and hit enter for
+version it's going to be one for this
+description you can put whatever you
+want but I'm just going to go ahead and
+hit enter for the entry point I'm going
+to change this if I can in here okay
+it's not letting me do anything so I'm
+just going to hit enter for the test
+command hit enter get repository just
+hit enter for everything okay awesome
+and now you should see a package.json
+inside this and you see it's actually uh
+send the
+index.js as the root file but we're
+going to be using a server.js file okay
+it doesn't really matter you can use
+index.js if you want as well but I'm
+going to call this
+server.js okay awesome and in here we
+need we're going to need to also install
+a couple packages so just go ahead and
+follow with me so I'm going to say n
+npmi the first one is
+axios then we're going to need cores
+then then
+EnV Express we need fix Das webm
+duration put space then you're going to
+need honed then you're going to need
+nodemon and open
+Ai and then we need socket uh I think I
+made an error here it's
+open Ai and then you're going to put
+space say
+socket.io and then we need
+Zod okay all right and we're also going
+to need oh we also need AWS stuff so
+we're going to say
+aws-sdk
+then you're going to say at
+aws-sdk
+client
+DS3 and you're going to put space and
+aws-sdk
+SL li- storage okay and go ahead and hit
+enter and that's going to install a
+bunch of stuff for us and let's just
+give that a second okay so I made an
+error here guys this is not uh two
+dashes it's just one dash so remove this
+right here and hit enter one once more
+and that should do the job all right so
+before we begin I want to just give you
+a quick overview of the libraries that
+we're using in our express application
+because I know there were a ton and most
+of you guys already know what this stuff
+is but for those of you who don't who
+you know have absolutely no idea I'll
+try my best to give you a quick Glimpse
+okay so first the first three packages
+which is the AWS client S3 and the AWS
+SDK the lib storage these are tools to
+help us store and manage files on um
+Amazon S3 buckets okay so it's basically
+like a cloud storage service and if you
+went to if you watch the first part of
+this course which is the first video it
+explains every single thing right but
+this is basically where we will keep all
+the videos for our application and we'll
+store it inside this S3 bucket okay next
+the AWS SDK is needed in this
+application because it's it's slightly
+an older tool actually but we need this
+to essentially connect our app to the
+different services that AWS is providing
+so for S3 we're going to need this SDK
+to pretty much connect to that bucket
+okay then axios you guys already know so
+I'm not going to explain axios is just
+to make API requests now what is cores
+here so in short cores is well first
+cores stands for cross origin resource
+sharing okay and what this means is when
+you are sending a request from two
+different domains it's going to get
+blocked because it's it's like a
+security principle okay and we want this
+we want this Coors library to
+essentially make sure that our
+applications can safely connect to
+different domains or services without
+running into this specific security
+error okay it's in my opinion it's very
+annoying but it's super super helpful
+okay you need this you need this to
+secure your app and also make sure that
+uh it also helps you not get you know a
+bunch of calls from someone that's not
+authorized to call your application
+that's why we need course next
+environment so this helps us essentially
+uh keep sensitive information right so
+passwords and keys and stuff like that
+and the EnV is essentially going to help
+us locate a environment file and pretty
+much do whatever we need with them next
+Express so this is what we use to build
+our backend server okay it handles
+things like routing or um deciding like
+what happens to what happens when users
+you know hit a points and end point
+right so Express is also kind of like U
+it's basically an API for your server
+think about it that way then what is fix
+webm duration so this is a small tool
+it's not a big package but it's a small
+tool that makes sure that the video
+files um the video files in the webm
+format have the current have the correct
+length Okay so that way the video
+doesn't cut off uh too soon or too long
+or you know too too late and that way we
+get the exact number that's the only
+reason why we we need this okay now
+Hound or Hound how however you want to
+call it this essentially helps our app
+listen and interact with audio or speech
+okay and um it's like think about it
+when when you want to control something
+using voice commands you'd probably want
+to use this okay and it's going to come
+in handy in our application then we're
+going to need nodon nodon is a tool that
+pretty much starts a server right it
+starts our Express server and that way
+we can listen for you know end listen to
+for calls that come to our endpoints
+open AI you guys know um socket IO you
+guys know and Zod I'm sure you know as
+well right if you don't know what open
+AI is I am sorry you live under a rock
+but essentially open AI allows us to
+connect to AI Services okay and AI
+models for generating text descriptions
+all that kind of stuff okay hopefully
+that description really helped now in
+the script section we need to use no to
+essentially run our application so right
+here go ahead and change this to First
+we're going to create a script here
+called Dev okay so you're going to say
+Dev and this one is going to say nodemon
+server.js and we're going to have one
+more script that's going to essentially
+run node server.js and this one is
+called start okay so let's go up here
+and put a comma after this and you don't
+need a comma after this okay so make
+sure you add that and now we can go into
+our server JS and pretty much do
+whatever we need to do now before we do
+that I also want to create a environment
+file okay so you're going to say EnV and
+inside this we're going to do the
+following so first I'm going to need the
+next API host and this is going to be
+Local Host 3000 API and then we're also
+going to need the electron host okay so
+this is the Local Host
+5173 okay this is where our app is
+running our electron app specifically
+let's go into our server.js file and the
+first thing is we're going to need to
+spin up our server so I'm going to say
+cons server equal to htdp Doc creat
+server and I'm going to need to pass in
+an app and since we're using Express
+here we can instantiate an Express app
+by saying const app equal Express okay
+now that we have this next we need to
+wire up cores so I'm going to say
+app.use cores and I'm going to invoke
+this and now of course we need to import
+C so we're going to say cores uh const
+cores equal require cores just like this
+okay file is in commonjs yes I know it
+may be converted okay I know that as
+well we don't need to do that it's
+totally fine so now that we have cores
+uh pretty much connected with our app we
+can go ahead and also grab HTTP okay so
+HTTP is going to help us create the
+server itself so I'm going to go in here
+and say HTTP equal require HTTP so now
+we have pretty much everything that we
+need so you can go down to the bottom
+and you can say
+server. listen you're going to invoke
+this and you're going to pass in 5,000
+and after this you want to pass in a
+callback function and in here I'm going
+to say
+console.log and I'm going to pass in a
+green icon so I know that everything is
+good let me say green like this green
+circle okay and I'm just going to say
+listening to Port 5,000 okay awesome now
+we can go ahead and say npm Run start or
+npm runev and that should spin up our
+nodemon server okay so it looks like
+something went wrong with Express let's
+just take a quick look oh all right
+turns out we I did not even import
+Express in the first place so on top
+here we're going to import Express as
+well and now nodemon is going to
+automatically spin this up so let me go
+ahead and see what our next error is
+okay so this is already in use so let me
+quit the server okay so I think this is
+because I'm unac and if you have AirPlay
+for some reason 5,000 is taken now this
+is what stack Overflow says even though
+I think 5,000 is not taken but um if it
+is all you have to do is change the port
+number so I said 50001 and now you see
+I'm listening on 50001 and because we
+made this change we want to go into our
+electron application and we also want to
+change it in here okay so now that that
+is done our application is essentially
+listening nice so now let's go ahead and
+import our socket so I'm going to say
+server equal requir socket.io and let me
+also increase the size so you guys can
+see clearly okay and let me shrink this
+a little bit more nice so now we have
+the server and we can create that um
+instance of socket.io so here after the
+app.use I'm going to essentially say
+const IO equal to new server we're going
+to invoke this and we're going to pass
+in our server that we just created and
+we're going to pass in some some um
+properties some options the first one is
+cores so for Cores we're going to set
+the following so origin is going to be
+set to process. environment. electron
+host okay and just to make sure we have
+electron host in here awesome and now
+that we have this the next one is the
+methods so for methods we're going to
+set get and post because that's all we
+need for now right so now essentially
+socket IO is creating where I mean we're
+creating an instance in here so we can
+use IO inside this application and
+listen for events so first event we want
+to listen to is on a connection so I'm
+going to say on and it's for a
+connection specifically and for this
+connection we're going to get a callback
+function and this callback function is
+going to give us access to the socket
+itself now once this is connected I'm
+just going to show a message saying
+console.log okay I'm going to copy this
+little green icon and I'm going to say
+socket is connected okay so now let's go
+ahead and try to connect um socket with
+our application all right guys so the
+reason why we're

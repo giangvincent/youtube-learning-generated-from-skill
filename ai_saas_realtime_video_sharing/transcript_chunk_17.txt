@@ -1,0 +1,1219 @@
+ not able to connect is
+because we did not invoke EnV so go
+ahead and say EnV like this and you want
+to say require EnV and then you want to
+configure it by saying. configure okay
+and once this is done you also want to
+go into your environment variables and
+you want to remove this backslash The
+trailing backslash okay and then make
+sure this is running so go back and save
+it once more so it kind of like
+refreshes and then you want to go into
+your application your electron
+application and you want to say npm run
+Dev okay and there you go our socket is
+connected so the problem here was both
+the EnV and our environment variable as
+well okay so now there there are going
+to be different events that we need to
+listen to from socket IO right the first
+one being the video chunks so I'm first
+going to say um socket do the socket
+from here right socket Doon we're going
+to invoke this and we're going to listen
+to video chunks and this is going to be
+an arrow function because we're going to
+get a callback function that it fires
+and in here I'm going to pass in I'm
+going to make this an async function and
+I'm going to call this um right here I'm
+going to say console.log and in here I'm
+going to say video chunk is sent okay
+and this is also going to give us some
+data so I can pretty much print the data
+if I want as well um sorry this is data
+not date okay the other event we we are
+going to need to listen to is process
+video right so let's go ahead and listen
+to that event so process video and
+finally disconnect so let's go ahead and
+say disconnect all right and for
+disconnect I'm just going to say let's
+remove this and say
+socket.
+ID is going to be uh socket. id
+okay. id like this and you can pretty
+pretty much say is disconnected okay and
+for this one we'll
+say processing video okay cool now let's
+go into our application and first I want
+to make sure the soft socket is
+connected okay so if I try to record
+there we go so every second I'm getting
+sent these chunks guys this is the most
+beautiful site I have ever seen in my
+entire life take a look at that so all
+our chunks and the buffer data is being
+sent in real time so as the user is
+essentially um recording we're getting
+all the the buffer data and it's being
+sent into our Express server and all we
+have to do is pretty much convert this
+in store it okay as a file so I'm going
+to stop this so it doesn't burn my
+computer okay and the reason is because
+I have some other video processing tools
+that are running in the back end so now
+that we have this we know that this is
+working right and when I clicked on stop
+I also want to make sure that the
+video is hm we're supposed to get
+processing video we did not get that
+event if I'm if I'm not wrong let me try
+to do this once more so I'm going to
+record and let me stop okay so
+processing video is sent first and then
+I think okay and then I think we're sent
+the final chunk this one so I don't
+think we're going to need to care too
+much about it and if we do of course
+we'll come back to it okay so now let's
+go ahead and first handle the CH the
+video chunks being sent okay so in here
+first thing is we're going to need to
+create a WR stream so I'm going to say
+const right stream is equal to fs and Fs
+is file storage right file system for
+that we're going to need to go all the
+way up top and require or import our
+file storage and down here we're going
+to say fs. create WR stream and we're
+going to invoke this and now essentially
+we have to pass in all of the data right
+but before that I want to create an
+array here that can keep
+um record record of all of our chunks
+I'm going to say const recorded chunks
+equal to an empty
+array and now I'm just going to append
+all of the chunks I get to that okay so
+first let's also finish this so first
+thing is I'm going to create a folder
+here or a file here like this called
+tempore upload and I'm going to put a
+backs slash and I'm going to say Plus
+data or actually let's remove this data.
+file name okay and this data is coming
+from here so file name like this okay
+and once I have this I want to push
+these chunks into this array so I'm
+going to say recorded chunks. push data.
+chunks
+okay next we're going to need to create
+a blob so let's go ahead and say video
+blob equal to new blob and we're going
+to pass in the recorded chunks and we're
+going to say type video
+webm and we're going to pass in the code
+uh code CS of vp9 okay and after this
+we're need we're going to need to create
+the buffer right so what we're going to
+do now is we're going to say const
+buffer equal to buffer. from await video
+blob and we're going to get the uh we're
+going to get the array buffer
+okay and next thing is down here we're
+going to create a read stream and from
+that we're going to read this buffer
+info so you're going to say const read
+stream okay equal to readable is it
+giving it to me okay it's not giving it
+okay so I need to get readable from the
+stream package so I'm going to go up top
+and I'm going to say readable equal
+require stream like this okay then I'm
+going to scroll down and let me also
+shrink this a little bit so you guys can
+see okay and inside this we're
+essentially creating the readable stream
+so we're going to say readable. from
+we're going to pass in our buffer data
+and now after this we have to pipe our
+readable stream to the right stream
+right so I'm going to say readable
+stream. pipe and in here I'm going to
+essentially pass the right
+stream and after that I'm going to
+haveon and when this is done so finish
+like this when it's
+completed it gives us access to a c call
+back function that will it will invoke
+so I can pass in the console.log in here
+okay and I'll take the same thing from
+here and I'll just put this in here
+saying chunk saved okay and now that we
+know the data comes back I'm also going
+to remove this so it's a little clearer
+and we can understand what's going on
+okay nice awesome now I'm going to
+remove this one as well and for this
+it's fine it can stay but that's pretty
+much it so let's go ahead and give give
+it a shot and let's see what happens so
+I'm recording now as you can see it says
+the app crashed waiting for a file
+changes before it starts so it's saying
+there's no such file or directory called
+temp
+upload okay and something is undefined
+which is the file name itself okay so it
+looks like when I just console. logged
+the messager data it looks like file
+name was misspelled okay so this is why
+I said don't make any spelling errors
+like me okay so I'm going to go in here
+and I'm going to go into recorder.
+typescript and I'm going to change this
+to file name okay now um socket is also
+connected and let me try I think I also
+might need to create the folder but I'm
+not sure if it does it on its own let me
+just give it a shot okay so we need to
+create that okay so go down here and
+create a folder and we're going to call
+this
+folder video sorry we're going to call
+it temp un uh underscore
+upload and that's pretty much it okay
+and let's go ahead and try to record now
+also we need to save our application so
+let me go ahead and save this and there
+we go so it saved some files it looks
+like I did it twice so it kind of
+created two different files so I'll
+delete this and I'll delete this one as
+well and now let's go ahead and start
+from the top so I'm going to save this
+so it starts all over all over again all
+right socket is connected and it looked
+like it created two connections and the
+reason is because I went in here and I
+used the hot reload right so I'm going
+to quit this app I'm going to redo my
+nodemon okay and now I'm going to open
+up the app once more all right socket is
+connected that screamed in my ears oh my
+God that gave me a heart attack okay and
+now I'm going to try to
+record okay processing the video chunk
+saved awesome guys take a look at this
+how amazing is this to you so now when I
+stop this boom done the chunk is saved
+and everything is pushed into this file
+right here we did every single thing
+from scratch this is why this
+application is going to stand out on you
+know on your resume or even you know on
+YouTube no not a single person on
+YouTube is showing you how to do this
+they're probably using something like a
+streaming platform and you know they're
+they're essentially using something like
+OBS and they're just showing you how to
+stream it from them from that right but
+we're showing you how to do it from
+scratch so if you like this video please
+do give us a thumbs up and subscribe
+that would mean the world to our team
+okay all right so now once this is done
+the next step is processing right so
+let's go ahead and do that part so when
+socket.io gets this event fired
+which is the process video in here
+essentially we're going to do a bunch of
+things for example we're going to need
+to also read the file and we're going to
+need to of course upload it to our
+database remember all the steps right
+and also AWS related stuff so for now
+let's get the code up and running and
+then we'll go get all the variables that
+we need right because we have to go into
+AWS we have to get the bucket name the
+region some access credentials and all
+that kind of stuff so let's go ahead and
+do that first so first thing I'm going
+to do is I'm going to set recorded
+chunks to an empty array okay then I'm
+going to read the file from F from file
+storage so I'm going to say fs.
+readfile and I'm going to invoke this
+I'm going to say temp uh tem
+_ upload going to put a backs slash and
+then I'm going to say plus data. file
+name
+and this is going to give us a callback
+function so I'm going to make this an
+async function like this and this is
+going to give us any error or the file
+itself and inside this first thing I'm
+going to do is I'm going to going to say
+const processing like this is equal to a
+weight axios and we're going to need to
+import axio if you go up top you should
+see axos um where was that let me do it
+from scratch actually so I'm going to
+say const axios equal required axios
+okay and now let's go down and after
+this we're going to say axios dopost
+dopost hm something seems to be wrong
+guys just give me a second okay I think
+everything is correct I'm not sure
+what's going on but I thought it would
+give me some type intelligence but I
+guess we're not getting anything in here
+so it's fine no problem now we're going
+to say post and we're going to put the
+endpoint so we're going to say dollar
+sign and make sure you have the back
+ticks process.
+env. next
+aior host and inside our environment
+file we have the next API host variable
+in here okay so now inside this we're
+going to say recording okay and then
+slash dollar sign like this data. user
+ID and then slash processing okay cool
+awesome next after this we're going to
+say if we're processing the data so this
+has to be inside this guys or maybe well
+yeah it has to be inside it so let's
+move this inside this so if processing
+is equal to or if processing.
+dat.
+status is not equal to 200 then we want
+to return
+console.log and I'm just going to put an
+emoji in here maybe a red color emoji
+and I'll say
+error something went wrong with
+processing uh with creating the
+processing file
+okay and then after this down here I'm
+going to hit enter and I'm going to say
+const key equal data. file name okay and
+this is all a
+lowercase and next we need the bucket so
+I'm going to say const bucket equal
+process.
+env. bucket name and this is going to be
+inside our environment variable but
+because we don't have it for now it's
+totally fine I'm just going to set it
+and I'll come back to it when I when I
+get those keys okay and after this I'm
+going to say const content type
+equal to video/ webm okay and then I'm
+going to get a command here so I'm going
+to say const command and this is equal
+to something called put object command
+which comes from s SW from our AWS SDK
+okay so let's go ahead and I'm going to
+go up top and import all the AWS related
+stuff so I need the S3 client and put
+object command okay so I'm going to grab
+this
+and here first of all I made a spelling
+error so let me fix that spelling error
+I'm going to say new put
+object command I'm going to invoke it
+and inside this I'm going to pass in the
+key I need to pass in the bucket and we
+can also quit this we no longer need the
+terminal to run and or the server to run
+and then I'm going to say content
+type like this and then I'm going to say
+body and I'm going to pass in the file
+okay
+all right now after this down here I'm
+going to say const file status equal to
+await
+s3. send now for S3 we also need to
+create an instance so let's go ahead and
+do that so you want to scroll up here
+maybe somewhere around here this should
+be good so we're going to say const S3
+equal new S3
+client S3 client we're going to invoke
+it and inside this we're going to need
+to pass in some credentials so I'm going
+to say credentials which is an object
+the access key ID is going to be
+process.
+environment. access key ID and I'm going
+to go into my environment variable and
+I'm going to create this one right here
+and then after this I'm going to need
+the secret access key which is going to
+be process.
+env.
+secretor key and let's go ahead and also
+copy this one and I'm going to paste it
+inside my environment variables I can't
+type today guys today's a really bad day
+today's an amazing day sorry never say
+that okay so and after this I also need
+to pass in the region so I'm going to
+say region is
+process um I have to put a comma here
+first so region is process. environment
+and we're going to say bucket region
+okay and we're going to go ahead and put
+that variable in here as well
+okay now after this let's scroll down
+now now we can invoke this S3 bucket and
+we can upload our data we can send our
+data so I'm going to say s3. send I'm
+going to invoke it and pass in the
+command okay
+nice now after this down here we're also
+going to need all of our AI related
+stuff right so we're going to need to
+transcribe um and pretty much whatever
+whatever we need to do to give the user
+that AI related titles and you know
+description all that kind of stuff
+so for this we will be using open Ai and
+Whisper AI whisper AI is going to help
+us transcribe our video and open AI is
+going to help us pretty much get a
+summary of um a summary of you know the
+title and the transcript itself so first
+thing we're going to do and of course we
+need to create the instance and all that
+stuff but let's just get the setup right
+so I'm going to say if file status so if
+everything is good to go and in here
+we're need going to need to get metadata
+and we're going to say hdp status code
+is equal to
+200 then we're going to
+console.log and I'm going to essentially
+copy this right here paste it remove
+this I'm going to say
+video uploaded to AWS okay so this means
+we're we're good to go everything is
+uploaded successfully okay and then
+after that let's go ahead and start this
+process so we're going to say processing
+data. plan if this is equal to Pro Plan
+then we're going to say file
+storage. start so fs. start like this
+it's giving me stat oh it is stat guys
+not start and in here we're going to
+pass in the location so
+tempore
+upload and we're going to put a backs
+slash like this plus data. file name and
+this is going to to give us again you
+guys know it's going to give us an arrow
+function right a call back function so
+we're going to pass it an arrow function
+like
+this and this is going to be an async
+function and inside here we're going to
+check to make sure there's no error so
+if there's no
+error okay and this error comes from
+here so error and
+Stat this one okay so if there's no
+error only then are we going to pretty
+much Start The Whisper AI transcription
+so the most important part here and this
+is this might be a restriction well it's
+not really a restriction but you just
+have to know how to send it for now
+we're only going to be doing 25
+megabytes okay so this is a restriction
+right now and I think this is just
+whisper ai's restriction you can't
+really do anything about it okay so what
+we're going to do down here is first
+we're going to do
+that and and you need to do this in
+order to avoid any errors right so so
+we'll make sure it's less than 25 MB and
+then we'll check for the file size
+before transcribing so we're going to
+say if stat. size is greater or less
+than 251 2 3 4 5 6 okay so make sure you
+type this correctly so there should be
+six zeros okay so if it's less than this
+only then are we going to do the
+following so first we're going to say
+const
+transcription equal to a wait and now
+we're going to need the open AI related
+stuff so let's go ahead and grab all of
+that all right guys so this is how we
+can get our open AI keys so one thing to
+keep in mind is from now I'm no longer
+going to open my environment file okay
+because there are some important keys in
+there and I want you to remember that
+this is private so do not share these
+keys with anyone okay so if I tell you
+to p paste the values inside your
+environment file you have to understand
+um you have to just read the code and
+see the environment key and then put
+that key inside the environment file if
+you don't have it uh or if you do have
+it just learn how to populate it okay
+that's pretty much it so first thing is
+you're going to go ahead and look for
+open Ai and you're going to click on
+login here this is the fastest way and
+once you're done with that it's going to
+take you to a login page go ahead and
+login to the uh create an account then
+you want to click on API right here and
+that's going to take you to your uh
+dashboard now you might have a different
+dashboard that's completely fine things
+change every single day okay the most
+important part in here is you need an
+API key so first thing is click on
+dashboard right here this one and then
+in your left side menu you should see
+API keys in here okay click on this and
+then click on create new key then it's
+going to give you an option to give a
+name for the key put the name for the
+key and then just hit enter it's going
+to show a popup okay and I don't have
+that of course but it's going to show
+you a popup and you want to make sure
+that you copy that and instantly paste
+it in your environment file okay because
+if you lose that key it's gone it's
+never going to come again so you'll have
+to delete it if something happens you
+can always go delete that API key key
+and bring up uh create a new one okay
+but like I said just copy that key and
+paste it in your environment file all
+right then the next thing is you want to
+go ahead and put in your credit card so
+the first thing I would suggest is you
+want to click on let me see Okay click
+on settings here and once you click on
+settings you should find limits so click
+on limits and then scroll down and you
+see something called usage limits right
+you want to add $5 as the monthly budget
+and $5 here as the email notification
+threshold okay so if your organization
+exceeds this threshold um you will
+essentially be you will get an email and
+that way they'll tell you hey you
+crossed $5 right but we already set this
+$5 budget in here so any API requests
+that go higher than this will not be
+considered now you need to put a minimum
+of $5 I think this is how it works works
+so just put five here and put five right
+in here as well okay awesome now don't
+be afraid to just invest five bucks on
+yourself trust me it's going to be worth
+it's going to be worth the $5 okay
+you're going to learn so much more and
+your $5 are going to do absolutely
+nothing in your bank account all right
+so get your credit card and put it in
+here you're going to learn so much more
+than just having five bucks and spending
+it on stupid McDonald's or something
+okay so put five here and five here
+don't forget this step okay then you're
+going to click on billing of course and
+then go in here and add a payment method
+okay put your card put your credit card
+and once you're done you should get a
+confirmation everything should be good
+to go and now that you have your API key
+you can go back to the code base go to
+environment of course I'm not stupid to
+open it but go into your environment
+file and paste the API key and you're
+going to call the variable if you don't
+have it um you want to call it open AI
+key okay it's this one right here so
+open AI key and you want to set it to
+that value that you just copy pasted
+okay that's pretty much it so now that
+we have our open AI key we can go ahead
+and start our transcription process so
+in here we going to uncomment this and
+we're going to say await and now we need
+to create the open AI object right
+instance so you want to scroll up top
+all the way here and below the env.
+config and you probably want to move
+this to the top I think that's better so
+let me move this here and move this here
+as well and the app can be here this is
+fine okay and actually the app should be
+all the way up top this is usually how I
+do it and everything else should be okay
+so now first thing I'm going to do is
+I'm going to say open AI equal to new
+and now we need to get the open AI API
+right we just imported that Library so
+we're going to go up here and we're
+going to say open AI like this and let
+me make sure I actually in install this
+so we have open AI okay awesome so
+import that from your uh import it like
+this okay and you want to say open AI
+require open AI then down here we're
+going to invoke
+this and inside this we're going to pass
+in an object and we have to pass in our
+API key okay and our API key is going to
+be that new value which is process.
+environment. openen key okay don't
+forget if you make a spelling error I
+cannot save you okay of course you can
+show up in the Discord and the chat bot
+should help you get everything up and
+running if you find any errors but just
+try to try to not make any spellings
+please okay don't be like me now I'm
+going to copy this open Ai and I'm going
+to go all the way to the bottom here and
+now we can make this request so the
+first thing I'm going to say is await
+open ai. audio like this do
+transcription transcriptions
+do
+creat and I'm going to invoke this and
+inside this I'm going to pass in the
+file okay why is this not entering okay
+I have to pass in a file actually but
+let me just make sure everything is good
+to go before we do that so we have open
+AI we're importing it okay this should
+be
+good usually it should give you some
+sort of type intence but if it's not
+that that's totally fine but let's go
+back down so we're going to say create
+and in here I'm going to create the read
+stream okay so I'm going to say file is
+fs. create readstream
+I'm going to use the backt and say temp
+upload dollar sign data. fil name and
+down here I have to say the model that
+I'm using okay and the model here is
+whisper ai1 okay actually it's whisper
+one so wh h i s p e r one this is what
+they have right now you can take a look
+at their API and change it if it ever
+changes in the future or you want to use
+something even more powerful okay and
+then I'm going to say response format is
+going to be text now after this down
+here inside this if condition itself
+right we're doing it inside this orange
+bracket we're going to say the following
+so first thing is we're going to say
+if
+transcription so if transcription exist
+everything is good to go then we're
+going to do this so we're going to say
+const completion equal to await open AI
+open AI do chat do
+completions do create and I'm going to
+invoke
+this and inside this I'm going to pass
+in GPT okay and the model we're using is
+GPT 3.5 turbo so I'm going to say model
+GPT 3.5 turbo and the response type
+response format is going to be J on
+object and then we're going to need a
+message right so we have to send this
+into our GPT
+engine and it's it's kind of like a
+prompt right so we're going to tell it
+that you need to generate a title and a
+nice description uh using you know the
+speech to text all that kind of stuff so
+right here I'm going to
+say
+message messages actually let me copy
+this so I don't make any errors here so
+I'm going to say messages and it's an
+array and it's going to take in an
+object and in here I'm going to say roll
+system like this what seems to be the
+issue here okay this is any type that's
+fine so system and here you are going to
+generate a title and a nice description
+using the speech to text transcription
+provided and the transcription is this
+so inside this dollar sign and curly
+bracket transcription and then return it
+in Json format as title like this okay
+the title you gave and summary the
+summary you gave okay that's it next
+we're going to hit enter so inside this
+if condition itself so we're going going
+to hit enter after this and we're going
+to say const title and
+summary so title and summary generated
+right here and I'm going to say this is
+equal to await axios dopost request and
+inside this I'm going to need to pass in
+our API endpoint so I'm going to say
+dollar sign proc process.
+env. next API host like this and then
+after this I'm going to say
+recording
+slash dollar sign like this data. user
+ID slash
+transcribe okay and let me make sure I
+don't make any spelling errors here all
+right nice so essentially we're sending
+an API request to our nextjs application
+to save all of this data in the database
+that's pretty much it so we're going to
+have an API point in there okay and
+after this we're going to also need to
+pass in the data itself right so after
+transcribe we're going to create an
+object like this and inside this object
+we're going to pass in the file name all
+in you know small letters in lowercase
+so data
+dot um where is the data okay data so
+we're going to say data. file name and
+inside this we're also going to need to
+pass in the content and content is going
+to be completion. choices z. message.
+content and then the transcription is
+also going to be passed in here okay I
+made an error here let me fix this and
+cannot find transcription I think I just
+completed
+transcription what seems to be the error
+so I made an error here guys I made a
+spelling error and this is why I say you
+should never do this and this is why I
+hate typing okay but transcription here
+okay so make sure you have the correct
+spellings and this one is
+transcriptions okay so now that we have
+passed in this
+transcription it's so weird I have to
+say it that way I'm going to say if the
+title and the summary generated. dat.
+status equal to or not equal to
+200 then we're going to say
+console.log something went wrong and I
+can use the red emoji I got from here
+and let's go down and I'm going to say
+console.log something went
+wrong
+when creating the
+title titles and title
+and description okay awesome and cool
+and now after this down here you see we
+have a bracket right here right we're
+going to hit
+enter and inside this we're going to do
+the following so let me also remove this
+bracket this one is unnecessary we don't
+really need it and 1 2 3 4 five so after
+this blue one I'm going to say const
+stop processing equal to A8 axios dopost
+going to invoke that I'm going to pass
+in an object sorry I'm going to pass in
+the string first for the URL
+endpoints and I'm not going to make any
+spelling errors again so I'm going to
+copy this and paste it here okay and
+this one is process. environment. next
+API host recording and we're going to
+pass in the data. user ID SL complete
+okay and then after this we're going to
+pass in an object and this object is
+going to have the file name set to data.
+fil name all right nice and now after
+this one I'm going to hit enter here
+okay and here I'm going to say if the
+status is not equal to to 200
+again I'm going to copy this and say
+something went wrong during processing
+okay so when we're trying to complete
+the video so something went wrong
+when stopping the
+process and trying to complete the
+processing stage something like this
+okay and after this I'm going to hit
+enter and I'm going to say if stop
+processing
+do status equal to 200 then we're going
+to basically unlink the file so I'm
+going to say
+fs.
+unlink okay going to invoke it and we
+have to give the folder so I'm going to
+say
+temp tempore upload
+slash plus data. fil
+name and this is going to take in an
+arrow function so let me also make sure
+this this is the right place okay this
+should be correct and this is going to
+essentially give me the error message so
+in here I'm going to say if there's no
+error then sorry guys this is not like
+this this is e r r I'm going to say
+console.log okay was that was so laggy
+so console.log and I'm going to say
+data. file name
+plus just a space plus another string
+here delete
+deleted
+successfully okay awesome and let me
+copy a green emoji and put that in here
+as well where is
+that okay nice
+cool now after this so we have this if
+condition after this down here we're
+going to say else or H actually not this
+one it's for this all right so else
+we're going to say cons cons. log and
+I'm just going to say something happened
+all right so
+error upload failed okay process aborted
+okay and I'm going to make sure I have
+this correctly written so this is here
+let me see where's the if condition for
+this all right I think this should be
+good to go so that's pretty much it now
+we also have our um our AWS
+stuff pretty much set up and we also
+have the the open AI stuff also set up
+so let's go ahead and grab our AWS Keys
+what's up prodigies just a quick
+reminder the remaining eight spots that
+we have left to get unlimited lifetime
+access to mentorship and every single
+premium course we ever create in the
+future including the prodigies
+university community is going to expire
+soon now the last time we did this we
+ran out of spots in less than 3 minutes
+so if you ever looking to join prodigy
+University and get guidance from SAS
+developers and business owners that are
+making over $60,000 per month this is
+your opportunity to join so by joining
+today you're paying a one-time fee so
+you never have to pay on a subscription
+base and you get unlimited access to
+weekly coaching calls and every single
+premium course we ever create and just
+as an added bonus for this enrollment
+period for the eight people who sign up
+today we're going to give you unlimited
+lifetime access to a CRM software that
+cost
+$497 per month this software is going to
+help you run run your entire SAS
+business including unlimited funnels
+unlimited websites unlimited automations
+unlimited email marketing forms and so
+much more you're going to need this
+anyway you might as well invest now join
+today so you can get access to all of
+this bonus value please keep in mind
+this is only for now so if you're
+joining in the future or you saw this
+video maybe two years from now we
+probably don't have this offer out so
+the best way to figure out what we have
+in today's offer is to click the link in
+the description and take a look at our
+website web prodigy.com and you can see
+what we have to offer so if you want to
+join this is the opportunity click the
+link and get started and I will see you
+inside prodigies University all right
+guys now let's go ahead and set up AWS
+and our S3 bucket and cloudfront and
+everything we need to host and stream
+all of our videos now AWS is one of the
+most requested features on the last poll
+and if you don't know what this is you
+are missing out on the opportunity to
+get your ideas featured on web prodigies
+okay so I know you already subscribed
+but if you don't click the Bell
+notification there's no point because
+the whole point in this is to get
+notified when that poll comes out okay
+and that poll is super valuable because
+people jump in there and they suggest
+the features that they want in the next
+project okay and we also show you um
+what the different options are the
+different ideas that we created um which
+we believe that are going to be amazing
+for YouTube and for your learning career
+as well okay
+my goal is to give all of this away
+completely for free because I want you
+guys to succeed I want each and every
+single Prodigy here to quit the round of
+five and pretty much run a SAS company
+because anyone can do it okay that's my
+goal and where I come in is when you're
+ready and you want to kind of scale your
+SAS if you're already at you know around
+20 to $30,000 per month and now you want
+to make more money out of it then I can
+come in there and pretty much help you
+guys scale okay that's my goal so that's
+why I'm giving you all of this value
+completely for free so go ahead and turn
+that Bell notification so you can get
+all that value when it comes out on your
+feed okay so first look up AWS all right
+now there's a reason why I cannot
+actively search and show you in real
+time because I'm going to end up leaking
+some very important credentials that are
+crucial and you're not supposed to share
+anything from AWS with anybody okay I'm
+just showing you because I want you guys
+to learn but I'm not going to be able to
+show you the keys of course so just
+understand and I'll I'll also give you
+some guidance okay so look for AWS and
+it's going to take you to a Pages like
+this go ahead and create a free account
+all right so put your email address um
+and your AWS account name whatever you
+want it doesn't really matter but um go
+ahead and verify the email and there are
+a bunch of steps okay I think there are
+five steps and you're going to need to
+put your credit card of course um that's
+just how AWS works and once you're done
+with with that um you can then proceed
+to the next steps okay AWS is a monster
+of a service and you know they have I
+mean technically speaking all the third
+all the third party libraries that you
+see out there all the third party tools
+that help you do uh stuff like security
+scaling all that stuff under the hood it
+is AWS nothing else all they do is make
+it their own and they sell that service
+that's literally it okay so don't get
+overwhelmed but AWS is probably I mean
+it's it's big but you're going to learn
+a lot in just this one video okay so go
+ahead sign in create the account and
+once you're done creating account
+putting your credit card you're going to
+see something here called um the um the
+plans essentially of course click on the
+free plan okay and go ahead and click on
+complete sign up all right and once
+you're done it's going to take you to a
+congratulations page click on go to the
+AWS Management console okay and it's
+going to look something like this don't
+get overwhelmed but the first thing you
+want want to do is just scroll up top
+right here and you want to search for S3
+buckets okay just look for S3 and it's
+going to show you the different services
+and go ahead and click on S3 all right
+S3 is essentially I mean you can read
+all the description and see what it is
+but you can store files inside this
+bucket that's pretty much it okay so go
+ahead and click on create bucket right
+here and that's going to take you into a
+file that looks like this um for the
+file name just put I mean the second you
+click on this is is going to give you
+like a file name or whatever just put
+the name of the bucket and that's pretty
+much it okay and click on create bucket
+and then it will take you to a page that
+looks like this so the first thing is
+you want to make sure that block all
+public access is selected and guys this
+this will change all right keep in mind
+this is constantly changing it's never
+going to be the same however the idea of
+an S3 bucket is pretty much the same
+okay so go ahead and block all public
+requests because we want our s re bucket
+to be private all right then for bucket
+versioning you want to make sure you
+click on um enable Okay I think this is
+so before this you'll see something like
+this okay so you can put the bucket name
+right here you can put opal web prodes
+application or backend whatever you want
+doesn't matter so put that in there and
+then uh make sure this acl's disabled is
+selected and then of course you know
+right click on the block all public
+access and then in here enable enable
+bucket versioning okay and then down
+here next for encryption we're going to
+enable server side encryption with AWS
+managed Keys okay not this one the one
+on top and then for the bucket key we're
+going to click on enabled then that's
+pretty much it everything else can stay
+as is just go ahead and click on create
+bucket do not click on anything else all
+right click on create bucket uh create
+bucket and it's going to take you to a
+page like this and it'll show your
+bucket in here okay next we're going to
+need cloudfront so click on um the
+search bar and just search for
+cloudfront and then click on this one
+cloudfront right here and that's going
+to take you to a page that looks like
+this but first before we create Cloud
+front itself we need to actually create
+an origin access distribution and
+cloudfront will use that distribution to
+basically distribute content okay so
+click on this sidebar and down here
+you're going to click on Origin access
+okay that's what we're creating so go
+down click on this and then it's going
+to take you into a page like this and
+then you want to click on no origin
+controls okay so once you're done
+clicking on this oh sorry guys you want
+to click on the create control settings
+I was actually reading this and I
+accidentally said that so yeah you want
+to click on create control settings and
+that's going to take you into a page
+that looks like this so go ahead put the
+name I'm just going to call it video
+streaming um OAC okay origin Access
+Control right that's it so put something
+for the name and here you want to click
+cck on sign in request okay so click on
+this and here the origin type has to be
+set to S3 and then go ahead and click on
+creates and that's going to create our
+um our distribution sorry our origin
+access like this and now that this is
+done you can click on distributions and
+then we can go from there okay so click
+on distributions right here inside the
+nav bar or sidebar and then that's going
+to take you back to cloudfront okay so
+once you're on this page now you can
+click on create cloudfront distribution
+now if you've already used all of this
+you probably are not going to see this
+introduction page right you will just
+see a table that looks very similar to
+something like this and just click
+create on the side okay so click on
+create cloudfront distribution it's
+going to take you into a page that looks
+like this the first thing you want to
+set is the origin domain so for this
+you're going to click on the drop- down
+and you're going to click your S3 bucket
+okay so click on that and next if you
+scroll down you're going to find this
+origin access right here click on Origin
+access control settings okay and then
+down here you're going to hit this drop
+down and you're going to create that
+origin access that we just created and
+the second you do that it's going to
+show a message that looks like this that
+says You must update the S3 bucket
+policy and don't worry we're actually
+going to do it later not right now but
+just um make sure you change this one
+the drop down right here to that new OAC
+that we just created then down here I
+think everything else should be fine you
+can leave this stuff um okay so for
+viewer protocol policy you want to set
+it to redirect HTTP and to https okay
+that's just a secure way and that's
+that's what I recommend you do and then
+in here you're going to have web
+application firewall now this is the I
+think this was a newer UI previously
+they never had this but I just selected
+do not enable security protection and if
+you want to learn about this guys in AWS
+I mean a WS is pay as you go for
+everything right but usually when you
+are when you're trying to click on
+something you don't know what is paid
+and what's not this info is a hint okay
+if you click on info they'll show you
+AWS WF pricing and that way you can see
+what's the pricing involved and all that
+stuff anyways it's just like couple
+cents and stuff like that so you
+shouldn't really matter again read that
+and then that's the true source of all
+truth okay so select do not enable
+security protection so that way we don't
+get this extra stuff right here and then
+everything else can stay as is just make
+sure you have the same options on your
+end as well and once this is done you
+can go ahead and click on create
+distribution okay nice now it's going to
+take you into a page that looks like
+this okay this is where your
+distributions are and in here you can
+see it's probably still going to be
+deploying so if it is don't worry just
+keep proceeding because we also have to
+create the policy right so you'll see
+the nav bar right here they'll show you
+this thing you want to copy this policy
+it'll they will give you the policy Okay
+click on this copy this policy and then
+you see this link right here you want to
+click on the go to S3 bucket permission
+link okay so click on this one it's
+going to take you into the policy page
+and that's going to look something like
+this right or actually for you what's
+probably going to happen is it's going
+to redirect to a page that looks like um
+I mean it's probably going to be be the
+bucket itself okay so if you see right
+here you have permissions right this is
+the permissions Tab and click on the
+permissions tab not objects or anything
+else this one okay because by default
+it's going to redirect you to the
+buckets uh Slash you know your bucket
+itself so click on permissions and down
+here just scroll down okay scroll all
+the way down you're going to find the
+bucket policy right you're going to find
+this bucket policy here you want to
+scroll to the right and you want to
+click on edit
+okay and once you click on edits it's
+going to take you into a page that looks
+like this in here you want to just paste
+your policy so click and paste and then
+click on Save changes at the bottom
+right here okay and once that's done
+let's go to the next
+page okay once that's done it's going to
+take you into a page that looks like
+this and this is essentially the policy
+and uh I mean this is basically your
+your distrib bution and as you can see
+now mine is already completed for you it
+might take some time right but um now
+it's completed and now that it's done we
+can go to our bucket to essentially
+upload a new video if you want okay so
+if you click on the uh let me see right
+here okay so switch the tab right or you
+can go to buckets you can go back to S3
+click on the search go to S3 and it's
+going to take you to Amazon buckets
+right go back into that and then you
+click on object objects and once you
+click on objects now you can go ahead
+and upload a video but we don't really
+need to do this part um because we're
+going to be uploading everything through
+our API through the API and the SDK
+right but if you wanted to test it out
+you can do this if you want but don't do
+anything right now because the next step
+is we need to get all our API keys from
+this and the access key as well okay all
+right guys so now that we have set up
+our S3 buckets and Cloud front we're
+going to need an a ACC key and a secret
+key okay so please follow this from
+start to finish and again do not share
+this credentials with anyone else okay
+so you're going to go back to your AWS
+console all right you can just click
+here or if there's a go back home button
+something just click there so it takes
+you here or you can just use the search
+field and you can look up users okay and
+that's going to show you I am feature I
+am am Okay click on this all right you
+want to click on users click on this one
+and it's going to take you into a
+dashboard that looks like this okay I
+stands for identify and identity and
+access management okay so we need to
+essentially create a user that can get
+access to our AWS console okay so you're
+going to go in here and you're going to
+click on create user and that's going to
+take you into a page that looks like
+this I'm just calling this super admin
+you can call it whatever you want I'm
+going to call it super admin and then
+I'm going to click next that's going to
+take me to this page where I'm going to
+first click on attach policies directly
+and the reason is because we are going
+to need to send uh we are using our
+node.js environment to call right AWS so
+we're going to need to click on attach
+policies directly so that way we can
+attach the exact policies that we need
+okay so if you don't see this it's
+because you have to first click on this
+so click this and then all the
+permission policies will show up here
+and then on the and then essentially you
+can look up only S3 look up S3 in here
+and then you want to select Amazon S3
+full access that's what we need okay so
+go ahead and click on this policy and
+then you want to click on next and it's
+going to take you into a page that looks
+like this you can verify if you need but
+it should be correct and then go ahead
+and create the user and it might also
+send you into a p into another page with
+a description or something like that
+just just keep pushing all right just go
+to the create user Tab and click on
+create user done now you have this super
+admin right here right it's going to
+take you into the IM

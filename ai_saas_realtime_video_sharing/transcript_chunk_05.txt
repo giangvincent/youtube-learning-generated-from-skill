@@ -1,0 +1,1178 @@
+ way
+to search uh using a hook right the use
+uh use search hook so I'd like for you
+to take that up as a challenge and try
+to implement the search functionality to
+look for you know people members
+projects or anything else within that
+okay even including folders tags we're
+not I don't think we're going to be
+using these um I think it was just it
+was is pretty much pointless cuz that's
+just crud right but you get the point so
+I've already showed you how to do it so
+once this project is done when we need
+to get to that or when at the end of the
+project please finish that challenge
+okay so next I'm going to create a div
+here with the following class names Flex
+items Center and gap of four and inside
+this I want a button okay and this
+button is also going to have the
+following class names so please add this
+specific Style here so it's going to be
+90 90 90 okay and then after that Flex
+items Center okay and we need gap of two
+so this is essentially just buttons on
+the right side uh if you have the figma
+file with you you can actually take a
+look at it and just kind of build with
+us right but now I need to have an
+upload icon um where is this coming from
+Lucid react okay and we're going to give
+it a size and this size is going to be
+30 okay and I'm going to create a space
+in here uh for our span and now I can
+say Flex items Center gap of four gap of
+two okay so now we have that upload icon
+right here let me increase this okay so
+let me shorten this actually all right
+that's so much better and in here we're
+going to say upload okay again this is
+not a requirement uh we're not actually
+going to be doing the upload
+functionality but it's just to make it
+look so much better okay this is too
+huge guys I'm going to reduce this to 20
+all right that's so much better nice now
+after the span after this button here we
+want to create another button so instead
+of sitting and typing I'm just going to
+duplicate this okay and for this one
+we're going to remove this icon and
+we're going to use a video recorder icon
+it's a Duo tone icon I guess okay this
+one right here okay not the duone icon
+it's the video recorder icon okay so
+make sure you import that
+and after this for this span here we're
+going to change this and say record okay
+again this will be a challenge because
+we are using the electronjs application
+instead to record the screen right
+because if you are using the browser
+version to record the screen you're
+going to have a lot of restrictions you
+cannot access the um you know the the Lo
+the system the hardware system and kind
+of look at what their what screen they
+want to share and stuff like that so
+that's why you would want to uh use the
+electronjs version okay so this part
+would just be a challenge I'm just
+creating it right here so it looks nicer
+for our application and if you are also
+looking to become a full stack developer
+having these things at least some things
+on your page that don't do everything uh
+that don't do its intended
+functionalities totally fine right we
+just want to show the UI skills at the
+end of the day UI developers get paid
+way more then back and and you know full
+stack so sometimes if you need to create
+features like this that just you know
+have a UI but don't actually do anything
+that's totally fine okay I've done that
+as well right so yeah now after this we
+need the user button okay and this is
+why clerk is amazing because we can just
+say user button like this and import the
+circle which is the the user Avatar okay
+so let me refresh real quick just give
+me a second hey look at that awesome and
+now I can also sign out pretty much do
+whatever I want to do okay great good
+job guys so now now that this is done
+I'm going to go back into my dashboard
+route so let's shrink all of this
+dashboard right here and I'm going to go
+into my uh into this layout. TSX and
+this is where we created the sidebar
+right now let's quickly take a look at
+our figma design now again if you want
+to know how our amazing figma design was
+built using reusable components flex
+boox and all this kind of cool stuff
+including this entire library that is
+wired up with shat C and UI components
+right if you want to take take a look at
+it there's a link in the description you
+can grab it from there okay but just to
+show you what we're building before we
+start you see this section right here
+this is going to be the same thing for
+every single page right we have so many
+pages here and we are using the same
+type of section there all right so we
+can make this a reusable component so
+let's go back in here and inside this
+div we're going to create another div
+for that we're going to give it the
+class name of width of full padding top
+of 28 padding of six around
+overflow I think I made a spelling error
+so overflow instead of clip I'm going to
+set it to Y scroll okay and next
+overflow hidden okay but this is
+Overflow x hidden sorry about that all
+right and inside this now I can add the
+global header so I'm going to say Global
+header component which we're going to
+create of course but just say Global
+header like this and after that we're
+going to have another div where you can
+render out all the children elements
+right so we're going to pass in the
+class name like this set this to margin
+top of four and inside this you can
+render out all the children elements in
+here okay now this Global header of
+course is a new component so you want to
+go into your components folder in global
+and we're going to say Global dashe
+header and inside this create an index.
+TSX okay and I'm going to return a
+component here and I'm going to rename
+this component to Global header and this
+is a relatively simple component first
+thing we need is the workspace okay this
+is going to be of type workspace so
+let's imported from Prisma client okay
+and now let's go back to our component
+also I see an error here inside the
+sidebar okay I think I know why I think
+we need to provide some sort of okay
+we'll provide the props in just a second
+but let me go back to our workpace
+layout. TSX and let's import our Global
+header okay so I'm going to go into the
+sidebar index. TSX and we have two props
+that we need to provide the first one is
+the color just provide whatever you want
+and it's actually optional but this for
+the state I'm just going to say false
+for now okay and I already have a work
+in progress flag so I can come back to
+this when I need to so let's go back to
+our other component layout. TSX and
+inside our Global header we need to also
+provide the workspace ID okay now before
+we do that actually we already have it
+right here right so let's just go ahead
+and provide the workspace ID okay let's
+get workspace equal workpace that's
+coming from here so we have something in
+here called has access right so we can
+get it from this actually so it say has
+access do Works what does it have okay
+data and workspace okay awesome so let's
+go back into Global header so let me
+just quickly explain what we're doing in
+here right so the first thing is we're
+going to need access to the path name
+that the user is on and the reason is
+because we want to dynamically create
+this Global header component if we had
+to have this component and have it
+passed in with props and then render it
+out in every page it's going to be very
+redundant so with the power of the use
+path name hook we can essentially get
+access to the path name itself which
+would be this dashboard SL this ID and
+then we can figure out which path
+they're trying to access whe e it's the
+dynamic path or if they're trying to
+access a specific path like the
+notifications page settings page or even
+a folder inside this route and based on
+that we can decide whether we want to
+return a specific type of header like
+the my library because we don't have any
+path name in here or we can render out
+the title itself that means the path
+name itself okay that's pretty much it
+so let's go ahead and build that out so
+first thing you guys know
+path name equal use path name invoke it
+and change this to a use client
+component okay next we need to split
+this and we're going to split it with a
+uh at a specific string so the string is
+going to be dashboard slash and we're
+going to put the workspace do ID in here
+okay so we're splitting it at this exact
+ID so what I mean this exact URL so
+what's going to happen is if we are on
+the my library page we're not going to
+get anything in here right cuz it's the
+root root path so first let's extract
+the first value we get from here and
+down here we can do that logic based on
+the root path we'll render out my
+library okay so first thing is we're
+going to create an article tag and
+inside the article tag we're going to
+give it the following class names Flex
+Flex D column okay I made errors here
+Flex Flex D column and we need gap D2
+and inside this we're going to create a
+span tag spaan and we're going to give
+it text- a specific color which is
+707070 and after that text- excess now
+inside the span we can render out the
+workspace do type and we can render
+whether it's a public or their own
+workspace right so we'll say type and we
+will set this to two upper to local
+uppercase all right and let's invoke
+that so now you can see it says personal
+all right awesome next we're going to
+hit enter here create an H1 tag and
+inside this H1 tag we're going to change
+the text to for XL and we're going to
+render out that stuff that we just
+created up here so if we're going to say
+if path name exists so if path name
+exists and the path name is not equal to
+so if this is basically we're first
+checking if it includes if it includes a
+folder right and we're getting the
+reverse of that okay that's the way to
+look at this so path name do includes
+folder but the opposite of that which
+means it does not include the folder if
+that's true we'll do something in here
+if not we'll do something else so what
+are we going to do if this is true well
+we're going to say path name dot why is
+this hiding everything okay character at
+we're going to invoke this and get the
+first character Zero and then do two
+uppercase and let's invoke this as well
+and we're going to essentially return it
+with a capital letter right because the
+path name is a is a small letter so
+we're going to say path name. slice
+invoke it get the first one so from the
+first one and we're going to essentially
+change this to lowercase all right so
+let's see what that looks like of course
+we're not going to be able to see it
+right now and the reason is because uh
+we are on the root path right there's
+nothing in there correct so since
+there's nothing inside the path name and
+it's empty if you render something out
+here it's going to show instead so now
+we can say my library because clearly
+the user is on the my library page and
+another thing I want to do is I'm going
+to add font bold to this so it looks
+better also just looks a little funny
+right okay so add font bold up here all
+right great job okay so our Global
+layouts is pretty much done now we can
+move on to creating the folders the
+videos and all this kind of fun stuff
+okay so go back to your page. TSX which
+is under this and let's see what we need
+to render in here all right guys so I'm
+not talking about this page by the way
+don't get confused the workspace ID
+page. TSX okay because in here we're
+going to do something slightly different
+so since we already have the check
+inside the layout we're good to go we
+don't have to do that in here but inside
+this page we're going to have the
+triggers or the the TBL list along with
+the triggers so these are tabl lists
+right here okay so you can create these
+tabl lists and essentially you can
+render whatever component you want in
+here right so for now we don't really
+need this I just want it to look nice
+and pretty so here's what I'm going to
+do first thing is remove this or
+actually let's get the pams so I'm going
+to say pams like this and this is going
+to give us access to workspace ID which
+is a string I'm also going to
+destructure it from here okay and now
+that I have this I can return a div okay
+we're already returning a div in here so
+let's remove this and now we want to
+return the tabs component from
+components UI all right please do not
+import this from radic UI and then come
+to the Discord and say I'm confused okay
+see what you're importing and
+accordingly ask questions okay we're
+always here to help you but I want you
+to also think right don't just use
+support because it exists but use
+support because you're absolutely lost
+and you have no idea what's going on
+okay do some research first so first
+thing is a default value so going to say
+default value this is equal to videos
+and the class name in here is going to
+be margin top of six okay now inside
+this we need the we first need the tabs
+list right oh actually let's create a
+container for this so we're going to say
+class name of flex width of full always
+make this eror with flex width of full
+justify Center or Justify between and
+items Center okay and inside this we can
+create our tabs list so tabs list
+component see I also made this eror here
+so tabs list like this and this is going
+to have the following class name so
+we're going to call this uh we're going
+to add BG
+transparent gap of two padding left of
+zero okay and now we need the tabs
+trigger so create the tabs trigger
+component and the first one is going to
+be videos like this the second tabs
+trigger is going to be archive
+okay now let's go ahead and give class
+names for this as well so for the first
+trigger for the videos trigger I'm going
+to set the following class names all
+right so please type this out and after
+this one more prop on this which is
+called value which is super important
+okay so value is equal to videos all
+right because the default value is
+videos so this is going to be checked by
+default and next down here we're going
+to have another value prop for this and
+this value is archive okay so now you
+can pretty much swap between them but we
+need to give it the same styling right
+so let's go ahead and pretty much copy
+this and paste it down here as well so
+class name just like this all right
+awesome all right now I don't have a way
+to create a workspace from here so I can
+create a button here because I already
+have create folder right so after this
+tabs list I'm going to create a div and
+I'm going to say Flex Gap X of three
+okay and inside inside this I'm going to
+create first component which is called
+create workspace okay just like this and
+I'm going to copy this name and open up
+my folder structure go into components
+globals and I'm going to create a folder
+in here called create Das workspace just
+like this okay you can also make this a
+local component I think that would make
+more sense but for now I think this is
+fine all right doesn't doesn't really
+make a big difference so create an
+index. TSX I'm going to return a
+component here and rename it all right
+you guys know the the drill all right
+now the first thing is we're going to
+need to use our hook that we created
+called use Query data right so let's go
+ahead and grab that and also the reason
+why we need this in here is we need to
+grab the users subscription their
+workspace and their members right and if
+you see up here we have one of the
+actions that can do that inside the
+workspace uh folder right here right get
+workspace
+so we can use this and essentially uh
+get that data from here okay so first
+thing we're going to do is we're going
+to say const data equal to use Query
+data okay let's invoke that and the
+first one okay what is this okay the
+first parameter is going to be an array
+the second one is going to be the server
+action so get workspaces I'm going to
+pass it in here and now the key for this
+is going to be
+user- workspaces okay and if I'm not
+wrong I think we already made this call
+somewhere in the file yep we did so it
+will probably be cached okay if not then
+I think that should be fine but let's
+see how it goes and then if we need to
+do some sort of uh wiring up for that
+we'll we'll figure it out okay but first
+thing now is now that we have the data
+we need to extract the plan right we
+need to get the plan stuff so what we're
+going to do is we're going to type cast
+it's not typ cast actually actually
+let's typ cast so we'll say data um
+we're going to rename it to plan we're
+going to set it to data as status and
+this is going to be a number and then we
+also need what's going on here data is
+unknown did I make some sort of error
+here all right so first thing is I made
+a huge mistake see this is I hate typing
+man I make so many errors change this to
+use Query data and let me show you a
+cool way to do this you can do command
+shift F if you are on Mac and you can
+hit this little drop down here and you
+can replace this name with with use
+Query data across the entire project
+okay and if you click on this it's going
+to replace all occurrences of that
+specific thing okay and now uh let's see
+what error we see here I can remove this
+and use Query data can now be imported
+with the right spelling all right so now
+U the other thing I was doing is just
+hyp casting and also extracting some
+data from here so let me go ahead and do
+that so I'm going to say const data plan
+equal to data as we're going to create
+an object
+here all right and in here we're going
+to set the status to be number and then
+we need the data itself and the data is
+going to have subscription okay
+subscription and this subscription is
+going to have our plan which is either
+going to be Pro Plan or it's going to be
+the free plan right and finally down
+here we can set if they don't have
+anything it's just going to be null
+right okay cool now that we have this
+data we can say if the plan subscription
+is free then we're not going to return
+anything because they cannot create a
+workspace right but if they are on a Pro
+Plan then we're going to return
+something down here okay well what are
+we going to return we're going to remove
+this and we're going to return a modal
+component very similar to what we did
+previously and we're going to have a
+title and a description so I'm going to
+say title description which is create a
+workspace this action oh well I think
+this comes from from chattian so let me
+remove this um I'll say okay so I just
+put some description in here as well and
+inside this we have to pass in one more
+prop which is the trigger right and the
+trigger of course is going to be a
+button element now I see some errors
+here so Global sidebar. TSX is panicking
+use Query data import this what's going
+on let's uh let's find out all right so
+let's go down here we're going to go in
+here and see something here what's the
+matter use Query data let's go into the
+file itself use search use Query data
+query key use Query data something's
+going on here did I mess up something
+okay it's because of the file I believe
+right so change the file also to use
+Query data and let's see what's going on
+now so usequery data. TSX export this
+here usequery
+data I have no clue what was the
+difference between this and this it's
+just typescript guys all right oh man
+typescript is so annoying okay so at
+hooks use Query data so I'm going to say
+at hooks okay slash what's in here okay
+cuz it's a TSX file maybe that's the
+reason let's change this to TSX and see
+if it's going to give us any data here
+so I'm going to scroll down import this
+hook again all right now I think it's
+working okay now now it's working okay
+it was a file name sorry about that and
+now we also have some more errors here
+what is this error okay create workspace
+let's of course go ahead and import this
+before we start building everything and
+I have to build my password cool okay
+now I see more errors here what's the
+error no such file or directory let's
+refresh okay up here right so replace
+this and import it again use Query data
+let's refresh
+okay now I see some more errors man that
+change kind of messed me up all right
+guys give me a second let me fix this
+okay was the most annoying bug ever took
+me about an hour to solve this or even
+more I'm not even sure but it it was
+very simple and I'll tell you what I did
+and what the solution was but first
+thing is I saw that error that said that
+the used query Hook was not a function
+right and clearly inside a hook inside
+our used query data hook this this is a
+function you can hover over it and it'll
+show you right it is a function so the
+error message that nextjs was giving me
+was not you know clear enough for me to
+identify the issue so I thought maybe
+it's something to do with the file right
+so I changed it to do typescript even
+then it kept showing TSX so everything
+was cached so I went up deleted next
+folder restarted everything and then I
+also deleted the node modules just to
+make sure I didn't mess the node modules
+folder and then I reinstalled node
+modules and then I did bun and Bun Run
+Dev everything spun up again and I still
+saw that issue okay now yes I do know
+that if you're using a hook inside a
+component you need to change the the
+file to use client right not this one
+but any other component and yeah well if
+I don't do it it should show another
+error message which is if you're using
+client components well you need to
+change this to use client right using a
+hook or a client component in here you
+need to change this to use clients but
+it wasn't giving me that error message
+it was giving something else super weird
+Okay so after hours all I did was put
+use client on the create workspace and
+that of course fixed the bug okay so if
+you saw that error I'm sorry and if you
+were trying to debug I'm sorry about
+that as well the answer is just put use
+client up top now let's scroll down here
+where we have our modal component and we
+need to still complete this right so
+inside the trigger first thing is I'm
+going to going to add some class names
+some styling to this I'm going to say
+class name and I'm going to add the
+following Styles and let me just put
+something in here so I can see something
+render okay well nothing is going to
+render because it doesn't um you know
+this doesn't satisfy right it's not a
+free I mean it's a free account and as a
+result we're not returning this model so
+you could just return an upgrade button
+here if you'd like and of course we have
+already done you know the I mean I'm I'm
+going to show you how to do it but right
+now I just put the loader component in
+here but eventually when we're wiring up
+everything I'll show you how you can do
+it and you can reuse the same logic in
+every area in your application okay so
+for now down here we're going to import
+the folder plus icon okay and you want
+to get the duo te icon made a spelling
+error here anyways and I'm also going to
+just remove this if condition for now so
+remove if here and Save
+okay nice you can see that right there
+so we're going to show this and say
+create a workspace and down in here we
+want to have a form element where the
+user can give the workspace folder uh
+sorry the workspace name okay to create
+that workspace so I'm going to create a
+component in here called workspace form
+just like this I'm going to copy it and
+I'm going to go into my folder structure
+under Global and I'm going to create a
+new component in here called
+workspace Das form actually maybe we can
+create a forms folder let me take a look
+all right that makes more sense so let
+me shrink the global folder and I'm
+going to create a forms folder in here
+and I'm going to move my uh this is a
+create okay this is fine let me grab the
+workspace form and move this somewhere
+up top here inside this forms
+component okay nice and now inside this
+I can essentially return that oh
+something's what's going on on here okay
+forms workspace form inside that an
+index. TSX and I'm going to return a new
+component like this and also go back and
+import the workspace form component okay
+now inside this component like I said
+it's going to be inside that modal right
+so when they click this a model is going
+to show up we want that form to be in
+here so for that form all we're going to
+do in here is first we're going to get a
+hook called use create workspace okay so
+I'm going to copy this and now I'm going
+to scroll down into my hooks folder and
+I'm going to create the use create
+workspace hook. typescript and let's
+just quickly say export const use create
+workspace is equal to an arrow function
+and inside this we're going to need use
+mutation data so first thing is we're
+going to say const we're going to
+destructure some values we need mutate
+and is pending right so we're going to
+get use mutation data we're going to
+invoke this and first one is the key
+right so the key right here is going to
+be create Das workspace and after that
+we're going to need another arrow
+function and this Arrow function is
+going to give us data which we're going
+to destructure and we're going to get
+name which is going to be a string and
+this is going to return another uh
+server action called create workspace
+okay work create workspace like this and
+this will of course need data dotame
+inside it so whatever the user wanted
+right and and there's one more thing we
+need to pass in here so let me go ahead
+and pass that in as well so the first
+value is the mutation key second one is
+mutation function and then some other
+stuff as well right like another key
+query key that we can pass in so the
+query key we're going to pass in here
+I'm going to put a comma and I'm going
+to say user- workspaces now let's go
+ahead and create This Server action so
+scroll up top inside your actions folder
+you're going to scroll to the bottom and
+you're going to say export const create
+workspace which is going to be an arrow
+function okay and this is going to need
+the name which is a string and inside
+this first get a TR catch block and
+we're going to say const user equal a
+wait current user if there's no user you
+can return status status of 404 okay and
+now if there is then we're going to say
+authorized authorized
+equal await
+client. user. find many okay or sorry
+guys find unique okay and this needs to
+change to an async function where the
+clerk ID is the user. ID okay and then
+we're going to select the following info
+we need the subscription data and we're
+going to select specifically the plan
+information okay and now let's scroll
+down here if the authorized the user.
+subscription plan. plan itself is equal
+to Pro Plan then we're going to do
+something in here we're going to say
+const workspace equal await client.
+user. update okay where clerk ID is
+equal to user. ID and the data that
+we're going to create here is that new
+workspace right so we're going to say
+workspace create okay the name and the
+type here is going to be public all
+right so essentially if they're
+authorized and they have the Pro Plan
+then we're going to create their
+workspace okay straightforward and then
+if everything was successful we're going
+to get the workspace object right then
+we're going to return a status of
+2011 okay and then we're going to return
+the data and you can return the
+workspace itself if you'd like okay or
+um what's the arrow here workspace so
+this has to be in inside this so if
+workspace exists then you can return
+this and for data just for now I'm just
+going to say workspace created you can
+return the same thing as well and I
+think that's probably better here but
+for now I I don't think I need this data
+right and then next if everything was
+successful if nothing worked then we're
+going to say 401 for the status right
+and the data is going to be set to
+something else in here and the data is
+going to be you are not authorized to
+create a workspace okay and then down
+here we're going to return status 400
+okay this is if some error act took
+place apart from all of these errors and
+let's go back in here and I'm going to
+import create workpace in here and now I
+can proceed okay so this Hook is going
+to essentially use the used mutation
+data it's going to get the query Keys uh
+this is the query key and also the
+mutation key and next down here so
+essentially what this is doing guys is
+we are creating the data and we're also
+invalidating revalidating the data as
+well and we're appending the new
+workspace information to this okay to
+this um user workspaces query key that's
+pretty much what's happening here okay
+so next const equal to use Zod forms
+this is another hook that we need so I'm
+going to go ahead and create this and
+the reason why we need this is if you
+remember in one of the previous projects
+we had to do a bunch of stuff for the
+used Zod form uh the used form hook
+right so this time we're reusing all
+that logic um and creating a hook out of
+it so we don't have to do it a 100 times
+we just have to do it once okay so
+before this let's just go ahead and
+immediately create this form hook so
+it's called use Zod form okay and
+typescript of course and here I'm going
+to say export const or we'll say const
+use use Zod form this is fine as well
+and this is going to be an arrow
+function and down here I'm going to
+export default the use Zod form okay
+nice so inside this first thing I'm
+going to do is I need a bunch of values
+uh bunch of props so first thing I need
+is schema and the schema is going to be
+Zod schema all right why is it not
+importing something is going on here
+just give me one second okay so just
+scroll up top and I have to manually
+install Z and Zod schema okay so the
+schema here is going to be of type Zod
+schema mutation is going to be of type
+use mutation function okay go ahead and
+import that one as well and then the
+default values which are optional are
+going to be of type any okay for now uh
+you can also use generics if you want
+right here but I'm just going to say any
+for this okay next inside this we're
+going to say const and this is equal to
+use form okay this is a hook that is
+needed to essentially register the
+element the input field to watch it to
+listen to Value changes to get handle
+submits error States all this kind of
+fun stuff okay so first thing we're
+going to need here is we're going to use
+this generic uh angular brackets and
+we're going to say z. infer and for that
+we're going to pass in the type of the
+schema that was passed in okay then next
+thing is in here we need to pass in our
+resolver and the default values right so
+this is going to be Zod resolver which
+for some reason is just not importing so
+going to need to do it on my own so hook
+forms SL resolvers
+slod okay so now I can import this and I
+can invoke it and pass in my schema and
+the next thing I need is the default
+values and for default values I'm going
+to pass everything that's inside the
+default values all right nice great job
+guys now I need to also return this
+right don't forget about this so const
+on form oops sorry first let me
+destructure everything so we need
+register we're going to need watch uh
+maybe reset and then handle submit right
+okay and then I think we also need to
+get errors and I think errors is inside
+form State form State and inside that
+error okay errors nice so now we have
+all the values that we might potentially
+need you can get more out of this but
+this is enough for now so const on form
+submit equal to handle submits this is
+going to take in an async arrow function
+okay so let me provide this nice and
+this has to return mutation we're going
+to invoke with all the values passed
+into it okay now where do we get these
+values from these values come from the
+handle submit function okay so let me
+just complete this one more time so
+values and in here you're going to say
+values just like this okay nice all
+right so now that we have this done we
+can return all of this stuff so return
+and we need to return our register watch
+reset what else do we need we need the
+on form submit function we're going to
+need not watch and reset we already did
+that let's get errors as well all right
+nice now we are returning everything
+right here okay and this is also being
+exported nice so now I can go ahead and
+import the use Zod form hook the first
+parameter here is the schema right right
+we have the Zod schema then the mutation
+itself and any default values if needed
+so let's go ahead and create a schema
+for our workspace so scroll down to
+types and in here you're going to find
+uh let me see okay we have an index file
+and I'm just going to put it in here for
+now or actually H I think a better
+folder structure would be to do it
+inside the form itself right so we're
+going to create a schema. typescript
+file inside our workspace form or inside
+any expected component right which it
+has to be inside the form of course and
+here we're going to say export const
+workspace schema is equal to Z doob and
+Z is not imported so let me see if it's
+going to give it to me okay Z doob
+invoke that and in the object you're
+going to pass in Z do uh name which is a
+string so this is the syntax okay so
+string and the minimum characters is
+going to be one and if that's uh if
+that's not satisfied the error message
+we want to show is workspace name cannot
+be empty okay awesome I wish they
+actually had a required field they just
+made I don't know why they made this
+update super weird okay let's go back
+and inside this now I can import um
+sorry I've already imported that but now
+I can pass in my schema okay so
+workspace schema like this and next is
+the mutate function which we're going to
+get from this use mutation data so first
+go up here and you're going to grab
+mutate and is pending okay and if you
+don't know we already created this right
+I hope you remember it essentially does
+the whole mutation part under the hood
+uses an on success and um uses any of
+the a call back function that we
+provided and it'll invoke that for us if
+you provide okay but of course I don't
+think we're going to provide it here but
+I'm just showing you what this does so
+you remember so let's go back and
+provide the mutate in here nice and now
+finally we have to return something
+right so this Hook is going to return
+the error state of course the on form
+submit and the register state okay
+everything else will will happen on the
+form itself so let's go ahead and we're
+sorry we're not returning here we're
+destructuring it from this because we
+have to also return the is pending State
+from here okay so I'm going to capture
+all of this return it here and we're
+also going to return the is pending okay
+nice now let's go back to our form
+component which is up here index. TSX
+and now we can import and use this hook
+so const and
+this is equal to the use create
+workspace hook and now we can
+destructure all the values that we need
+in here directly and now we can return a
+form component so return a form
+component we don't need action in here
+anymore we're just going to set the
+onsubmit function in here to be the on
+form submit which we just destructured
+and for class name Flex Flex D column
+and gap of Y of three and let's also see
+what we're
+doing okay so in here of course we can't
+see anything if you put something in
+here you probably will be able to see it
+right nice the first thing we need is
+this magical form generator component
+that we created that makes it super
+super easy to wire up form elements okay
+or else it's a huge process because you
+need to create labels the input Fields
+error messages and kind of wire up
+everything individually for every single
+page so that's why we created this
+Global component here called form-g
+generator okay index. TSX of course and
+I'm going to return a component change
+this to form generator as well okay now
+there are different type of form
+elements right all you would have to do
+is come in and update all of these types
+when you want to expand on this form
+component okay so for now we only have
+text email password and number now you
+can have file upload and we' have done
+so much in the past we don't need it
+right now okay so that's why I only need
+these types and next is the input type
+itself so we have select input and text
+area okay now this type gets passed in
+directly into the input field so this is
+technically should be like this so it
+makes more sense or actually this is
+fine as well but yeah you get the point
+right the input types is all you would
+have to expand on guys sorry not this
+one this goes into the input field
+telling it whether it's a text email or
+password field okay but input type is
+all you would have to come in here and
+pretty much put your own custom input
+type if you have anything okay next are
+the options for this form element which
+is the value the label and any ID field
+so I'm going to bring that in and this
+is optional and the reason why we need
+options here is not options for the
+input field but it's options for a
+select item okay keep that in mind so
+for each option we have all of these
+props okay but now for the input field
+um you know itself we also need label
+then of course we need the
+placeholder then uh next we need to
+register the element right so the
+register is coming from use form hook so
+it's of type use form register all right
+so capture this as well and then we need
+name which is going to be string errors
+as well which comes from use form hook
+so I'm going to bring that in we're
+going to say field errors and which one
+is this this one or okay there's error
+okay errors okay not error and this one
+is going to take in the field values
+okay field not value but values okay and
+next is we're going to have something
+here called lines and this is if we're
+using a text area then we're going to
+need to pass in how many lines it can
+have like I mean basically the rows
+correct so that's what lines means right
+here okay so this is of course going to
+be a number nice now we want to go down
+here and we're going to destructure all
+of these values cool now remove this
+because we are going to use a switch
+case Okay a switch statement that looks
+at the input type and for the case we're
+going to check if it is of type input
+and if it is then we're going to do the
+following right here so the first thing
+we're going to return is a label with
+the input and all of the elements it
+needs for the input version input type
+okay this one the uh where is that input
+type so I'm going to return return a
+label what seems to be the problem here
+okay I know what the problem is so let
+me just undo this so we have to return
+something okay so return first we're
+going to have label input error message
+that's it very simple okay so I'm going
+to import the label component we're
+going to have the following class name
+so please pause and type this okay we're
+going to have the HTML 4 which is going
+to have input Dash and the label itself
+that way we we can combine these two
+right and if label exists we're going to
+return the label then we need of course
+the input component so bring that in as
+well this is the ID and for type we're
+going to have the type the user wanted
+okay it's optional of course but we're
+going to pass that in placeholder class
+and finally the react hook forms related
+stuff so register all right and of
+course you have to pass in the name as
+well that's how it's going to keep track
+okay now next one is the error message
+very simple stuff so I'm going to import
+this error message component just give
+me one second and this comes from react
+hook forms I believe hook forms error
+message so something seems to be off let
+me fix this real quick guys give me just
+a second looks like you have to install
+the hook forms error me message
+separately okay I thought it would
+install it when we when we installed all
+components in chaten but that's fine so
+all you have to do is open up your
+terminal and you want to say bun add and
+paste this at hook form slair message or
+if you are on Windows please use npm
+you're going to say npmi and you're
+going to add this all right and once
+that is done it should install that
+library now you have to manually put
+this here and that will install the
+component itself okay so now as you can
+see I can see that component in here so
+you're going to say error message pass
+in the errors pass in the name and for
+the render prop you're going to show
+what it should render when an uh when a
+error message occurs okay so this will
+give us access to the message itself
+which comes from our schema file and it
+just happens under the hood okay don't
+don't worry about it it's just syntax to
+use react hook forms and if there is a
+message we'll show the message if not
+we'll show required okay nice now I'm
+not going to go crazy s and type this
+for each and every single uh you know
+input type but I'm going to explain over
+it please open up the GitHub or pause
+the screen and type that's the best way
+for you to learn okay so I'm going to
+paste this here this is for type of
+Select and all we're going to do in here
+is we're going to return a label
+component same exact thing okay copy
+this label paste the label down below
+here if the label exists we'll return a
+label next we need the select component
+so create a select component and for
+that pass in the ID as well same thing
+as the HTML 4 and the class name is
+going to be like this so with full BG
+transparent border one pixel padding
+three and rounded of large okay pass in
+the register as well so now this
+registers our select element next if
+there are options then we're going to
+map over them and return option for it
+and pass in the value key and a class
+name and of course the label for that
+option itself okay and same thing error
+message down here nothing else crazy now
+for the text area which is the last one
+we have to do the following so this
+we're going to say text area if the
+label exists render the label out now we
+need the text area component from our
+components Library so uh components
+folder so I'm going to import that and
+then pass in the following class name
+which is transparent board theme gray
+text theme gray as well okay and it's
+the same thing as this HTML 4
+placeholder register and the rows okay I
+would suggest putting this above but
+right now it's here so actually let's
+just keep it like this okay so rows
+lines and the register itself and the
+same error message okay now knock
+yourself out do as many as you want this
+is all we need for now if we need more
+we'll come back to this okay so now this
+should work so let's go back to our
+component and let's continue to render
+out the form generator component okay so
+in here uh which is our workspace form
+component I'm going to bring in the form
+generator okay and this can be a closed
+component and now we need to pass in
+first the name so I'm going to pass in
+name here then we need placeholder label
+and the errors the errors here and our
+label is going to be workspace name and
+the placeholder is also going to be
+workspace name next we need to pass in
+the input type okay which is input and
+the type here is if I click on this it's
+not going to show something one prop
+which is the register prop okay so
+that's a very important prop that you
+need to pass in so if you refresh let me
+dismiss this now there you go you can
+see the workpace name okay looks nice
+and you can also give it a better name
+here so you can just say maybe name here
+right like this name and then workspace
+uh workspace name that's fine and next
+we're going to need to have a button to
+to submit this form all right so we're
+going to create a button component like
+this and for class text- smm with a full
+margin top of two and we're going to say
+type equal submit okay and next we need
+to also say disabled is equal to is
+pending so when the API request is
+firing then we want to disable the
+button right that's why and next we need
+to have our magical loader component
+that we created as well and this
+component is going to show a loading SP
+spner spinner based on the uh is pending
+State okay and here we're just going to
+show create workspace and if you click
+on this just like that it's going to
+show right in here and that's it that's
+pretty much it for the create workspace
+component cu the user you know is still
+under the free plan right I don't want
+to mess up all of my data but it's going
+to work okay it will work you can just
+read the code and see we have a server
+action here the server action will fire
+and that's that's pretty much it right
+it's going to do all of the down here if
+it's a free tier me if it's a pro tier
+member only then will it create the
+workspace for them right so let's go
+back and now yep that's pretty much it
+so next thing we need to wire this up
+with that um with that Pro member or
+free member tier right so let's go back
+to our component which is our create
+workspace component and I'm going to
+just kind of undo all the stuff here
+free and pay tier right and now in here
+I can render out that uh workspace form
+so so remove this and import workspace
+form so now you're not going to see it
+because the user is on a free tier okay
+nice everything's working great job
+create um the create folder button right
+so and if you see right here we this is
+the sidebar actually want to go into the
+page so I'm going to go into this page
+the workspace ID page. TSX and inside
+this one

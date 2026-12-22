@@ -1,0 +1,1183 @@
+ we can pretty
+much render every every single page
+inside opal if you were just using Wick
+Studio CMS offer right and yeah guys
+they also have plans that have unlimited
+bandwidth so you can pretty much handle
+all the traffic that comes into your Cs
+and you probably don't have to care
+about scaling and stuff like that as
+well and again Wick Studio offers so
+many more features of course but um
+another great feature is you can connect
+all of your Wix applications into your
+web application as well right so for
+example there is something called Wix
+app collections inside the CMS and this
+is essentially like a database that you
+know gets added to your site or to your
+uh to your app where you can essentially
+get Wix applications inside that right
+so an example is Wick stores which
+basically come with product collection
+so you can essentially create a product
+store and you can put that on your
+website right and another example would
+be Wix bookings so essentially you are
+getting access to all these applications
+that you can leverage using this API
+another great use case of wix's CMS is
+what if you are using a custom form Wick
+studio also has a custom form offering
+that means with the power of custom
+forms you can leverage that and embed it
+directly into your site so you can
+capture user information and you can
+store it inside CMS items and you can
+give access to your team so they can
+essentially probably do email marketing
+imagine this right imag imagine if
+clients signed up and instead of you
+sending an annoying email marketing
+campaign your you had someone that's in
+charge of you know client relations and
+they send an opal video to every
+customer that's crazy right that's so
+nice no one's ever doing that so we will
+be leveraging Wick Studio to build out
+this section inside our homepage this is
+going to give us the ability to launch
+campaigns introduce new features or even
+have an onboarding experience to teach
+teach our customers how to use opal and
+the best and most important part is we
+can Outsource all of this work to
+another member of our team who gets
+access to a beautiful dashboard and a
+beautiful CMS UI right that comes from
+Wick studio and they can just go in
+there change all the data or launch new
+campaigns and that's going to instantly
+update our homepage okay so let's get
+started all right guys now go ahead and
+scroll to the description you're going
+to find a link called wix Studio
+dashboard okay and this is going to take
+you directly into our dashboard which is
+the workspace dashboard not the website
+dashboard okay then you're going to go
+ahead and click on create new site and
+click on Studio project okay Studio
+blank project and that's going to spin
+up a project for us let's so let's just
+give that a second okay now that is
+completed we can go ahead and
+instantiate uh CMS items inside our
+project now the cool part is you can use
+the website and also render the CMS
+items on that or you can use the power
+of the JavaScript SDK and you can
+essentially you know access the Wix data
+directly in your code okay so first
+thing click right here and then click on
+ADD CMS items and that's going to add
+CMS into this project and once this is
+done just like that you can go ahead and
+close this out and you can click on
+dashboard if You' like and I'll show you
+where you can go to essentially access
+your CMS items so down here you're going
+to find a link called CMS okay you can
+click on this and you can basically
+start creating your CMS items but I also
+want to show you another documentation
+page so you can read more on this or you
+can follow along with us okay so you can
+quickly search up gohe headless on Wick
+Studio documentation and you're going to
+find a link to this documentation page
+and you can click on this tutor tutorial
+called JavaScript SDK tutorials and then
+click on data quick start this is what
+we need to essentially set up um to set
+up Wick Studio inside our application
+okay so the first thing I'm going to do
+is go back to our CMS items all right
+right here and my website is essentially
+called my site number six so you can
+change it if you want I'm just going to
+keep it like this and I'm going to
+create a collection next click on start
+from scratch click on next
+and the name of this collection
+is web prodigies opal videos okay and
+you want to copy that or let me just
+make it short I'm just going to call it
+opal dvideos
+okay like this and I'm going to copy
+this and next I'm going to click on a
+single item okay how many items do you
+want to store in your collection well
+actually we're going to have multiple
+items and you can't change the number of
+items okay so let's just click on
+multiple items and then click on Create
+and that's going to spin up sort of like
+a table structure for us okay now let's
+go ahead and close this and as you can
+see this is going to be the title and
+we're also going to need an ID field
+okay so what I'm going to do is I'm
+actually going to just delete this CU we
+don't need a title or I can just rename
+this like this and rename it to ID okay
+where's the field name there we go so ID
+like this and that's pretty much it now
+there also is an ID field but that's
+only a number and what we want is
+essentially to host not the video even
+then you I mean even though you can you
+can actually do that in here but we want
+to just store the ID in here because
+we're using opal itself right so we're
+just going to have this one field which
+is ID and we can create multiple you
+know collections or whatever you want to
+call that you can essentially create
+multiple entries right that's pretty
+much it so now let's go back to the
+documentation
+and I'm going to open up my terminal I'm
+going to open another tab right here and
+first thing is I'm going to install
+these two packages so I'm going to say
+bun
+add copy this one Wix SDK and I also
+need the other one so I'm going to copy
+this one as well so I'm going to say bun
+add Wix /data and that's going to
+install the two packages that we need
+okay for using npm pretty much the same
+thing then we are using JavaScript so we
+don't have to pretty much do anything
+else um but I mean we're using react so
+we don't have to install react of course
+and we also I'm not sure if we're going
+to need the JS cookie let me just make
+sure because it looks like if you want
+to handle session session cookies you're
+going to need to use it so let me just
+take a quick look okay let's just go
+ahead and install it okay um we might
+need it so bun adjs cookie all right
+awesome and now you can go ahead and
+create a collection um and you can
+select multiple items pretty much much
+the same exact thing and you can add the
+field or pretty much whatever you want
+okay awesome so the next thing I'm going
+to do is I'm going to go back into my
+dashboard and I'm also going to keep my
+opal dashboard ready to go and all we
+have to do now is populate these with
+different video IDs okay now you can go
+uh to a whole different level and you
+can essentially use an extraction tool
+or a helper function to basically
+extract the URL right you can exract the
+ID from the URL and you can do whatever
+you want but we are just going to make
+it easier just for now and we're just
+going to copy this ID from the URL
+itself okay so once this is done let's
+go back into our CMS collection and I'm
+just going to paste it in here so I'm
+going to create um it's saying add a
+field so let's go ahead and add uh
+actually we don't have to add a field we
+have to add an item right and I'm going
+to go ahead and add this right here and
+click on save all right right awesome
+there we go we first we just created our
+first CMS item okay now we can go into
+our code and pretty much render that
+route so open up the folder structure
+and you want to scroll up uh actually
+I'm going to shrink everything and then
+I'm going to open up the components
+sorry app folder dashboard workspace ID
+and inside this I'm going to create a
+homepage and let's also create a page.
+TSX and essentially in here we can
+render out whatever we need to so let's
+go ahead and return a component and I'm
+going to call this component home in the
+same page and this is not going to need
+any props but for now I'm just going to
+keep this in here and the first thing is
+we're going to need some helper
+functions or helper actions that are
+essentially going to help us get the Wix
+content and all the data that we pretty
+much need to render inside this page and
+we're going to use some more cooler
+tools to uh render more data in here but
+for now we're going to just use this one
+right so let's just finish this part
+which is const videos equal await get
+Wix content and this is a server action
+that we need to create and I'm also
+going to change this to an async
+component and let's go ahead and open up
+the folder structure and scroll up into
+actions and you can create a new file
+but I'm just going to put it inside the
+workspace action right here so I'm going
+to say export
+const sorry export const get Wix
+content and this is going to have a tri
+catch block inside here and the first
+thing is we're going to need to create a
+Wix clients okay so let's go ahead and
+say create client but this create client
+actually comes from Wix SDK so I'm going
+to scroll up
+top and I'm going to import the
+following so I'm going to say create
+client and oat strategy and we're going
+to import those from Wix SDK and down in
+here we're going to say const my Wix
+clients equals to create clients we're
+going to invoke it and we're going to
+need to pass in the
+modules and in here we're going to need
+to pass in something called items and
+these items come in from the Wix data
+okay the package we installed so let's
+scroll up top and we're going to say
+import items from wix's data and now
+let's scroll all the way back down and
+let's pass in items in here okay awesome
+so now that we have this we also need to
+pass in the oot strategy so I'm going to
+say Au in here and this is going to be o
+o strategy we're going to invoke this
+and in here we're going to pass in the
+client ID now this is going to be an
+ooth key that we're going to get from
+our dashboard so let's go ahead and grab
+that key so I'm going to go back into
+this documentation and in here they show
+a page called headless settings okay so
+you can find the ooth app client ID
+inside the uh projects setting so I'm
+going to click on headless settings and
+let it take us to this page okay so we
+see the my site six I'm going to click
+on this site and it's going to take me
+into our dashboard and inside settings I
+can essentially create these API keys
+but what we need is not this API key
+actually we just need the Headless
+client because it says create a client
+to connect to external interface via VIA
+the oo app right and use client IDs and
+install sdks to authenticate your
+visitors and whatever so I'm going to go
+ahead and click on create new client and
+it looks like it needs an oath name I'm
+just going to call it opal go ahead and
+create the new client and hopefully that
+gives us an ID okay there we go we have
+an ID in here let's go ahead and copy
+this ID and I'm not going to show my uh
+environment file because remember I had
+a bunch of uh important values in there
+but you're just going to create a value
+uh like this I'm going to say process.
+environment
+env. Wix o
+oore key that's it okay and set this as
+string and go ahead and add this value
+uh add this value right here to this key
+inside your do environment file and
+we'll go from there okay there we go and
+I'm also going to go ahead and shut down
+the server and say bun runev all over
+again and you also want to refresh guys
+that's something that I want to let you
+know as well when you're restarting
+refresh the browser and then do this
+okay cuz if it does have any cache or
+any data it's going to use the same data
+we don't want that so go ahead and
+reload and then reload once more okay so
+now that we have that we can go ahead
+and proceed right here so let me shrink
+this so we can see and down here I'm
+going to say const
+videos equal to awaits my Wix clients
+which is the client we just created up
+here and we're going to say we're going
+to in actually we don't need to invoke
+this we have to say
+items
+dot query data items and we need to pass
+in the data collection ID okay so let's
+go ahead and find that as well so I
+think this is essentially the name right
+so I'm going to add the data collection
+ID in here and set it to opal videos and
+if you don't know where I'm getting that
+from it's essentially the CMS title
+itself okay I think I think this should
+be it we'll see how it goes but I think
+that should be fine and I'm also going
+to change this to an async component
+because we're using a weit in here and
+it looks like okay we need to First
+invoke this right so we're using query
+data items on this collection and we
+also need to say doind and invoke this
+as well okay now once this is done we're
+going to say const video IDs equal to
+videos sorry this is video IDs equal to
+videos do
+items do items. map and for each of them
+we're essenti essentially going to
+return data or sorry it's v. dat so
+v. data. tile okay and I don't think we
+have this in here so let me go ahead and
+change this to the following so what I'm
+going to do here is I'm going to say do
+ID and now I'm also going to add this
+condition right here so it doesn't
+scream at me and once this is done we
+can go ahead and find this video inside
+our database so I'm going to say const
+video is equal to await
+client. video. find
+many and we're going to find where the
+ID is like the following so it's in the
+videos ID okay and once we get this
+we're going to select the following
+information we're going to select the
+ID we're going to set this to true we're
+going to select created at we're going
+to set this to true as well we're going
+to get the
+title and we're going to set this to
+true the source set this to True
+processing why is it not doing that for
+me okay we need processing the workspace
+ID set these to true as well and then
+we're going to also need the user data
+so I'm going to say user but from that
+we're going to select first name last
+name and image and then we also need the
+folder so down here we're going to say
+folder select ID and the name okay and
+after this down here if everything was
+successful we're going to say a video
+and the videos. length is greater than
+zero then we're going to return 200 if
+not we'll return 400 meaning something
+went wrong okay uh 44 and then down here
+we can also return 400 so this is
+essentially saying that there's no data
+we could not find this video that's why
+it's 404 okay awesome now let's go back
+and let's import the get Wix content and
+let's try to render out this component
+so I'm going to click on the homepage
+and okay it's showing me a beautiful
+404 let me see what's going on so slome
+does not exist why is that the case let
+me take a quick look guys just give me a
+second okay so it looks like I named
+this file pages. TS xx and you guys know
+I am very fond of making spelling errors
+so let's go ahead and Shrink this once
+more and let's refresh the page and
+there we go we can see some data in here
+awesome all right guys so it looks like
+I made a mismatch in the title name
+right and not sure why that error
+happened I think it's because the ID of
+this field is stored as title right
+because right now essentially what we're
+doing is we are saying ID and this do ID
+does not exist on this data in Instead
+This is renamed to title right here okay
+so we need to essentially just change
+this to title okay and now that's going
+to give us some data let's go ahead and
+see there we go we're getting data okay
+so that was the error there and I
+figured that out because I was printing
+the error out and now let's go back into
+this page and just like that now we have
+the exact video that we need to render
+so I'm going to go ahead and give this a
+class name I'm going to say grid grid
+of grid columns 1 LG Grid callums 2 and
+gap of five and inside this I'm going to
+say the following so I'm going to say
+videos also I change this to videos
+because it's multiple right and I'm
+going to say videos. status if this is
+equal to 200 then we're going to do
+something in here or we'll do something
+else so if this is true we're going to
+map over the videos. data and we're
+going to say map okay map and for each
+of this we're going to return the
+following so I'm going to say video in
+here and I'm going to return our video
+card component so video card from Global
+components okay and now um what seems to
+be the issue here videos. dat videos is
+possibly undefined okay so in here just
+put a question mark like this and in
+inside this we now have to pass in the
+props so let me quickly just bring this
+onto a next onto the next line and I'm
+going to pass in first the key which is
+equal to video. ID and then we also need
+everything else that's inside this so
+I'm going to say dot dot dot video like
+this and then we also need the workspace
+ID which is going to be the video.
+workspace ID okay so what seems to be
+the problem in here string and null is
+not assignable to type
+string type null is not assignable to
+type string H okay so let's just do this
+and that should solve this problem okay
+awesome so what seems to be the problem
+in here it looks like you're importing a
+component that needs use effect it only
+works in a client component but none of
+its parents are marked as a client
+component interesting but video card hm
+Let me refresh this let me just see
+where this is coming from all right guys
+so the problem is stemming from our
+video card component so this component
+can um is essentially rendering out an
+element called card menu but this card
+menu is passing down some elements which
+are client based components right and we
+can't we can't pass a callback function
+down so let me show you what I mean by
+that so if I change this to a used
+client component component you're going
+to see another error that says button
+which is probably in one of these
+elements somewhere here it essentially
+is saying you can't pass down something
+called you know on copy clipboard uh
+because you need interactivity right so
+what we need to do is go back to our
+video card component and we're going to
+need to change this to a use client
+component and that's going to uh pretty
+much solve our problem now if you think
+this is going to convert this to client
+side rendering and it's going to take
+time to load or something like that it's
+not and the reason is because we are
+technically passing in data on the first
+paint the first load right this is
+essentially called pre-rendering on the
+server client components are also
+pre-rendered on the server with the data
+that's being passed in here okay and
+then when it comes to the client
+essentially it has holds which it will
+fill with all the data that it has
+that's pretty much okay so as you can
+see we are now rendering all of these
+components on the page so I'd like for
+you to go ahead and take a moment to
+just use your application and create
+four videos that teach your users how to
+use opal okay pause this video and take
+you don't need to take too much time
+just take like 2 minutes create a couple
+videos right or maybe a couple seconds
+just as a practice or if you want and
+you're genuinely serious about launching
+your SAS you can just create a couple
+videos videos here and just teach users
+how to use opal and then we can move on
+to the next stage as we all know the
+driving source for any SAS is
+revenue and as entrepreneurs we need to
+do everything in our path to increase
+conversions on our platform and today
+we're going to be using a blazing fast
+Cloud hosting platform that's going to
+help us accomplish
+this cloudways is a managed Cloud
+hosting platform for WordPress websites
+and applications and they make managing
+these Services a total breeze so how it
+works is cloudways is kind of like the
+person in between the servers on Google
+Amazon Digital ocean linode and vulture
+and they simplify the entire process
+from start to finish while also
+providing you with a ton of amazing
+features they set up everything for you
+within your dashboard so that you can
+control your project with just one
+single click all you have to do is click
+on ADD server in the dashboard select
+the type of application let's say
+WordPress set the project name and the
+details select the type of server you
+would like and if needed set the server
+size and you're done one of the standout
+features of cloudways is the cloudflare
+Enterprise CDN this Advanced content
+delivery network is specifically
+designed for Enterprise users delivering
+exceptional performance improvements
+compared to tradition additional CDN by
+leveraging a reserved Network the
+cloudflare Enterprise CDN ensures faster
+Global content delivery reduced latency
+quick loading times and substantial
+bandwidth cost savings they also offer
+247 live chat assistance by a growing
+team of highly trained experts you can
+also add premium support as an add-on
+and with this you and your team can
+directly call and speak to a senior
+support engineer at any time you can
+troubleshoot application Level issues
+including Plug-In or theme
+troubleshooting investigating any server
+errors or optimizing performance right
+from the dashboard you also get a free
+SSL installation with just a single
+click this SSL service ensures that your
+website is equipped with a trusted
+certificate fulfilling all https
+requirements without any additional
+costs in collaboration with their
+technology partner malare cloudways
+provides bot protection for your
+WordPress website this feature
+safeguards your site from malicious
+traffic in Bots Brute Force login
+attacks dos attacks and many more and
+here's a really cool feature as your
+WordPress website or application grows
+you need to expand on resources and
+cloudways enables seamless vertical
+scaling of your servers with just a
+single click cloudways also allows you
+to create staging environments or
+backups with their application and
+server cloning capabilities with just
+one click you can clone entire servers
+or make copies of individual sites
+completely with their files and the
+databases and also get a new staging URL
+this is great because you can reuse
+Logic for different WordPress sites and
+you don't have to write hundreds of
+lines of code so if you already have a
+WordPress site hosted on a different
+provider cloudways offers a free
+WordPress migrator plug-in and even
+better cloudways is completely free to
+get started today and when you're ready
+to get access to such amazing features
+you can use this code at checkout to get
+$20 worth of credits of free hosting
+awesome so go ahead and scroll to the
+description you're going to find my link
+and if you use my link you can
+essentially grab the $20 worth of free
+hosting credits okay so thank you so
+much cloudways for making this possible
+for the prodigies community and let's
+get started so as you all know you can
+use cloudways to host your WordPress
+website but I also want to show you
+something where you can essentially use
+cloudways and WordPress as the um as a
+headless Ems for our application so if
+you want to also you know bring in data
+from your cloudways uh dashboard you can
+do that so if you have an application in
+cloudways if you have a WordPress site
+you can use a plugin and also fetch that
+data and load it into opal as well so
+I'm going to show you how you can do
+that and the first thing we want to do
+is go ahead and log in so go ahead
+create a free account it's completely
+free to get started and you don't even
+have to put your credit card so I've
+already created an account so I'm going
+to go into that account make sure you'll
+log in and then we'll proceed from there
+so go ahead open up this nav bar and
+you're going to scroll down in here and
+click on my projects okay now go ahead
+and create a project inside this and go
+ahead and click on create project and
+once that's done it should take you into
+a page that looks like this so go ahead
+and click on the project itself and you
+see I already have the application but
+for you you're not going to see this of
+course so what you would want to do is
+create an application inside this so
+first go to my servers uh right here
+click on my servers and then you want to
+click on ADD server and from the
+drop-down we're going to select
+WordPress and you can give it a name I'm
+going to call it opal production like
+this and I'm just going to call this
+opal server and you can select the
+project directly from here okay so you
+don't even have to move it into that uh
+specific folder and that's it now you
+get to pick your server so I'm just
+going to leave it at digital ocean this
+is the server size so you can
+essentially scale depending on you know
+how much traffic you anticipate and then
+you can go ahead and click on launch now
+now this is doing a whole bunch of stuff
+on digital ocean so so we need to give
+it at least 7 minutes to pretty much set
+up everything so let's just give it the
+time it needs to set up the server and
+then we'll get started okay now my
+server is completed I'm going to go
+ahead and click on the server itself and
+it's going to take me into the uh the
+server dashboard and let's also verify
+that our application is created in here
+as well okay as you can see if you click
+on this icon it shows the application
+that is installed on the server next go
+ahead and open up a new tab and you want
+to type in headless CMS cloudways okay
+and go ahead and hit enter and it's
+going to take you to let me quickly find
+that okay right here so it says headless
+WordPress using react for a CMS web app
+so I'm going to click on that and it's
+going to take me to this blog post next
+you're going to scroll down here to step
+number two which is down here and you're
+going to click on this ZIP file okay
+we're going to need this plugin so go
+ahead and download this plugin okay so
+it took me to the GitHub page I thought
+it was going to instantly download
+something but I totally forgot it's
+going to take you into a repository you
+want to click on this green button and
+click on download zip and then just go
+ahead and click allow if you are on Mac
+and that should install our plug-in okay
+next you want to go back into your
+dashboard and you want to click on my
+applications and go ahead and click on
+the opal production app that we just
+created it's going to take you into
+another
+um dashboard essentially and now you
+want to scroll down here and you see we
+have the admin panel right this is going
+to have a URL and we need to essentially
+open this dashboard again so go ahead
+click on this dashboard and I'm not
+going to show you the other page but you
+just have to put a username and password
+which is your credentials and you should
+be good to go and if you don't know
+what's the username and password it is
+right here get your username and your
+password all right now I'm going to go
+ahead and log in and and not now and
+that's going to take you into our
+WordPress dashboard now go ahead and
+scroll down here where you see plugins
+you want to click on this and click on
+add new plugin and then we need to
+essentially upload the plugin that we
+just installed so go ahead and drag and
+drop this in here or you can just import
+this uh plugin and then we'll move on
+from there and just as a quick pointer
+guys you want to make sure the file that
+you're uploading is not a folder but it
+is a DOT zip file okay or it's not going
+to install it's going to say the link is
+invalid or something like that okay so
+go ahead and do that and you should see
+this page next I'm going to click on
+activate plugin like this and that
+should take you into this page all right
+now go ahead and click on plugins again
+and you want to click on add new plugin
+and you're going to look up custom post
+types okay custom posts type like this
+and you're going to find another plug-in
+in here go ahead and install this plugin
+as well and make sure that it's active
+awesome and I'm just going to go ahead
+and activate this plugin as well and
+then you want to click on add/edit post
+types and I'm going to click on the
+first field and I'm just going to call
+it test posts for now and same thing in
+here as well so test posts and for
+singular we're just going to call it
+test post next you want to scroll all
+the way down to these options and if you
+also want the author you can select that
+as well you can pretty much grab
+whatever data you want from these posts
+okay and let's go ahead and say add post
+type and now you're going to be able to
+find this this new test post type right
+here so go ahead and click on this right
+it's going to take you into a page like
+this and then you can click on the add
+new post and that's going to take you
+into the WordPress editor and for the
+content of this post I'm going to use
+chat gbt and with the help of the option
+and spacebar command on Mac you can
+actually directly open chat gbt but I
+think you need to install and probably
+upgrade your your Mac OS as well okay
+but if you don't have a Mac that's
+totally fine I'm just saying it's a cool
+thing that I found out right and
+essentially I have a um a a prompt that
+I'm just going to paste in here and it's
+just going to help us get all the data
+in markup so I'm going to say give me
+this in markup okay and I'm just going
+to hit enter and that's going to
+generate something for me all right I'm
+going to copy everything and I'm going
+to click right here and just paste it
+for now okay it doesn't really matter we
+just want some data to show up in the
+front end and I'm sure you can you can
+do a great job by making it look nice
+and all that kind of stuff all right so
+for now just paste all the data you get
+in here and let's move on to our
+application all right and one more thing
+really quick guys essentially once
+you're done with this um you want to
+click on publish post okay and let me
+make sure that it's showing the data
+correctly all right it looks like this
+is text a paragraph This is the title
+okay looks good so go ahead and click on
+publish it's going to give you something
+in here just go ahead and publish once
+more and now you can also click on this
+link and you can view your post okay
+awesome so now I'm going to click in
+here and it's going to take me back to
+our test posts and as you can see this
+one is now published and good to go now
+let's go back to our application and I
+think I can still use Thunder client to
+make this work let me see and let me
+just give it a shot and see what happens
+okay so essentially Thunder Kleine is
+just like Postman but this is something
+that I've just found recently and I
+think I already introduced it to you
+guys right but I'm not sure if I can
+make an API request to an external site
+I'm not sure if it only works inside the
+codebase let's just give it a shot okay
+so go ahead and create a new request
+like this and now now we're going to
+need to get this um the URL that we have
+to make the get request to or you can
+just get it from here actually so if you
+go into your WordPress dashboard you can
+click on this link just right click it
+and say copy link I think this should
+work as well so now I'm going to go in
+here and I'm going to paste this
+endpoint and I need to add some values
+to this as well so in here we're going
+to add
+wp-json
+WP and then I'm going to put put another
+slash and I need to add the title which
+is test posts right so test posts like
+this all right guys so the problem here
+was this one uh right here after WP we
+want to say V2 and say slash and then
+put test post and now if you go ahead
+and call the end points awesome we are
+getting a 200 response with all of the
+posts essentially and we can render them
+inside our homepage okay great job now
+here's what you're going to do you're
+going to go into your environment file
+and you're going to create a variable
+called
+cloudways poost and you're going to
+store that value which is that URL that
+we just made a get endpoint a get
+request to right we're going to store
+that URL inside this key that's it okay
+and now I'm going to go back to the
+homepage and let's also open up uh open
+up local host and for now I'm just going
+to hide all of our video cards so that
+we can see this clearly and down here
+we're going to need to now fetch all
+this data so I'm going to create another
+server action this one is called const
+posts and we're going to say await how
+to post and I'm going to open up my
+folder structure I'm going to go into
+workspaces and I'm going to scroll to
+the bottom and I'm going to do the
+following so export const how to post
+equal async and it's an async arrow
+function we're going to need axos to
+make this work so we're going to say
+await axios doget process. environment
+cloudways post as string okay the
+essentially the new environment variable
+that we just created and if everything
+looks good we're going to return the
+title and the content to the front end
+if not we'll just return a 400 um error
+okay so let's go back and quickly import
+the server action and we're going to
+render out a component called how to
+post so go ahead and open up your folder
+structure you want to go into Global
+components and you want to create a new
+folder in here
+called how- to post and inside that an
+index. TSX sorry this should be a file
+looks like I created a folder so index.
+TSX and I'm going to return a component
+like this and just render this out next
+I'm going to go back and quickly import
+the how to post component and now I can
+go back into this and pretty much render
+all of my data okay awesome you can see
+it right there so first thing is this is
+going to need the title and and the HTML
+body right so I'm going to so I'm going
+to get two props here called title and
+HTML and I'm going to go ahead and also
+destructure these from our props and now
+I'm going to need to render these
+elements out so I'm going to say div
+class name Flex Flex D column Gap Dy of
+10 LG column Das span D2 Mt of 10 okay
+and inside this we're going to return
+return H2 and that's going to have a
+class name of text- 5xl font D bold and
+we're going to need to render the title
+in here okay finally we're going to have
+a div and this div is going to have the
+following class name so I'm just going
+to go ahead and copy this so you can
+pause the screen essentially type okay
+so if it's greater than H2 then we're
+going to say text 3 XL and if not uh if
+it's if it's essentially greater than H2
+here we're going to say margin top of
+five we're going to also give it margin
+bottom of three and then uh for
+paragraph we're essentially giving it
+text space so we're essentially setting
+certain type of elements itself right
+it's called CSS normalize and that's
+pretty much where you set a specific tag
+or a element like div or paragraph tag
+and you reset the styling itself okay so
+if um this greater than symbol is
+essentially in CSS like how we do h and
+then we do something right that's pretty
+much it okay so we're just resetting the
+Styles and now in here we're going to
+say parse I'm going to invoke this and
+this parse is going to come from a
+package called HTML react parser okay
+it's a very small package so let's go
+ahead and install that so I'm going to
+quit the
+terminal okay and I'm going to say bun
+add HTML react parser and that's going
+to give us this package and now I can go
+ahead and in uh import our parser from
+here and all I have to do is parse our
+HTML data so I'm going to say parse HTML
+data like this and let's also say Bun
+Run Dev and let's refresh the browser
+and I'm just going to set a default
+value in here inside the parameter okay
+um that way if we don't have anything we
+don't have an error down here okay or
+you can also render this this one's fine
+as well I don't think this is a good
+practice anyway so yeah you can do
+something like this and now let's go
+back and we need to pass in are props
+I'm going to say title is post title and
+the content is the post content okay and
+that's pretty much it so if you have a
+WordPress websites and you want to make
+use and take advantage of the $20 worth
+of free hosting credits today you can
+use the link down below and cloudways
+also has a simple uh plugin that can
+essentially help you move your WordPress
+site and transfer directly into
+cloudways okay and it's very simple they
+have everything inside the dashboard so
+you don't have to you know go crazy
+crazy trying to move your site okay so
+yeah that's pretty much that just wanted
+to show you the power of cloudways
+because you can also bring your
+WordPress site and I use that also as a
+CMS for your application awesome let's
+proceed now all right and now for the
+next AI feature this is our AI agent
+which we're going to call AIA okay
+sounds like a cool name so I'm just
+going to call it AIA and this AIA
+feature is essentially a chatot for
+viewers who are watching an opal video
+they can ask questions and the AI agent
+will respond accordingly with context of
+the video that means it knows what's
+happening in the video okay super super
+cool feature imagine this right imagine
+if I took this entire tutorial this full
+course and I plugged it into this AI
+agent you would just have to ask it
+questions at any time you want and it
+would answer every single thing right it
+can probably also tell you where it
+found it from whatever you instruct to
+so this is a powerful feature especially
+for courses so I thought this would be a
+great feature to have inside our
+application and I want to show you how
+you can do it I mean the most important
+part is we're not going to spend a lot
+of time that means we can do this in
+just a couple minutes how cool is that
+if you guys remember we built something
+called Corina AI in the past and Corina
+AI took us about 3 months to build cuz
+we built every single thing from scratch
+and 3 months in a SAS is horrible you're
+not supposed to spend more than 2 weeks
+building an MVP okay a feature should
+not take a lot of time if it's your MVP
+okay so we have found a creative
+solution on how we can accomplish far
+more than Kina AI that does not take
+more than 15 to 20 minutes how awesome
+is that right your users get to
+experience what it feels like to use AI
+Automation and stuff like that and
+essentially you get to know if they find
+it valuable so you can focus more on you
+know building the full feature itself
+Standalone inside your app in the future
+if you need to okay so essentially how
+we can make this work is we're going to
+need to grab context from a video so if
+we have a video right here we need to
+figure out a way to connect this video
+into this AI agent okay now where do we
+plug in all of this video related data
+or where can it go it's going to be
+really hard to take each of these and
+plug it into the AI and then get data
+out of this instead we have access
+access to our transcript all we have to
+do is pass this transcript into a smart
+AI bot that can pretty much do every
+single thing for us and to accomplish
+this we're going to need help from a
+third party tool so that way we don't
+sit and waste 3 to four months building
+a AI chatbot right and we'd also
+probably want more cooler features right
+we don't just want only an AI that can
+respond you might want to build AI
+automations or you might want to build
+spe specific AI generated um maybe voice
+messages there's so many benefits of
+using a thirdparty tool and the tool
+that we'll be using today is called
+voice flow and voice flow is also the
+sponsor of this video so voice flow is
+essentially going to give us access to
+our AIA and voice flow allows you to
+build workflows and in this workflow you
+can use a automation like Builder where
+you can build different stages different
+steps as to what you want the AI agent
+to perform and it's essentially just
+going to follow that right it's it's
+pretty straightforward but it's super
+powerful because you can plug it into
+anything you want you can build AI
+agents to respond to your customer
+support or let's say if you if you're
+building an application for an insurance
+company you might need a couple of steps
+to file an insurance claim right you can
+use an AI chapot to handle all of this
+um step by step okay so voice flow is
+super cool so we will be using this tool
+to set up inside our application and at
+the moment they have a generous free
+tier which is amazing because we get
+access to 50 knowledge based requests
+per agent and 500 table rows that means
+we can upload a lot of videos Okay so
+let's go ahead and build a voice flow
+into our application all right so I just
+created an account using the link in the
+description and that is my link again so
+if you go ahead and click on that um
+it's going to going to take you directly
+into this page okay so it's going to
+tell me to essentially create a
+workspace and that's exactly what I'm
+going to do I'm going to create a new
+workspace in here and just call it web
+prodigies like this so you are getting
+some templates that you can reuse as you
+can see we have a retail purchase web
+chat super cool and the support chat bot
+this is already done for you right so
+you could literally leverage this and
+use it inside your application so first
+thing I'm going to do is I'm going to
+click on new agent and I'm just going to
+call this opal like this and go ahead
+and get started and it's saying you can
+import knowledge base about your company
+by just providing the website URL but
+we're going to go ahead and skip over
+this because we are using the knowledge
+base in a slightly different way okay so
+go ahead and skip this and that's pretty
+much it so now it's going to take you
+into this specific um into this specific
+project next go ahead and click on the
+workflows and you see they already have
+some templates in here but we're going
+to create a new workflow in here and
+guys you can see this you can create um
+a support ticket in case a customer
+reaches out to you or let's say if they
+had a new feature request this is really
+powerful right so you can do a bunch of
+stuff not just what we're trying to
+accomplish I just want you to understand
+that that there's so much more in voice
+flow so just take some time and research
+the tool just see how you can leverage
+it in your SAS because you're going to
+need a way to handle scenarios like this
+and you can't always be there to sit in
+type and text your customers right
+you're going to need to automate all of
+these tasks and the best way to do it is
+with AI go ahead and click on new
+workflow up top here and I'm going to
+say opal again in here and just go ahead
+and create this workflow and now it's
+going to send you into a page that looks
+like this so how this works is when the
+user asks a question the AI agent will
+essentially trigger this trigger
+function right here and this action will
+then fire all the other blocks that are
+attached in the sequence that's pretty
+much it so it's just like an automation
+Builder okay and now that we have access
+to the user's question we can process
+this data in the way we like so for
+example let's say we were trying to
+build a chatot that can handle
+everything a user would ever need to
+communicate with us for right so for
+example refund requests and we can
+probably categorize that into purchases
+and support right then we can have
+feedback on the software so feature
+requests and maybe support tickets for
+technical bugs right so when the user
+essentially sends this question through
+the AI agent we can then create a block
+in here for example something like AI uh
+response or logical you know responses
+as well and based on the logic which is
+if it is a support ticket or if it is
+you know customer care whatever that is
+we can fire up a a whole different
+sequence so you can see how powerful
+this can get right but for this specific
+scenario all we're doing is we need to
+First optimize the user's question right
+because they can pretty much ask
+anything they want right so we're going
+to optimize that and then we're going to
+search the knowledge base and if you
+don't know what a knowledge base is it
+is essentially just a table right think
+about it like a table and it stores all
+the data um that you feed it right and
+the cool part is you can store data
+based on a URL as well okay so once
+that's done it's essentially going to
+grab all of that data that it found and
+we can then create another block that's
+going to take the data and the question
+right and it's going to send it into AI
+using prompt engineering we're going to
+create a really nice prompt we're going
+to pass it into that Ai and the AI is
+essentially going to read all this data
+and generate a response that we can take
+and send over to our customer okay
+that's pretty much it and the other
+thing we need to keep in mind is we also
+want to remember the sequences that
+means we also want to remember the
+conversations that the AI uh Ai and the
+customer had in you know previous um you
+know engagements right so we also want
+to remember every single thing now if
+you were to build all of this this would
+really take a lot of time so this

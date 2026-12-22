@@ -1,0 +1,1186 @@
+ once and for
+all because it keeps throwing me back
+and forth between different different
+window windows and it's hard for me to
+show you guys right so first thing is
+I'm going to copy this and then I'll
+explain what we did in here it's very
+simple stuff okay so let me go ahead
+copy this and let me paste it in here so
+first thing is we set width height
+minimum height like this the Min width
+to 300 frame to false transparent to
+True always on top to true focusable to
+true and the icon is the same thing and
+the web preferences we're going to add
+def tools true context isolation true
+node integration false and preload we're
+going to set this to preload do uh MJS
+the same thing that it had before all
+right so the cool thing now is this
+window can be placed on top of any other
+window okay so it's going to be like a
+layover but you notice we still have
+this white border so turns out the frame
+is actually the one with the uh with the
+menu options right like cancel and
+Shrink
+right and even if I set the background
+color to anything it doesn't really
+matter doesn't change anything okay so
+that's something to keep in mind so how
+do we do this well we can go into
+CSS right here which is inside our
+source and you should find your
+index.css file inside here and we need
+to change the background color right
+here okay so I'm going to set this to
+transparent and that should pretty much
+um okay looks like it's not removing it
+give me one second okay it did remove it
+but the problem is you need to refresh
+right so I'm also going to add overflow
+hidden on top of this and now I'm going
+to go in here into my main file and just
+save and that should reboot into this
+now the other thing is you might want to
+make this light mode so um I mean it's
+up to you your pre uh personal
+preference because you know you want it
+to stand on top of um most I guess
+overlays right so you could technically
+put a border on top of this or you could
+change the background to White it's
+totally up to you um I'm going to go do
+some U modifications to this and I'll
+tell you how you can improve it all I
+did was I changed the I added a border
+and I did that inside the layout file so
+I went into layout right here and inside
+this I added border two border neutral
+of 700 okay so that's going to look like
+this now if you're wondering why is your
+not yours not mounting to the top of the
+screen well the reason is because we
+haven't done part yet okay I did it on
+my end just to test it out and uh if
+you're not seeing it it's because of
+that okay but first we just created this
+window um so I'm going to scroll down
+here and I'm also going to need to
+create the other windows as well okay so
+here I'm going to say Studio equal to
+new browser window we're going to invoke
+this and I'm going to pass in some of
+the styling okay and also I'm just going
+to quit my terminal for now because it's
+going to keep routing me back to that
+page and sending me back and forth but
+so here first I'm going to have some
+width height the min max same exact
+thing okay so let's go ahead and do that
+so width of 400 please pause and type
+with me okay height of 50 Min height of
+70 Max height of 400 Min width of 300
+Max width of 400 and for this as well
+we're going to say frame false
+transparent true always on top true
+focusable false as well and now for this
+we're going to need an icon path well
+I'm just going to use the same thing
+that I have above here and we have also
+have to add the web preferences right
+and it's pretty much the same so no
+integration the same thing as false true
+for this true for Dev tools and the path
+is going to be preload do uh MJS okay
+now for the next window uh this one is
+called the webcam right so let's go
+ahead and say floating webcam equal to
+new browser window let's invoke that and
+for this we're going to pass in the
+following style so I'm going to say
+width height Min height Max height Min
+height minwidth Max and Max width and
+frame I'm going to set these values and
+let me close this and after this I have
+to also put the same thing which is the
+uh frame um sorry transparent true
+always on top true focusable true and
+icon path uh like this now if you're
+wondering even though we're saying
+always on top true here why is it still
+not working well the reason like I
+mentioned before we have to uh we have
+to essentially let it know that even on
+the full screen we want it to be visible
+right right now we haven't done that so
+we'll go ahead and do that once we're
+done with this window okay and finally I
+have to add the web preferences I'm
+going to say same exact thing okay copy
+and paste this down here then after this
+now we're going to essentially tell all
+these windows to load on the main screen
+okay so for this first I'm going to do
+the um the window for the window itself
+this one right here w n right so I'm
+going to say window like this also I
+made some errors here guys let me make
+sure I use the right okay it's just not
+used somewhere that's why it's throwing
+that okay so first window. set visible
+on all workspaces we're going to set
+that to True visible on full screen and
+set that to true so now this will uh
+pretty much put that window on the main
+screen okay even on full screen and then
+down here for this we also have to add
+another setting which is set always on
+top so on top of everything this
+component window will always show okay
+then for Studio we're going to do the
+exact same thing so here I'm going to do
+studio. set visible on all workspaces
+true and say visible on full screen true
+and then down here set always on top top
+to True screen saver and one okay this
+is just syntax stuff don't worry if you
+don't understand I promise you this
+project is going to be so rewarding when
+everything works okay so now down here I
+honestly don't even know what's going on
+here but I think this is just once the
+window starts to load right but you
+don't really have to Bo don't have
+really have to care that's just I'm the
+reason why I'm sharing that with you is
+that you don't have to know every single
+thing okay they just have a boiler plate
+that runs under the hood now I also want
+to do the same thing for did finish load
+but for the studio okay because once
+that happens I want to essentially fire
+um some sort of an event okay so what
+I'm going to do in here or not really
+fire I essentially want to create the do
+the the same step for the other window
+um as well okay so studio. web contents
+um like this web contents going to
+invoke this and going to sorry it's do
+on so on did finish did finish load this
+specific event we're going to pass in
+the Callback function that's going to do
+the exact same thing that is done right
+here but for the studio uh version okay
+so studio. webc contents. send main
+process message new and you're going to
+pass in local string okay that's it then
+down here we have this if Vite Dev
+server URL um I think essentially let's
+see I think this comes from our
+environment variable right process. env.
+vubl okay um all right nice and that's
+by default it was already there right we
+did not touch anything and but what we
+have to do in here is we also have to
+load multiple different files okay so
+how do we do this so right now
+this window is loading this specific
+index.html but we're going to need a a
+separate HTML for the studio and for the
+floating webcam as well okay so what
+you're going to do is scroll down here
+into your file we're going to create
+another file in here we're going to call
+the studio. HTML okay it has to be in
+the root of your folder all right please
+don't make this mistake and then we're
+going to create another one we're going
+to call it webcam. HTML just like this
+okay okay so we have the studio file and
+this one so first let's go into the
+studio file and we have to essentially
+add like a boilerplate HTML boiler plate
+in here and I think we can do this with
+Doc five or uh I used to have a ah I
+forgot anyway we'll just type it out so
+first thing or let me see if I can do
+HTML H oh I used to I used to use a
+snippet to give that for me but anyway
+so I'm going toate create an HTML uh tag
+right here I'm going to say language is
+English and inside this HTML I'm going
+to pass in the head tag and in the head
+tag I'm going to say meta character set
+utf8 the link for essentially you know
+for the icon so link relation icon Type
+image SVG plus XML HF is v.svg and The
+Meta uh a meta tag in here that says
+name viewport and the content is going
+to be with equal div minus width and
+initial scale is going to be one uh 1.0
+okay and for the title you can uh set it
+as whatever you want right now since
+this is the studio I'm going to say
+Studio okay like this and then we need
+to have a body tag so in after after the
+head tag we're going to say body we're
+going to create the ID root because
+react is going to need this root element
+to pretty much render right and now we
+have to provide the script as to where
+it has to load Lo this file from and the
+file that's going to load all this react
+stuff from is Source SL uh Studio uncore
+main. TSX and of course we don't have
+that right we don't have that file but
+we're going to create that file
+eventually and inside that file we're
+going to have all of the react related
+stuff and by react related stuff what I
+essentially mean is we're going to have
+the the one for the studio okay so down
+here we're going to create another file
+so I'm going to say like this and this
+is inside my source right root of the
+source folder and I'm going to call this
+file Studio do uh Studio cor main. TSX
+okay the exact same way we said inside
+this HTML file okay not this one where
+is that HTML file okay it's right here
+okay Studio main. TSX perfect okay and
+all we're going to do in here first is
+I'm going to go back to the other main.
+TSX file which which is uh not this one
+the main. TSX right here and I'm going
+to copy everything from here and I'm
+going to go into my studio Main and
+paste it in here okay so paste that
+component and this app component is
+going to change soon so we're going to
+create another one in here and let's say
+like this uh create another file we're
+going to call this studio cora. TSX okay
+and now we're going to go into this
+component and instead of importing in
+this from the app. TSX we're going to
+import it from a different file okay so
+dot
+slash um okay do slash and I need to add
+the studio app. TSX okay um looks like
+I'm making an error here sorry guys I'm
+in the wrong file I have to go in here
+and then make the change inside this one
+so here I'm going to change this
+to/ studio app. TSX okay now of course
+nothing is being exported from here so
+we have to go ahead and Export that so
+I'm going to click on the app. TSX in
+here copy this component click on Studio
+app. TSX and paste it in here so it just
+solves that error for me okay nice
+that's it okay now inside this component
+we're going to have a studio tray
+component and the studio tray is going
+to render you know our pause the square
+button all that all that kind of stuff
+right remember I showed you the design
+that's pretty much it so what I'm going
+to do here is for now I'm I'm just going
+to remove this and I'm just going to
+have a an H1 tag H1 or H2 or H1 actually
+and inside this I'm just going to say
+Studio component okay and let's remove
+this let's remove all these so I don't
+have this error anymore and now I know
+this is the studio component and in here
+we're rendering the right component all
+right awesome now we also need to tell
+our Vite configuration file where to get
+this uh where to essentially get this
+file location so it can use that as an
+entry point okay so click on your
+invite. config file and I'm going to hit
+enter here and during build I'm going to
+tell it that you are going to get these
+entry points from these specific files
+okay so the empty out directory we're
+going to set that to false and we're
+also going to set manifest to true then
+the out distribution folder or output
+directory here is going to be for now I
+think I'm not sure if it's going to be
+dist electron or dist but I'm just going
+to put dist because I think when we
+build it's going to create another
+folder for us and then we have to get
+rollup options okay and if you don't
+know what rollup JS is you can take a
+look at it um and let me see if I can
+open it and give you some information on
+it as well so rollup essentially is a
+module bundler so very similar to
+something like web back and um you know
+other type of bundlers that we have
+rollup is essentially used inside
+electron so I'm going to go back and I'm
+going to use this in here and I'm going
+to invoke it uh sorry I'm going to pass
+in an object for it I'm going to say the
+input which is the files that you're
+going to you need to expect are going to
+come from here so the main file is going
+to be we're going to say resolve
+directory name right so this is uh how
+we get directory structure in nodejs
+right so you're going to say directory
+name like this with two underscores okay
+and we're going to say
+index.html and this resolve actually
+comes from node path so let's go ahead
+and import that so I'm going to go up
+top here okay so I've already imported
+path so I need to just get the resolve
+from this as well okay nice and after
+this we need the other Studio import as
+well input as well so we're going to say
+Studio like this nice and now we can go
+back to our main. typescript and let me
+search for this where is this exactly
+okay right here and inside this part we
+essentially have to let it know that you
+want to load the URL from that specific
+uh endpoint that we just created so I'm
+going to say
+studio. load URL okay you're going to
+invoke that and you're going to pass in
+HTTP
+do um local host or you might want to
+use the production links right so you
+can make that uh change before before
+you push but for now I'm just going to
+call it Local Host all right guys so I
+went into my environment file and I
+created another variable in here called
+Vite app URL and I set that equal to
+http
+dolal host.
+5173 okay and I'm going to go back here
+all right and in here I'm just going to
+grab this value okay so I'm going to say
+um oops I just made an error here let me
+go back and copy the right value here so
+I need this one and I'm going to go back
+and let me quickly replace this so in
+order to import a environment variable
+you have to say import meta Dov and then
+the value right so I'm going to paste
+that in here so import meta EnV and I'm
+going to pass in the other values that I
+need as well okay and now if you run the
+dev server you're going to see two
+things in here okay you're going to
+first notice a a window that looks like
+this and for some reason I'm able to
+kind of scale this and drag it up and
+down but this is going to be our tray
+and this is going to be our main window
+Okay the reason why it's showing up like
+this is because we just copy pasted some
+stuff right so I just wanted to show you
+what that looks like anyway so let's
+move on and I'm also going to quit the
+terminal so it doesn't keep sending me
+back to a different screen and in here
+after this part now that we have loaded
+the studio we also want to load the
+floating web Cam and for this first I'm
+going to do this in here and then I'll
+go create my environment file okay not
+environment I'll go create the HTML file
+so I'm going to say load
+URL and I'm going to pass in this value
+right but I made a small error here guys
+we have to first put the dynamic uh
+we're going to put the back tiex in here
+and we have to render the right path
+right so this is going to be dollar sign
+and we're going to put the curly bracket
+and then we're going to put / studio.
+HTML okay like this because it was
+rendering this one all right and then
+down here we also want to put the other
+one so I'm going to say dollar sign like
+this and after this I'm going to say
+webcam. HTML so I think that's why it
+was showing the other component inside
+the same Studio component as well let me
+try to see if I can and uh render this
+let me just see what happens okay so npm
+run Dev let's just give that a second
+all right awesome now I have the other
+Studio component uh but I'm not able to
+drag it or show it because it's on a
+different screen but you have to just
+trust me bro okay all right now I'm
+going to quit this and let's proceed
+from here another thing in here that we
+need to do is when um essentially if we
+don't have the dev server in production
+we have to have the rendered
+distribution folder which is essentially
+I think it's going to be one of these
+the distribution uh folders itself right
+the DD and from there they're getting
+index.html so we have to do the same
+thing for the other folders as well the
+other files as well so here I'm going to
+say studio. loadfile and then floating
+webcam. loadfile and I have to say path.
+jooin the same thing but here I have to
+change this to studio. HTML and this one
+is going to be webcam. HTML all all
+right now open up your folder structure
+and you want to scroll to the bottom and
+let's go ahead and first complete the
+webcam. HTML file so this is essentially
+pretty much the exact same thing as the
+studio. HTML so I'm going to copy
+everything in here I'm going to go down
+in here into this file paste it and now
+I just need to change the path so this
+has to get it from the webcam so we're
+going to create another module right
+called webcore cam _ Main main. TSX
+right and that's where we're going to
+get the main file for this um this HTML
+all right so here you're going to scroll
+up into your root directory inside
+source you're going to create another
+file you're going to call it web camore
+main. TSX and you're going to go into
+your studio main you're going to copy
+everything in here and paste it inside
+your webcam main okay then you're going
+to create another file in here called
+webcore camore
+app. TSX and you're going to click on
+this studio app. TSX and you're going to
+paste it inside the app in here the
+webcam app and we're going to rename
+this one and we're going to call this
+webcam app okay webcam component this is
+fine and now let's go back here and
+let's also update this so I want to
+change this to webcam app and that
+should solve this problem right here
+okay now we also have to do the Vite
+configuration so go into your Vite file
+and and we're going to set the webcam
+main right here and we're going to say
+it's the webcam. HTML so please roll up
+use this file that's what we're telling
+it right here okay awesome now let's go
+back and let's try to do npm runev and
+let's just give this a second all right
+awesome now I see two components I'm
+just not able to grab them and show you
+but I have essentially the webcam
+component and a studio comp component
+and this compon component as well all
+right you can go ahead and do it
+yourself and you can probably see from
+there too all right now we have this
+window all closed event right and if you
+remember we also fire this from our main
+file right from our main. typescript let
+me see if I can show you sorry guys it's
+not uh it's not window all closed I got
+the wrong event the event we're firing
+is called close app right and you can
+find this inside our file uh because
+we're we are fire ing it when the user
+clicks on the X icon on the app right so
+this is going to do something else this
+is behind the scenes um but we also need
+to create an IPC main listener okay so
+this comes from
+electron uh let me just make sure yep it
+comes from electron and I'm going to say
+dot on and I'm going to listen for close
+app okay and when this happens I'm going
+to pass in a call back that should get
+fired and all I wanted to do is I want
+to search and check if the platform is
+not equal to Darvin like this and down
+here I'm going to say app. quit going to
+quit everything and then I'm going to
+set window equal to null Studio equal to
+null as well and then the floating
+webcam equal to null as well and I'm
+going to copy this step guys right here
+and I'm going to replace exactly what I
+have in here with the same thing all
+right so that's essentially going to
+help us close the application in itself
+so I'll go ahead and test that out now
+to see how that's working so open up
+your folder and I'm going to go into my
+app. TSX I'm going to click on the
+controller layout and right here I just
+want to confirm that I have the
+onclose app callback okay you see
+window. IC render do send close app
+right so let's go ahead open up our
+terminal and say npm runev and let's
+give this a
+shot okay so I have this in here and if
+I close this okay so some something
+seems to be going wrong let me fix this
+real quick just give me a second all
+right so I might be wrong here and
+please correct me if I am wrong but I
+don't think you can quit anything on Mac
+so I was just reading this comment and
+it looks like except on Mac OS devices
+it's you can't really close the window
+so if you are on Windows you might be
+able to get this to work it would just
+quit the entire application but if
+you're on Mac devices you'll have to
+rightclick the app in your doc and
+you're going going to need to quit from
+there okay and I took a look at a bunch
+of stack Overflow you know threads as
+well they are pretty much saying the
+exact same thing and um another way to
+simulate it is you can hide it and I
+think that's how Mac actually does it it
+doesn't fully close the app itself it
+just minimizes the application okay so
+if you're wondering if you do have a Mac
+and you're wondering what the hell is
+going on that's that's exactly what's
+going on all right okay so now that we
+have the close app right here here let's
+move on after this right to the bottom
+right here and I'm also going to quit my
+terminal cuz I don't need it anymore so
+down here I'm going to say IPC main
+we're going to basically set up all the
+events that we need guys and the events
+that we need here is stuff like resize
+studio um hide plugins media storage all
+that kind of stuff okay so in here I'm
+going to say um IPC main. handle and
+we're going to handle for get resources
+or get sources okay so we're going to
+say handle get sources and we're going
+to pass in a call back function okay and
+we are also firing this inside our uh
+our Libs folder right remember when
+we're trying to invoke get sources right
+and this happens from one of the
+components and let me see if I can find
+that as well where is this component I
+think it is probably
+our not our
+widget get
+sources fetch
+media fetch media
+sources somewhere here guys we we're
+going to need to also fire that
+regardless um we're going to need this
+so we can essentially grab the data
+right let me just also take a look at my
+uols file why did it not show the uols
+file did it oh it did never mind so
+there you go you see when we're trying
+to get the media sources which we're
+doing again inside our use media hook
+right right here we're trying to invoke
+get media sources like this right that
+time we're going to need to also fire
+that event invoke that event and here we
+need to handle that event when it's
+being invoked okay so for get resources
+in here I'm going to say return and I'm
+going to say uh await or actually let me
+change this to an asyn component first
+and I'm going to say await desktop
+capture so desktop capture from electron
+doget sources we're going to invoke this
+and inside this we're going to pass in
+the thumbnail size and I'm going to say
+height is going to be 100 width is going
+to be 150 okay and now after this we
+also need to say fetch Windows icons
+we're going to set this to true and then
+for types we're going to set the windows
+and we also need screen okay like this
+so this is essentially going to uh help
+us handle getting resources of the
+device okay next we're going to need to
+do one more down here which is to get
+media sources and media sources are
+stuff like the microphone right or the
+studio the studio web components
+essentially so let's go ahead and grab
+that so I'm going to say IPC main IPC
+main like this andon we're going to
+invoke Doon and in here we're going to
+say media sources so media- sources
+and for this again we're going to need a
+callback function and this callback is
+going to give us access to the event and
+payload so I'm going to grab these from
+here and inside this I'm first going to
+print this out if um you know we need to
+debug or anything and down here I'm
+going to say
+studio. web
+contents.
+send and we're going to send profile Das
+received and we're going to pass in the
+payload load okay just like this awesome
+and please do not make any spelling
+errors in the in these events okay I
+cannot help you because it's going to be
+very difficult to debug this okay so let
+me just pass this in here all right nice
+the next one is another event called
+resize studio and it's like this IPC
+m.on resize studio and the call back
+we're going to essentially print the
+event we're going to say if payload do
+shrink studio. set size to 400 and 100
+and you can take a look at what this is
+so width and height and then if payload
+is not equal to shrink then we're going
+to say 400 into 50 okay then we're going
+to have another IPC event here called
+hide plugin and in here we're going to
+say
+window. web contents. send hide plugin
+okay that's pretty much it and uh we
+have the on ready at the bottom so when
+ready do then
+and we're essentially creating the
+window itself great job now if you try
+to run the application it's going to
+tell you that an error occurred inside
+the get resources and I think this is
+because we have to respond to this right
+so we have to give this application
+access to our devices now on Windows I
+don't think priority u i mean a lot of
+priori is given for security so you
+might be able to bypass this but I'm
+going to try my best to see if W if uh
+Mac is also going to help me ignore it
+and uh just give me one second okay so I
+just went into the settings and I gave
+access to my devices so cursor wanted
+access so I did this and the other thing
+is I think this is a new update okay you
+can only give it for one month at a time
+um so just go ahead and click yes for
+this as well and it's going to try to
+get access to that and that should be
+good so far I'm still seeing this weird
+error here let me see what what's going
+on okay so I think the reason why that
+was happening is because I need to open
+my browser uh version as well cuz I had
+to reset kind of like restart everything
+so let me go ahead and say okay so we
+have our regular application all right
+nice so open up the terminal and say bun
+runev and that's going to spin that up
+for me and I also have to make a request
+to this but I mean I don't really have
+to but let me go ahead and refresh my
+app here all right there we go and that
+solved our error great job all right
+guys now just to make sure I'm getting
+the resources I'm going to print the
+resources in the terminal and if you can
+see in here let's open our terminal if
+you scroll to the bottom you're going to
+see that we are printing each and every
+single screen okay so this looks like
+it's working so nice all right if you
+don't see this for some reason again
+guys just reach out in the Discord and
+the community will help you okay so now
+that we have this let's move on to kind
+of getting our resources set up and the
+components itself so click on app. TSX
+go into the button right in here and you
+can click on the media configuration
+component and then let's con let's
+pretty much complete the this exact
+component right here so I'm just going
+to quit the terminal or if it will allow
+me okay it just looks like there's an
+error okay I'll keep this for now if it
+bugs me too much I'm going to I'm going
+to close it uh but essentially down here
+we're going to say if is pending so like
+this is pending and is pending is going
+to come from one of the hooks actually
+right here so I'm going to say if is
+pending like this if this is true and
+we're going to return a div okay and
+looks like I made another error here so
+let me remove that remove this as well
+and inside this div we're going to give
+the following class name so I'm going to
+say fixed like this and Z 50 withd full
+top zero left zero right right zero
+bottom zero so it's essentially um
+stretched across rounded to XL height
+full uh BG black divided by 80 and then
+Flex justify Center and item Center and
+in here I'm going to create the spinner
+component okay or a loader component so
+let's bring that in nice and now after
+this down here once we get the devices
+we're going to render a div and inside
+this div I'm going to actually set the
+following class names so I'm going to
+say Flex Gap X of 5 justify Center and
+item Center and then I'm going to get
+the monitor icon which comes from Lucid
+react so go ahead and import that icon
+and you should see it like this okay and
+after the input uh after the monitor we
+want to render out a select component
+and for each display we want to map over
+them and return an option okay very
+simple stuff so let's go ahead and grab
+that as well so I'm going to say select
+like this and I'm going to return a uh
+I'm going to essentially use a register
+element in here right use a d structure
+and D structure our register which comes
+from use form I'm going to pass in the
+class name outline none cursor pointer
+padding xfi you guys can just pause and
+type this then for each of these I'm
+going to render an option that's it okay
+so you can see I can click on this and I
+can pretty much change to different type
+of settings okay screen one screen two
+whatever I want and this is the display
+essentially now after this down here
+we're going to find this div hit enter
+we're going to create another div and
+this div is for the audio so um it's for
+the microphone so I'm going to say Flex
+Gap xfi justify Center item Center and
+in here I'm going to get the headphones
+icon so let's go ahead and say
+headphones and I'm going to provide the
+following color just like this and after
+this again same thing we're going to
+render out a select element and we're
+going to show the uh different audio
+inputs okay so I'm going to say select
+I'm going to use uh use form and the
+register just use a spread operator and
+put it in here and then I'm going to
+pass in the class name and then I'm
+going to Loop over each of these options
+and so I'm going to say state. audio
+inputs. map and for each device I'm
+going to render this specific option
+okay and what is this selected so
+essentially which one is the default
+value right so which one are we going to
+select here so if we have the audio
+device and the audio device is um equal
+to the device. device ID then this is
+essentially going to be true right here
+okay so you guys can just copy this it's
+pretty much the same thing we're just
+rendering out some values and as you can
+see I have a bunch of audio inputs and
+right now if you're curious I'm using
+this microphone okay it's a really
+really nice microphone and right down
+here I'm going to add another div and
+this div is going to have the following
+class name so I'm going to say Flex Gap
+X just I mean pretty much the same thing
+and here I'm going to render a settings
+component okay so return a settings icon
+first like this let me see if there's a
+better settings icon I think there's
+only one type okay you can render
+whatever you want I think this one looks
+slightly better right maybe I don't know
+so I'm going to render this component
+and in here I'm going to return a select
+component okay with one different option
+so first we're going to say select then
+we're going to use the spread operator
+for to register this element then I'm
+going to provide the following class
+names and after this I'm going to create
+an option in here okay that shows 720p
+or 1080p and this is based on their plan
+guys okay so this is super super
+important right here this application is
+so powerful take a look at this we're
+showing you how you can essentially give
+users the ability to change you know
+their um the quality of the video based
+on their their tier so you can pretty
+much set as many you know filters as you
+want to give them access to cool
+features okay so in here we're saying uh
+pretty much the same thing the most
+important part is the value should be HD
+and value should be SD right here and
+also um selected okay so right here you
+want to render um sorry right here you
+want to disable this based on their plan
+okay so for example if this was set to
+True like this then if we try to hit
+this you see we can't select that item
+okay so that's pretty much it and that's
+it that's all for this component simple
+right now let's go back and let's uh see
+if we can create anything else left in
+here let me take a look all right
+nothing else left in here so let's go
+back to the other windows and let's
+complete those as well so go ahead and
+click on the studio app. TSX and then
+here we're going to remove this
+component and we're going to return a
+new component called Studio tray okay
+and go ahead and copy this you want to
+open up your folder structure and let's
+scroll into Global components I'm going
+to create another folder called Studio
+tray and in here an index. TSX and let's
+also return a component and rename this
+component as well okay so the first
+thing we're going to do in here is I'm
+going to well I don't really need any
+props so I'll just remove this for now
+okay because you're going to get a bunch
+of build typescript errors because of es
+Lin so go ahead and remove that and
+first thing is I need to get an initial
+time so I'm going to say initial time
+equal to new date okay and I'm going to
+render this initial time inside this
+component itself okay you'll pretty much
+see where it's going to where it's going
+to uh show up now I don't have a design
+for this so I'm not able to show you
+guys what it looks like but um just keep
+building with me and then eventually
+you'll see the design just kind of come
+in picture okay so I'm going to create a
+div in here and I'm going to set Flex
+Flex DC column justify end and I want to
+set
+gapy of five and height of screen okay
+and now let's go back to our studio tray
+component and let's import this
+component itself and now if you're
+running your terminal you should see
+that component show up okay and I also
+I'm going to add draggable um what was
+the class name that we had for that okay
+you don't have to do this um I'm doing
+it right here because I want to show you
+that the component exist it exists okay
+it looks awful but I promise you it does
+exist so um you can do this if you want
+as well and the main reason is because
+it shows up on a different monitor for
+me so that's why I have to kind of Bring
+It um bring it up like this okay I think
+I might have solved this problem I'm not
+entirely sure but we'll figure it out
+but as you can see I have the webcam
+component as well showing okay it's just
+not placed on top but eventually we'll
+get to all that stuff but that's it so
+now you see we have this component right
+here right um okay cool now let's go
+ahead and continue so inside this div
+component we're going to render out a
+video component okay and this is going
+to have the following so we're going to
+say autop playay like this and we're
+going to say ref is going to be a video
+element and this video element is going
+to come from a ref element so let's go
+ahead and say const video element equal
+use ref and let's import that and inside
+this this is going to be of type HTML
+video elements or null and for now I'm
+going to set this to null
+okay and inside this video I'm going to
+essentially have a class name so let's
+go ahead and also I'm going to change
+this to a closed component I'm going to
+say class name and I'm going to need CN
+for this and I'm going to set it to
+width of 6 / 12 border 2 self end and if
+we are previewing this component then
+we're essentially going to show hidden
+in here or we'll show the elements and
+now where does this preview come from so
+up here we're going to say const preview
+it's just a state okay preview and you
+uh set and this is going to be false by
+default and why is use State not being
+imported okay there we go and uh this is
+just going to be set to false all right
+so right now you can't see it but if I
+bring it up you can now see it okay now
+next thing is down here inside this uh
+after this video component not inside
+right here I'm going to hit enter and
+I'm going to create another div and this
+div is going to have the following
+Styles so we're going to say rounded
+full let me move this so you guys can
+see clearly so rounded full Flex justify
+around item Center height of two um with
+full order two and background of
+something like this and draggable okay
+so essentially if you see this this
+component can be you can you can pretty
+much move it whatever you want and this
+is going to be the video player okay
+hope that makes sense so right now I
+also see that there is some sort of a
+border radius and I think that border
+radius uh essentially comes from all of
+this let me move this actually um I made
+a small error here okay it's also looks
+like I can also increase the size of it
+so you might want to change that with a
+class and I think I do have something
+that can do that but for now I'm also
+going to remove dragable on this element
+which is this one and I'm going to make
+only this element dragable okay so yeah
+it looks like I can increase the height
+and width and that might just be some
+setting stuff but I'm not too bothered
+about it okay so inside this now I'm
+going to create another div and this div
+is going to have first we're going to
+dynamically render an onclick uh Handler
+okay so for this onclick Handler we're
+going to need some values so let's see
+if uh we can get that up here right now
+um so we'll call this on sources okay
+and we want set on sources like this
+equal to use State and this is going to
+have the following type so I'm going to
+copy this and paste it in here so please
+pause the screen and type along with me
+okay so we're going to say sources on
+sources and this is going to have um an
+object or undefined so it's going to be
+an object of screen ID audio preset and
+plan okay that's pretty much it so now
+down here inside this div I can
+dynamically render this based on that
+okay so for this you need to create this
+object like this and we're going to use
+a spread operator and you don't need
+react here I don't know why that came
+and in here we want to say on sources if
+this exists then we're going to return
+an object here called onclick okay this
+is how you can use the spread operator
+to conditionally render props on an
+element and this is of course going to
+need a callback function and in here
+we're going to need two functions okay
+so I'm going to go up top here uh not
+function sorry we're going to need two
+values so the first one is we're going
+to create a state called recording and
+and set recording and this is equal to
+use State and let's invoke that we're
+going to set that to false
+okay and this uh what just happened here
+why does this okay never mind so we're
+going to take this and we're going to
+put set recording and we're going to
+invoke it and we need to pass in true
+okay so this is essentially the button
+that's going to allow the user to start
+recording their U their screen okay and
+once this is done we also need to have a
+server action that can essentially help
+us um record uh not server action guys I
+keep saying server action but we also
+have to create a video transfer file
+right if you remember we have to turn on
+the recorder and do a bunch of stuff
+right so let's go ahead and do that so
+this one is called start recording so
+I'm going to say start recording like
+this and we're going to copy this and
+we're going to open up our folder
+structure we're going to go into Libs
+right in here we're going to create a
+recorder. typescript file and in here
+we're going to export const start
+recording okay and this is going to be
+an arrow function and this is going to
+takeen on sources which is going to be
+an object with screen set to a string
+okay and then audio which is set to a
+string as well and finally ID which is
+set to a string as well okay and then in
+here first we're going to to need to
+hide a plugin okay so in order to do
+this and the reason why we're doing this
+is we don't want some we don't want some
+windows to show up inside our recording
+right so let's go ahead open up our
+utils files and we're going to scroll
+down to the bottom we're going to say
+export
+const okay and this one is called hide a
+plug-in window and it's going to be a
+state like this and this is going to be
+State uh we're going to get a Boolean
+value in here
+and in this all we're going to do what
+seems to be the issue here okay it's
+never used and in here we're going to
+say window. IC renderer do
+send and we're going to
+fire the hide Das plugin okay and in
+here we're also going to pass in the
+state now if you take a look at this
+inside our main file we're also
+listening to this event and we are
+sending some events from here as well
+right so IPC on um this hide event
+plugin we're saying window. webc
+contents. send we're sending this exact
+data in here okay so let's go back now
+uh one more file okay and Insider on
+sources we're going to first invoke the
+hide plugin so we're going to say hide
+plug-in window we're going to invoke
+this and after this we need to create
+our transfer file name right so I'm
+going to say video transfer file name
+like this it and it's equal to backtick
+dollar sign and we're going to need uu
+ID so open up your terminal and just say
+npmi uu ID and that's going to install a
+package for us and this package is going
+to essentially help us create IDs okay
+so scroll up here and you can say import
+V4 as uu ID from uu ID and it also needs
+types I believe let me just take a look
+okay so I'm going to copy this and paste
+it in here and hit enter that's going to
+solve that problem for me and next I'm
+going to go ahead and create this value
+okay so in here first I also need to
+pass in true and for this
+value sorry guys um for this I can
+create const in here and then set this
+or what I'll do is I'll go up top to the
+all the way to the top and I'll say let
+video transfer file name be a string or
+undefined okay so I can create some
+types for this
+and in here first I'm going to say uu ID
+like this uu ID and I'm going to invoke
+this so it creates a dynamic uh ID on
+the Fly and after this I'm going to put
+a dash dollar sign curly bracket on
+sources
+doid and do
+slice and we're going to slice from 0
+to8 okay we're just creating a name for
+our file that's pretty much it okay so
+it doesn't really matter you can just
+use the ID itself I'm doing this because
+I want to have different formats or
+pretty much uh not different formats but
+I want to do this because I want to have
+a specific format for the name okay and
+this is going to be
+webm and down here I'm going to say
+media
+recorder uh media recorder okay let me
+go up top and create this variable sorry
+so go up here I'm going to say let's
+media
+recorder and this is going to be of type
+media recorder okay so now I can get
+type intelligence for this and now I can
+set this equal to a um not equal guys I
+can actually call this so I can say do
+start we're going to invoke it and
+inside this we can pass in
+1,000 okay awesome now let's go back I
+think I made an error here what seems to
+be the error is declared but its value
+was never used interesting okay it's
+because we're just setting it here right
+we're not actually using this value so
+that's probably why it was giving that
+error I mean that is why it's giving
+that error so let's go back and now
+import our start recording function and
+we need to also pass in on sources
+inside this okay cool now where are we
+getting the on sources so scroll up here
+and we're going to essentially listen to
+our IPC renderer and on the event called
+profile received we're then going to set
+our Resources with with the payload so
+let's go ahead and say window. IPC
+renderer Doon okay invoke this we're
+going to say profile Das received okay
+and in here we're going to invoke this
+and pass in sorry pass in a call back
+function which is going to give us the
+event and the payload
+sorry and in here we're going to say
+console.log event if we need to see and
+then I'm going to say um set on sources
+and I'm going to set this to the payload
+that's being passed in so we're getting
+all our sources from this event and if
+you don't know what this is you can
+literally take a look at uh where we're
+firing this event right and then you'll
+come to know but um yeah that's it so
+we're just passing this and getting the
+payload for the profile information and
+we're just setting the sources in here
+okay now let's go down and now that we
+have our
+sources um we also want to make sure we
+have the sources before we render this
+or we're going to have an error right so
+what we'll do guys is
+wrap this right and or let me do this
+instead so I'm going to say return if no
+on sources right if this is true we're
+going to do something if not we'll do
+something else so

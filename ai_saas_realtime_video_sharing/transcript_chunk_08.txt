@@ -1,0 +1,1179 @@
+ a
+paragraph tag like this and for the
+class name I'm going to give it this
+class this color and in here I'm going
+to say no videos in workspace okay so
+it's just going to show like this just
+to show something all right that's
+pretty much it now for the video card
+ele elent just for now what I'm going to
+do is I'm going to hide this I'm going
+to also make sure I put my work in
+progress flag um add videos logic okay
+and down here I'm going to render out
+the video card element which of course
+I'm going to create as well but now we
+can see what we're doing okay so open up
+your folder structure and you want to go
+into your videos folder under components
+I'm also going to create a
+video Dash oops video- card. TSX and I'm
+going to return a component and rename
+it and now this is going to need some
+props this is basically the video's um
+props but for now I'm just going to copy
+this guys please pause and type all
+right I don't want to waste too much
+time here so pause and just type it's
+just typescript stuff okay now after
+this um in here you can just keep it as
+props no problem um and first thing I
+want to do is I want to create this days
+ago or how many days ago was this
+uploaded and we can do that with the
+help of a date right that created at
+date so for now again I'm going to have
+another work in progress flag and say
+keep date later all right or wire update
+okay this is enough because we just want
+to work on the layouts so in here first
+I'm going to render out a loader
+component okay a loader component just
+like this and for for the state I'm just
+going to say
+false okay and now let's go back and
+quickly import our video card and now I
+can pretty much mess with this if I need
+to so let's refresh this real quick all
+right awesome and inside this loading um
+I'm going to show a div with the
+following class names so please pause
+and type it's overflow hidden cursor
+pointer uh background this color
+relative border one pixel border with
+this color Flex Flex column and round it
+Excel and the next one is another div in
+here but this div is going to have the
+following class names so I'm going to
+say absolute top of three um I'm going
+to say Z50 Flex Flex column Gap y of
+three okay now inside this first thing
+is we need to have the card menu right
+so card menu um let me see if I can
+recollect what is card menu okay so
+we're going to have a card menu option
+and I think it might I might make it
+this one but it's essentially just a
+modal that's going to to show us all of
+the available options right so there's
+going to be multiple options for that
+specific card and we can perform those
+actions inside that model that's pretty
+much what it is okay so in here first
+thing I'm going to do is say card menu
+okay and of course I got to create this
+now so I'm going to open up my folder
+structure I'm going to say menu. TSX or
+card menu video- card- menu and I'm
+going to import this new component and
+I'm just going to use this real quick
+next this one is going to need some
+props right so I'm going to get the
+video ID I'm going to need the workspace
+ID as well I'm going to need the current
+folder right and the folder name okay
+now these two are optional so we may not
+be uh it's not really needed but I'm
+just going to provide this as well and
+down here I'm going to destructure all
+these values nice and now the first
+thing is I'm going to remove this and
+render out a modal component so our
+modal right so our modal component from
+our folder and this is going to need the
+first class name so for the class name
+please pause and type and I'm going to
+need a description title so I'm just
+going to provide something for now um it
+doesn't matter what it is guys just
+provide something for now okay and the
+trigger is going to be an icon that
+looks like um looks like a move icon
+okay so I think I can show you as well
+so for trigger I'm going to bring in
+this move icon just like this and then
+give it size 20 fill with this color and
+the text name I'm going to set this
+color okay and now inside this we got to
+provide the component that this model
+should render so before this I'm also
+going to go back and import my card
+menu okay nice let's refresh the
+browser okay cool and now one more thing
+guys um I don't think we're going to be
+able to preview this yet because we have
+a bunch of styling stuff to set so if
+you don't know what's going on don't
+worry about it it's just a modal okay so
+nothing nothing too confusing so just
+follow through it's a very simple
+component nothing too confusing okay so
+first let's go back to our video
+component which is under our videos
+index. TSX and we have to provide the
+workspace ID and this is going to be the
+workspace ID next we need to use the
+spread operator and pass in everything
+we got from video which is let me see
+where that is okay so for now of course
+we don't have this so let me see if I
+can get some mock data okay so let me
+see if I can copy this and I'm going to
+chat and I'm going to say please give me
+mock data for one
+video here is the schema okay going to
+paste the schema and just give it a
+second and it's going to give me some
+amazing data all right now I can copy
+this and I can shrink this and up top
+here I'm just going to past this so now
+I can call this video um I don't want
+videos I just want one video I'm going
+to copy this video in here scroll to the
+bottom and I'm going just going to use
+the spread operator okay now going back
+into our video card in our card menu we
+also need to provide these props right
+so this one needs video ID the current
+workspace ID the folder and the folder
+name so I'm going to go back here and
+inside this all I'm going to do is
+provide those props okay so current
+folder name is props folder. name video
+ID is props ID same same thing okay and
+yeah that's it so current current folder
+is going to be the folder. ID probably
+should have changed this this name here
+this prop name but it's fine and then
+current workspace is props.for ID okay
+all right now let's go into this card
+component and let's just completely like
+finish this completely so here we're
+going to need a change video location
+component so I'm going to bring this in
+and this is going to need all of these
+props as well so I'm going to drill
+these in here I know it's really bad but
+essentially we're passing in the current
+folder the workspace the video ID and
+the current folder name so copy this
+name open up your folder structure and
+you're going to go into forms right here
+you're going to create one inside let me
+see give me one second so in here I'm
+going to create one called change video
+location it's going to have an index.
+TSX and of course we're going to need a
+schema. typescript right now inside the
+index. TSX file first thing is we're
+going to render out um a template in
+here and we're going to need those props
+right so the props here are video ID
+current folder the workspace and the
+folder name and now let's go ahead and
+also destructure all these values okay
+nice and now in here first thing is
+we're going to use another hook this is
+called the use move videos okay with the
+help of this we can get access to all of
+the folders um and pretty much it's
+going to help us with moving it um
+optimistically
+okay but for now I want to First solve
+this error here so I'm going to go back
+and not in my schema file inside my
+video card menu and I'm going to import
+this component so let's just give that a
+second let's go back in here and what is
+it saying properties null use context
+hello okay never mind okay so create the
+work in progress flag and I'm going to
+say wire up the use move folder okay cuz
+that's next but for now I'm going to
+first create our form element so we can
+see what we're building at least to some
+extent right so for form the class name
+is going to be Flex Flex D column it's
+going to be Gap Dy D5 and inside this
+we're going to actually we also need an
+onsubmit but okay we'll do that later so
+we're going to say div a class name is
+going to have border -1 pixel rounded
+DXL and padding of five okay and now
+inside this we're going to create our H2
+elements and this H2 is going to have a
+class name of text- XS margin bottom of
+five text of a specific color and I'm
+just going to set okay one of these and
+then inside this I'm going to say
+current all right now after this if we
+have a workspace we'll render out that
+workspace name okay so in here we're
+going to say workspace if this exists
+then we're going to create a paragraph
+tag um hello please give me a paragraph
+thank you and in here we're going to set
+text to the same color so let me remove
+this sucks man I should have fixed this
+guys really really sorry okay I'm really
+sorry don't be mad at me but this
+workspace is going to come from our API
+call by the way sorry not API call it's
+going to come from the current workspace
+um which is right here oh okay I thought
+we're going to get this from one of the
+hooks so what I'll do is down here I'm
+going to say const workspace equal to
+workspaces um where is this okay yeah I
+don't think we can get it from here
+exactly
+um yeah all right guys it's fine for now
+it's fine I'm just going to remove this
+remove this if condition okay we're just
+going to return a paragraph tag and in
+here we're just going to return
+something called workspace in here okay
+and next down here I'm going to just say
+this video has no folder for now because
+we're going to need to look and see if
+we found the right folder ID based on
+the current folder and and that's going
+to come in from a hook okay but this is
+all we need to just get started and then
+we're going to bring in the separator
+component in here and the separator
+component is going to have orientation
+set to orizontal and after this we're
+going to need a div with the following
+class name so this class name is going
+to be Flex Flex D column okay Gap D
+y-5 and padding of five okay um Also
+let's add border on this so border of
+one pixel and then we're going to have
+rounded Das XEL okay all right nice cool
+now inside this div we're going to need
+to create an H2 element in here as well
+and essentially what we're doing in here
+is we're showing where we can move this
+folder two all right and the two is
+going to have like right after the two
+we're going to have a select element
+where the user can select the right
+folder that's pretty much it so create
+the h tag in here say two and after this
+we need to create a label element okay
+so I'm going to import label from
+components UI label and I'm going to add
+the following class names on this label
+as well and inside this label I'm going
+to essentially say p workspace oops
+sorry I don't want to click on this
+workspace and after this we need to
+bring in our select elements so I'm
+going to say select element right like
+this and now we're going to need the
+register and all this kind of stuff
+right so for now I'm just going to
+remove this and we'll get to that in
+just a second but in here first thing is
+I want to Loop over a bunch of stuff and
+I want to show options but right now of
+course we don't have that so I'm just
+going to render an option and this
+option is essentially just going to have
+a value set to something like this okay
+and we're also going to need the uh the
+workspace name itself so I'll put that
+in here as well all right so quick one
+here's what I'm going to do so I'm going
+to go back into my video card file right
+here okay and what I'm going to do is
+first thing is I'm going to remove this
+overflow hidden or we don't even need to
+do that I'm just going to comment out
+everything in here right so comment this
+stuff and after that I'm going to place
+my change video location so at least we
+can see what's going on all right nice
+now I can go into this component and uh
+now I can pretty much continue and you
+can also see what's going on okay okay
+so now that we understand what the
+layout is going to look like we can go
+ahead and create that hook and we can
+pretty much get all the values that we
+need okay so we're going to say const
+and this is equal to use move videos
+okay and this Hook is going to be
+created inside our hooks folder so it's
+called use move videos so use move
+videos. typescript and we're going to
+export or actually we don't even need to
+do this we can we can probably create
+all right let me create a a better
+naming structure for this so in here I'm
+going to say use folders okay and inside
+this we can have whatever we want all
+right if you want that or if you think
+it's better to have uh individual um
+hooks that's fine as well and in here
+I'm going to say export const use move
+videos this is going to be an arrow
+function and this is going to need first
+the video ID which is going to be a
+string we need the current workspace
+which is going to be a string as well
+that's pretty much the ID okay so
+probably should rename that but because
+my premium um code Bas is already having
+this I don't want to create any errors
+here but inside this I want to first get
+some state from the Redux store right so
+essentially what we're doing here is
+remember I told you the reason why we
+want to use this is I want to show you
+how to use Redux as well and how it can
+also be used interchangeably with um you
+know the react query but the power react
+query is far more than what Redux can do
+but I'm just showing you how you can use
+Redux in your application that's pretty
+much it all right so nothing too complex
+here so first thing is we need the app
+selector that's how we can extract the
+workspace and the folder data then after
+that we're going to need to create some
+states like fetching the folder um you
+know fetching pretty much something to
+hold some sort of API States right uh
+API response States and then I also
+change this to say API response States
+or fetching States it sounds better the
+next thing is we're going to have a
+state for folders that we can store in
+here because in here is where we're
+going to determine which folder to move
+it under right and then next we're going
+to use our use mutation data and this
+Hook is going to pretty much help us uh
+create that optimistic change right and
+then after that we're also going to use
+hook
+forms so we're going to be using Zod
+forms not hook forms but pretty much
+same thing so the hook is actually
+called use Zod forms right so we're
+going to use this to essentially wire up
+our element so wire up our select
+element so use Zod form and after this
+we're going to need to fetch folders so
+this is where we'll use the fetching
+States so once we fetch folders we'll
+set the state do all that kind of stuff
+and we can use a use effect to
+essentially do this right so we'll say
+fetch folders with a use effect okay
+okay and then once this is done we're
+going to um grab we're going to
+essentially sorry we're going to listen
+to the workspace changes and then we're
+going to return like a cleanup function
+and then we're just going to return all
+of the data that is used for in our
+component right cuz we need the folders
+We need the workspaces we need um any
+sort of fetching State um form stuff all
+that kind of thing so that's pretty much
+what this is going to help us do so
+first thing is let's go ahead and wire
+up our Redux store so open up your
+folder structure you're going to scroll
+down here so just shrink everything
+actually go to source and down here
+you're going to create another folder
+called Redux and inside this we're going
+to create first the slices folder and
+then we're going to need our store so
+store. typescript and I want to make
+sure this is under Redux folder all
+right nice and after this we want to
+also create a provider. TSX okay so
+first thing is we're going to need Redux
+and Redux toolkit so open up your
+terminal we're going to quit the
+terminal and we're going to say bunad at
+Redux
+JS toolkit okay and let that install
+awesome and then we're going to need
+bunad
+react-redux okay now the first thing we
+need is our provider so inside our
+provider file we're going to say use
+client okay going to shrink this sidebar
+and first thing is export const Redux
+provider provide
+okay equal to an arrow function and this
+is going to give us access to children
+and these children are essentially going
+to be
+react. react node okay so let's grab
+that as well and inside here we're going
+to return the provider that comes from
+um react where is this okay it comes
+from react Redux so let me just manually
+install it first and then I can invoke
+it okay and our provider is going to
+first have a store and now we're going
+to pass in a store which we need to
+create and uh but in here first let me
+just render out the children components
+so how do you create a store let's go in
+here I'm not going to I'm not going this
+is not a like you know a Redux course or
+something but I'm just going to show you
+right a store is essentially think about
+it as one object to store all the data
+that's pretty much it and that data gets
+passed through the provider State into
+all your components okay if you want to
+use react context API or something else
+um Zeus sand whatever you want no
+problem I like Redux because we use this
+in production grade applications as well
+okay so first thing is this is going to
+be a use client component let me make
+sure my provider is used client as well
+all right awesome and first thing is I
+need to create a root reducer all our
+reducers are going to go inside this one
+object so const root reducer is equal to
+combine reducers oh it's not letting me
+import that okay well I'll just get it
+might as well do it right so we're going
+to get combined r reducers and configure
+store these are the two things that
+we're going to need so I'm just going to
+import that and I'm going to say combine
+reducers I'm going to invoke this and
+I'm going to pass in the reducers that
+we need okay but of course we don't have
+the reducers right now so we'll create
+them in just a second but the next thing
+we want to do in here is I'm going to
+create the store itself so export const
+store
+equal store equal configure store we're
+going to invoke this and our reducer is
+going to be our root reducer so reducer
+is going to be root reducer and we're
+going to need to pass in a middleware
+file okay and the the middleware that
+we're going to do in here is let me go
+ahead and also rename this okay
+middleware nice and this is going to
+actually give us access to something
+called get default middleware okay so
+we're going to get this and we're going
+to invoke it here and inside this we're
+going to pass in an object called
+serializable check and pass it to false
+all right now after this we want to
+export our root app State the dispatch
+function and our app selector so we can
+get access to all of this okay so first
+thing is export type so these are also
+types as well right um we will create
+the uh use app selector after these
+types so first one is root State equal
+to return type of type of store.get
+state right and then we need to export
+type app State uh sorry guys app
+dispatch and this is equal to type of
+store. dispatch okay so we can use these
+types whenever we need and now the app
+selector the use app selector is
+essentially going to have type
+definitions already added to it okay
+we're going to show you how to do that
+but this app selector is going to give
+us access to the Redux store data okay
+so export const use app selector and in
+here we're going to say type um used use
+selector hook and this is going to be
+root State why is it not giving it to me
+root State like this and this is equal
+to use selector okay use select okay
+thank God it gave it to me nice all
+right don't invoke it sorry about that
+do not invoke okay so we're just wiring
+this up with the new uh root state that
+we have so it knows the data that we get
+from this and we can basically get type
+intellisense for our Redux story now
+let's go go ahead and create reducers
+for our store okay so inside slices
+you're going to create two for now uh
+first one is folders right because we're
+working with folders. typescript and
+then also workspaces do typescript and
+inside the folders we're essentially
+going to do the following so the first
+thing is we need a type for the initial
+state of our folders so I'm just going
+to create a type here we're going to
+have the folders itself which is an
+array right and it's going to also
+extend and have count on top of that so
+folders is going to have count with
+videos and which is a number and the
+name of the folder the ID created at
+workspace ID as well and this is going
+to be an array right and then we have to
+create the initial State itself so
+initial state is going to be initial
+State props and this is equal to an
+object and in here we need to give it
+the values or it's going to scream at us
+right so we going to say this is going
+to be a folder then we need the folder
+slice so we're going to say const export
+const folders equal create slice we're
+going to invoke this and we're going to
+pass in the slice name so it's going to
+be folders okay and then next we need
+the initial state which is going to be
+our initial state that we just grabbed
+from above so we don't even need to do
+anything don't need to provide two just
+have to provide the key right next
+reducers and for now we only have one
+reducer which is folders now this naming
+convention is not the best but I just
+want to show you how things work right
+that's pretty much it so you can have
+different type of um different type of
+reducer names so for example get folders
+add folders delete folders all these
+kind of actions and this is how it's
+done in production grade code okay so in
+here first thing is we need State and
+then action which is payload action
+let's invoke that and we want to pass in
+our initial State props okay now
+and now what is this going to return
+well it's going to return everything
+that's inside action. payload okay and
+now down here so essentially it's like a
+way to get the folders that are inside
+okay inside our Redux store and now down
+here we need to export export sorry guys
+we need to export const the folders
+we're going to destructure this from
+folders. action why is this not showing
+okay first let's rename this to folders
+folders. actions okay so let's grab the
+folder action in here and down here
+we're going to also export defaults and
+we're going to export the folders.
+reducer okay nice now let's go and also
+create the workspace reducer or slice
+might as well do it and again we're
+going to need the initial State props
+which is workspaces it's an array we're
+going to have type name and ID personal
+or public right then we need to create
+the initial state so this is the initial
+state right here which is works spaces
+set to an empty array then we need the
+workspaces the slice itself so
+workspaces equal to create slice and the
+name is workspaces initial state is this
+one and the reducers is workspaces right
+here and this is going to give us
+everything that's inside action. payload
+okay so we're going to return all of
+that and down here we need to extract
+our actions so we can dispatch it from
+somewhere else and then we also need to
+get our reducer itself so now let's go
+back to our provider sorry not provider
+okay actually we also have to go back to
+our provider because we need to pass in
+our store right so let's pass in the
+store and then inside the store itself
+we need to bring in these two provide uh
+these two reducers that we just created
+so in here I'm going to say folder
+reducer okay it's not giving the type
+intellisense folder okay let me just
+manually install it okay so folder
+reducer like this from slices folders
+and then we also need the workspace
+reducers from slices workspace so let's
+grab that as well and also put the name
+in here folder reducer and workspace
+reducer
+done I know that was a lot of setup but
+the reason why this is done is well
+there is a Reason by why you know Redux
+has it's very opinionated right so the
+first thing is you get a lot of benefit
+when it's used in the production in
+production grade applications for
+example you can test you can debug you
+can use it to mock data you can do the
+same thing I mean part of it you can do
+it with react context API but with Redux
+it's better because you can combine um
+stuff like middleware you can use stuns
+you can do a bunch of cool stuff with
+Redux okay and my favorite part of Redux
+is Redux Dev tools because you can see
+each and every action what the state was
+before the action was performed and
+after you can also change the state in
+the you know in inside the dev tools so
+you can see what it does to the browser
+you can see what it does to your
+application and pretty much whatever you
+want right you can also Mock and fire
+actions using the dev tools okay now
+we're not going to do all of that in
+this video or we'll be here till the end
+of 2030 and I will grow old so I just
+want to give you a heads up as to why we
+have to do so much setup for Redux okay
+zand is much simple much simpler and if
+you like that you can go for it but you
+will probably never find a production
+grade project using zoan just because
+it's a little newer and I don't know why
+people don't like it I honestly love it
+right but I see most of my projects use
+Redux all right cool let's move on now
+all right so now that we have our Redux
+store set up let's go back to our hook
+which is the the Ed folders and I'm
+going to also first just change this
+name to use folders. typescript and
+inside this we can ascend entally
+initiate the process um all the
+processes that we just spoke about okay
+so first let's get our app state which
+is our app selector so const data equal
+to use app selector we're going to
+invoke this and now we're going to get a
+callback function that's going to give
+us access to the state and we're going
+to return state.the folder reducer so in
+here we're going to get the folders all
+right next we're going to do the same
+thing for workspaces so I'm going to go
+in here and I'm going to get the work
+workspaces reducer from this and next I
+need to create the fetching state so I'm
+going to say const is fetching and set
+is fetching and next I'm going to set
+this equal to use state I'm going to
+invoke this and I'm going to set false
+in here okay and now I need a a state to
+also hold my folders so I'm going to
+change this to folders uh actually not
+folders is folders okay is folders and
+set is folders as well okay
+and this is going to be the following
+data type so right here I'm going to
+open this in here first type a pipe and
+then inside this I'm going to say
+underscore count this is going to be an
+object with videos set to number okay
+and after this we're going to need to
+extend expand on this so I'm going to
+say and or maybe hm right let me I need
+to first put this inside a just syntax
+stuff so I I have to put this inside a
+bracket and then I'm going to need to
+also put a pipe before this because we
+have a state after that right undefined
+state so after this curly bracket I'm
+going to expand on this and I'm going to
+say ID is going to be set to a string
+name is going to be set to a string
+created at going to be created at is
+going to be set to a date and then
+workspace let me also remove all of this
+and then workspace id id
+or
+work space ID is going to be set to a
+string or null and then after this down
+here I'm going to set this to an array
+and I'm going to say or undefined okay
+now we're going to have errors here so
+I'm going to quickly solve these errors
+let's see what the error here is okay so
+I'm just going to ask AI to fix it for
+me all right please just apply this
+change all right thank you let's accept
+it all right let me also just quickly
+read um what do we have in here okay so
+we have count videos and this should be
+number and then we have and ID name
+created at V uh workspace ID string null
+this is an array of these folders or it
+can be undefined and we're just going to
+set undefined okay nice next I'm going
+to say const some data equal to use
+mutation data I'm going to invoke this
+and first I'm going to grab our mutation
+our mutate function function and the is
+pending okay and I'm also going to bring
+this down here under this comment and
+next I need to pass in my key right my
+query key so the key in here or the
+mutation key is going to be called
+change- video-
+location and next I'm going to pass in
+an arrow function which is going to give
+me access to the data so in here I'm
+going to get data and I'm going to
+extract the folder undor ID which is a
+string from this and I'm also going to
+need the workspace ID which is going to
+be a string as well all right and in
+here I'm going to call my move video
+location uh server action and inside
+that I'm going to pass in all this data
+so let's go into our actions folder and
+I'm going to look for workspace going to
+scroll to the bottom and I'm going to
+say const or export const move video
+location and this is going to need first
+the video ID workspace ID and the folder
+ID which are all strings okay so please
+pause and type and after this I'm going
+to have a tri catch Block in here and
+the first thing is we're going to go
+into the database and we're going to get
+that video okay and after we get it
+we're going to update the information so
+we can use the client. video. update
+method okay so you're going to say
+location equal to await and first don't
+forget to change this to an async
+function await client. video. update for
+this video ID we want to update the data
+and set its folder ID to the following
+or set it to null okay and for workspace
+ID we'll just keep it the same so I'm
+going to remove this and just keep it
+like this okay what seems to be the all
+right never mind so I can change it like
+this and then remove this okay and then
+after this we're going to say if
+everything was successful return to 100
+and say folder changed successfully if
+nothing happened some sort of error took
+place and also you want to move this or
+okay this is fine never mind sorry guys
+and after this if this was not
+successful just return a 404 and just
+show the error right and say workspace
+was not found or the folder was not
+found and then if a error happened on
+the server side we'll return 500 say
+oops something went wrong cool all right
+so let's go back and then let's import
+this move video location server action
+and also we need to return the server
+action right so in here I'm going to
+return the server action and I'm going
+to pass in all the values that it needs
+so first we need the video ID and next
+we need the
+data. workspace ID so right here we have
+workspace ID so let's pass that in and
+then data. folder ID okay so just pass
+these these into the server action next
+we're going to need use form to
+essentially set up this form in here so
+down inside this comment I'm going to
+say const equal to use Zod form and I'm
+going to invoke that why does it keep
+saving this file okay and then I'm going
+to get the errors on on submit I'm going
+to get register and reset or actually we
+don't need this I'm going to get
+onsubmit errors I need watch I also need
+register and I think this should be good
+to go so watch errors register and on
+form submit okay and now in here first I
+need to pass in the uh the server action
+sorry guys I need to pass in the schema
+so let's go ahead and create a schema
+inside this file so in here you're going
+to find um where do I have this change
+video location under components forms
+okay right in here under schema I'm
+going to say the following so I'm going
+to say z. object folder ID is a string
+which is optional and workspace ID is a
+string as well okay so I'm going to go
+back and I'm going to grab my schema
+move video schema okay nice and the next
+next parameter is the mutate function so
+let's pass it in as well so we want to
+say mutate nice and I'm going to remove
+this okay mutate and finally I need to
+pass in an object in here and you can
+also hover over this right and you can
+see what what essentially we need to
+pass in so schema mutation and any
+default values so the default values
+that I'm going to pass in is the folder
+ID and the workspace ID ID okay so let's
+pass it in there and that will
+automatically populate the form elements
+okay next thing we need right after this
+is fetching the folders and we need the
+use effect stuff right so down here I'm
+going to say const fetch folders equal
+to async Arrow function and I need the
+workspace which is going to be a string
+in here and inside this I'm going to set
+is fetching first to
+True okay and then I want to say const
+folders equal to await get workspace
+folders we're going to invoke this and
+pass in our workspace inside it which is
+essentially the workspace ID right and
+then we want to set the worksspace set
+is fetching back to false and then we
+also want to set is folders to those
+folders that we got so folder. data okay
+this one right here folders. data nice
+now after this we need to do the use
+effect right the use effect is is going
+to help us fetch these folders so I'm
+going to say use effect okay I'm going
+to pass it an empty dependency and upon
+Mount I'm going to fetch the folders and
+pass in the current
+workspace all right nice then I'm going
+to have another use effect and this use
+effect is essentially going to watch for
+the changes and every time a change
+occurred we want to also fetch the
+folders one more time right so here's
+all I'm going to do I'm going to say use
+effect let me just copy this use effect
+down below and in here I'm going to
+remove this and I need to pass in watch
+as a dependency cuz I'm using it so I'm
+going to say workspace equal
+watch okay I'm going to invoke this and
+this will take in an arrow function and
+in here I'm going to pass in async and
+first thing is if values uh sorry the
+value comes in from here right so if the
+value that changed has the workspace ID
+then we want to fetch the folders one
+more time and I'm going to pass in the
+value. workspace ID inside this okay
+awesome now also we need a cleanup here
+because this is a subscribe uh
+subscription so we're going to say
+return workspace do unsubscribe okay
+nice and now finally we have to return
+all of the stuff that we just created so
+please type with me um or actually I'm
+not going to type this it's going to
+take too long so I'm just going to
+return the on form submit errors
+register is pending the folders
+workspaces is fetching and is folders as
+well okay awesome now let's go back and
+first thing is I see use move videos
+screaming at me so I'm going to go into
+my videos video card and first I'm going
+to import this okay all right this is
+that's imported I'm going to import the
+use move videos as well which is inside
+the change video location now it says
+could not find react Redux context value
+well the reason is because we did not um
+wrap our entire application inside this
+Redux provider right so let's go into uh
+Source go into app and you want to go
+into layout and inside this component
+right here we're going to need to wrap
+this inside our Redux provider so down
+here I'm going to say Redux provider and
+I'm going to move our query provider
+inside that okay now we should have all
+the states awesome cool so let's go back
+and make sure we imported this okay nice
+and now first thing is it need needs the
+video ID so I'm going to pass in the
+video ID and it also needs the current
+workspace okay all right nice what seems
+to be the arrow here okay let's just put
+this exclamation at the end I think this
+should solve the problem all right nice
+and now in here what we're going to do
+is we're essentially going to
+destructure all of the values that we're
+returning back from this hook okay so
+we're going to get register we're going
+to get pending pretty much every single
+thing so just destructure everything
+which is on form submit folders
+workspace is fetching and is folders
+and down here now we're going to filter
+for the current folder okay I'm going to
+say folder equal folders. find where the
+this folder ID is equal to the current
+folder ID okay essentially we're just
+trying to get the information of the
+folder itself and the information of the
+workpace itself okay so I'm going to say
+workspace equal workspaces doind where
+f. ID equal to current workspace okay
+just like this nice and now we'll have
+access to those values so
+first thing down here is inside this
+current we have something here called
+workspace right just remove this okay
+just cut it out and we're going to say
+workspace if this exists then we're
+going to return this P tag okay and
+inside this P tag we're going to render
+the workspace do name and next to that
+we're going to say workspace just like
+this so let me go ahead and refresh the
+browser and just see what happens okay
+so nothing is being provided and the
+reason is because we're not passing any
+props into this component so I'm going
+to go back here and if I uncomment this
+let's see what
+happens okay it's because we haven't we
+haven't got all these values yet right
+so let's go ahead and pass these props
+into this component first so in here I'm
+just going to rename all of this using
+these props okay because they're already
+being passed in I believe let me see
+okay we have our dashboard workspace
+okay so inside here we have some video
+information that's being passed in but
+it's kind of hardcoded right now of
+course but this should technically do
+the job right so let's just go ahead and
+rename this to the following so what
+seems to be the error here okay I don't
+know what the error was current
+workspace is props workspace ID does it
+exist yes it does and it's saying the
+current hm let me go in here and take a
+look at the types all right sorry guys
+it was just a spelling error turns out
+this one is case sensitive right so I
+just had to change that real quick so
+hopefully you found it and you fixed it
+as well but that was the only mistake
+all right guys so it's getting a little
+challenging to use mock data because the
+first thing is the ID is not real right
+the folder ID the name and all these
+kind of things they just don't make
+sense because it's not real data right
+and everything is a dependent um and it
+has you know foreign keys and stuff like
+that so it's better for us to just use
+real data and it's sucks that I never
+thought about this in the beginning
+itself but essentially you can use
+Prisma studio and create entries
+directly in here as well so for example
+um first thing you want to do is say bun
+X Prisma studio and if you hit enter
+it's going to open up this Command right
+it's going to open up Local Host 5555
+all right and then you can open that in
+here and it's going to show you your
+entire table so you can essentially
+communicate with the database directly
+through this Pres Studio okay so we're
+going to click on videos in here and
+it's going to open up uh for you you're
+not going to have anything actually for
+me I have something because I just
+created a new entry but I'm going to
+show you what you need to do okay so
+click on ADD record and then first this
+is autogenerated so you can skip over
+that skip over everything just scroll to
+folder click on folder and then you can
+click on whatever folder you want I'm
+just using uh whatever folder you want
+I'm just using productes University and
+then for um for folder ID you can skip
+over it cuz it's it's just going to auto
+connect for user go ahead and click on
+user as well and then you should
+technically only have one user so you
+can click on this check it right and let
+me do it for this one as well okay nice
+and then in here for workspace I'm going
+to select another workspace right the
+only workspace I have and the ID will
+also automates and that's pretty much it
+and then the next thing is for the
+description or the title I'm going to
+change this to something else right so
+this is Untitled video for this one I'm
+just going to change it to Second video
+just to see what happens right and then
+you save the change that you just made
+okay looks like there's some error in
+here let me just refresh okay and okay
+so it looks like there is some problem
+let me quickly fix this okay so it
+looked like something was wrong with the
+date module not found hm interesting let
+me close this and disc Scar the change
+and let me do that once more okay so I'm
+going to go back into videos and just
+give me a second let me pause this and
+do it off off screen and then I'll show
+you okay okay so I'm not entirely sure
+why that's going on let me look at my
+Prisma schema to make sure that I can
+have multiple videos so okay we have
+media in here we have a workspace we
+have folders and we have multiple videos
+okay this looks fine and for a video the
+title does not have to be unique default
+is set to this okay cool and then what's
+the other problem here okay so I'm not
+sure why it's not creating it for me but
+I already created one entry so I'm just
+going to use this okay so you should be
+able to create one entry in here and you
+can now connect it pretty much fetch
+data directly from here okay so that's
+going to save us a ton of time um so let
+me go back real quick to our component
+and now I'm going to remove this so it
+causes errors in my application and then
+I can fix it where I need to so first
+thing is down here I'm going to remove
+this right and let's also remove the
+video itself and I'm going to push the
+video card into this map function and in
+here all I'm going to do first is up top
+just make sure the success status is the
+video status is not 200 and if so I'm
+going to return pf5 and return the same
+class name and down here if video is
+equal to 200 we're going to map over
+them and uh return a video card okay so
+let's go back to Local Host and let's
+refresh okay so we're going to say bun
+runev and let's refresh the browser okay
+and the other thing we need to provide
+in here is the key so I'm going to say
+video do ID and that's that should be
+good to go for key and for paragraph no
+videos in workspace okay this is good to
+go so we're already returning a video in
+here because a video does exist all
+right so now let's go back into the card
+and we can pretty much just sort of wire
+this up so it's not so messy right um so
+let's go ahead and do this so the first
+thing is I'm going to get a formula
+that's going to help me get the upload
+days ago right I don't know how else to
+call it but it's essentially math. floor
+and inside that we're going to pass in a
+new date. get time and for this we're
+going to subtract the created at date
+and time right and then we're going to
+divide it by 24 into 60 into 60 into
+1,000 and that's going to give us how
+many days ago it was uploaded okay then
+next down here for the state we're going
+to change this to state. processing so
+Props do processing and we're going to
+need some class names on this loader as
+well so I'll pass that in right now so
+it's going to say BG this color Flex
+justify Center item Center border 1
+pixel and Border 25 25 25 and Border
+Excel so if I refresh this it looks like
+something is happening here and that's
+probably because processing is set to
+True right because the default value of
+processing is um is false is true so
+that's why let me see if I can show all
+right there you go so it's set to true
+so I'm going to change it to false and
+save this change now if I go back to
+opal and if I refresh well I'm going to
+see this data here because I made a
+change and our cache data is not changed
+so let me just give that a second okay
+awesome and now it will render out the
+elements inside okay Okay cool so now we
+have this part so I'm going to remove
+this change video location cuz we no
+longer need it and I'm going to
+uncomment this and inside this component
+we're going to render out the same thing
+but we have a overflow hidden and this
+overflow hidden apparently is hiding
+this model but this is pretty much what
+the model looks like right and we're
+going to show all the values directly in
+here as well and we'll set that up just
+to make sure it's rendering correctly
+but that's pretty much it right we just
+have an element that shows just like
+this inside a modal okay so I'm going to
+bring back this overflow hidden and
+right after this I'm going to create a
+copy link component It's relatively
+simple but this is going to have two
+props I'm just going to pass it in for
+now and this is going to look like this
+so it's going to say BG hover background
+transparent height of five padding of
+zero okay and we also need to pass in
+the video ID so I'm going to say video
+ID like this and this is equal to props
+do ID okay and essentially when you
+click on this icon it's just going to
+save it to the clipboard okay so open up
+your folder structure and in here you
+can create um a link dot or copy link
+copy link. TSX file and I'm going to
+return a template and change this title
+and this is going to need first the
+video ID so I'm going to get the video
+ID and the class name as well and for
+this we can also have variance because
+essentially this is a button right so I
+can bring in variant
+so we have default destructive uh
+outline secondary ghost

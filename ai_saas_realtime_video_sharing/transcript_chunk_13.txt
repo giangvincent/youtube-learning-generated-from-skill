@@ -1,0 +1,1193 @@
+ this
+video to have the ability to monetize
+your
+code I I'm not here to teach web
+developers how to code don't get me
+wrong that is not my goal right my goal
+here is to give you SAS developers and
+SAS business owners the ability to
+finally quit your job because you can
+monetize your passion you can monetize
+your code you can monetize your SAS and
+it is the best business model to start
+today because next year is going to be
+the great Bloom of SAS and I'm making
+this prediction right now itself because
+there's a sudden Trend in AI tools and
+you guys know about this right ever
+since what
+2023 right 2022 we had this sudden Spike
+for assassin AI
+tools and the Champions that means the
+you know the clever people they jumped
+into it right away and started Ai sasses
+and software services and they made
+money right there's still a chance and
+that's why I'm doing because I want to
+give you all the tools completely for
+free I'm not charging a single dollar
+right all this code is done for you you
+have the code you have the knowledge we
+did the research we built the
+UI we got you know people to build the
+best designs for you and we did
+everything all you have to do is the
+other tiny portion that's left Market
+start today we have done every single
+thing you have no excuse if you say I
+don't know what to do we have done
+everything for you all you have to do
+now is get it get the application go
+live and make money okay that's
+literally it because I really want each
+and every single one of you guys to
+experience what it feels like to not
+have a 9-to-5 job okay everyone working
+in prodigies University and in web
+prodigies none of us have 9 to five
+jobs we build what we love we work on
+things that we love we wake up every
+single day and we love the things that
+we do and I want you to experience that
+as well I don't want a single Prodigy
+around the world to ever wake up on a
+Monday and wish it was a Friday never
+never again that's my goal okay so I've
+done everything completely for free all
+I'm asking is to give a subscribe okay
+if you believe this is enough value so
+that you can get even more free
+resources just like this and you want to
+give me the motivation especially after
+this torturous one day 24 hours where I
+had to find the stupid error and it
+turns out to be in my environment file
+if you want to just support me and
+support the channel and also get high
+quality products like this on your feed
+then all you have to do is just hit that
+subscribe button
+okay okay awesome so now that we have
+done
+this if we try to click on this it
+should 100% take us to the stripe
+checkout page let's go okay awesome all
+right I'm excited
+all right let's proceed now now that we
+have the checkout page set up we want to
+also make sure that when the user comes
+back to this page right through the
+success URL we want to First make sure
+that they are getting uh we are
+listening to this endpoint right because
+we don't have this endpoint set up so go
+ahead open up your terminal I'm sorry
+open up your folder structure and you
+want to create another folder inside the
+root folder so I'm just going to shrink
+everything so it's easier inside app
+you're going to want to create another
+folder right here and you're going to
+call it payment and inside that you're
+going to create a page. TSX and a
+loading. TSX okay it doesn't really
+matter but I'm going to also have a
+loading page in here and this is
+basically a spinner component okay so
+I'm just going to import spinner from
+our from our components and I'm just
+going to render out a div just render um
+you know height screen with full Flex
+justify Center item Center and this the
+spinner is going to be right in the the
+center of the page okay and inside this
+page. TSX I'm going to return a
+component in here and the first thing is
+we're going to get access to a bunch of
+search prams okay and these search prams
+sorry these search prams come from from
+uh stripe and if you don't know where
+that is let me show you right here you
+see we have the payment session ID and
+the other cancel ID and all that kind of
+stuff so essentially we want to
+destructure them from the search pams
+and we want to capture those those
+values in here okay so let's go ahead
+and get search params and let's also
+destructure the other two variables and
+the first thing we want to do is we want
+to check to make sure that we have this
+session ID so I'm going to say if
+session ID exists like this right then
+what what are we going to do here so
+first we're going to complete the user
+subscription and once we get a 200
+response we're going to redirect the
+user to the off call back page so that
+that way we can send the user into their
+workspace
+okay so what do we do first like I said
+let's go ahead and complete the
+subscription so I'm going to say con
+customer equal to let me also zoom in
+guys so you guys can see clearly okay
+customer equal to await complete I'm
+going to call this subscription and I'm
+going to pass in the session
+ID inside this now first thing is change
+this to an Asing component and then
+let's go ahead and create the server
+action so I'm just going to go into the
+user page like this and at the bottom
+I'm going to say export const uh
+complete subscription and this is going
+to be an eror function and this is going
+to need the session ID so session
+ID ID is going to be a string okay and
+inside this first I'm going to have a
+triat block and I need to first get the
+current user that is signed in so I'm
+going to say const user equal await
+current user and if there is if there is
+no user I'm going to return status of
+400 okay or 404 sorry and then after
+that change this to an async component
+now and then I'm going to say const
+session equal
+to await and now I need to create that
+stripe client so a good thing to do guys
+would be to actually create the stripe
+clients in a different file okay and
+then you can import it right here so
+that's another way to do it but for now
+I'm just going to make this simple I'm
+going to scroll up top to this file and
+I'm just going to put the stripe client
+up here okay and let's also import
+Stripe from stripe like this and now we
+can instantiate that stripe client all
+right so down here I'm going to say if
+I'm sorry const await stripe. checkout.
+sessions. retrieve this specific session
+which is this session ID
+and if it is a valid session right if it
+if everything is good then we're going
+to upgrade the user plans I'm going to
+say const customer equal to await
+client.
+user. update and I'm going to invoke it
+and say where the clerk
+ID where your clerk ID is like user. ID
+and the data that I want to update is
+your subscription status and in there I
+want to update specifically the f
+following
+data so I'm going to change I'm going to
+change the customer sorry I'm going to
+set the customer ID in here and I'm
+going to pass in the session. customer
+okay customer like this session.
+customer okay and this one has to be as
+string okay and next I have to also pass
+in the plan so I'm going to set plan to
+Pro
+Plan Pro hello give me Pro all right
+thank you all right now at the bottom
+here if everything is successful we we
+will just return 200 so I'm going to say
+if or inside this actually let me see
+where I can put this okay this is fine
+so if customer exist will return 200
+response that means everything is
+successful and if not then we'll return
+404 and down here just return a400 error
+okay awesome now let's go back and
+quickly import this uh the action that
+we just created and now we have to
+ensure that we have a 200 status so I'm
+going to say customer dot this customer.
+status what seems to be the issue
+here it's possibly
+undefined okay so we want to make sure
+this is
+returning the status number and
+undefined so let me go in here and make
+some changes guys just give me a second
+okay so all I did was move this from up
+top here down here okay now in here once
+we get customer status and it's 200 then
+I'm going to redirect the user using
+next navigation to a/ callback okay done
+now I have to make sure that if the user
+was trying to cancel right if something
+happened uh not the user trying to
+cancel but if the subscription session
+was actually cancelled in some way then
+I have to search in here and check for
+that param so if cancel is true then I
+want to do the following I want to
+return a div with a message that says
+something went wrong so I'm going to
+say return a div Flex Flex column
+justify Center item Center Height screen
+and width full an H4 tag and a paragraph
+tag that says something went wrong okay
+done so now we're pretty much set with
+the Ed subscription hook and let me go
+ahead and try to test this out just give
+me a second so I'm going to click on
+subscribe
+and it might take me to a different page
+and I might not be authenticated let's
+just see as long as it okay so it
+redirected us to this page oops I missed
+it okay never mind okay um but yeah
+that's it so now this user is no longer
+a free tier member right as you can see
+we lost access to that banner down here
+and we can also do other AI related
+features and whatnot great job guys all
+right guys now we we come to the fun
+stuff we will be building an electron
+application which is a desktop version
+of opal now it's not entirely the
+browser version in electron but it's a
+plugin that's going to help the user to
+record their screen and upload that into
+opal users can then go into their
+browser version access opal they can
+copy links and send them over okay so
+this is essential to do right now do not
+skip this part because if we don't have
+the video we're not going to be able to
+get transcripts and as a result we're
+not going to be able to use AI features
+and as a result we're not going to be
+able to finish the entire application in
+the right order we also have to set up
+AWS S3 buckets to store these videos so
+please watch this entire course in the
+right order okay so first thing is go
+ahead and create a folder I'm going to
+call this opal - web prodigies Das
+desktop app okay just like this and now
+you want to go into your cursor and make
+sure your opal web prodigies the main
+application your browser version is
+still running okay you're going to go
+and click on new window that's going to
+open up a brand new cursor window and
+I'm going to move it all the way right
+here and now I'm going to move my opal
+application the electron application
+that I just created inside this
+folder okay now open up your folder
+structure and I will be using npm for
+this because bun is not truly optimized
+so um I don't think it's a good idea to
+use it inside an electron application
+okay so go ahead and please type this
+command with me it's npm create electron
+Das Vite because we will be using Vite
+for for this application and then you
+want to say at latest then you want to
+put a space and click on the uh dot okay
+and then hit enter it's going to give
+you the first command is what project
+template do you want we are going to be
+using react okay please do not do
+vanilla um then you're not going to be
+able to follow with the course so click
+on react and it's going to give you a
+full native react application and this
+electron version is just used using
+react and it's combining it with
+standard uh electron stuff and it's
+connecting all of the files and building
+us an electron version of a desktop app
+that can work on any device okay now of
+course there's a you know a disclaimer I
+want to point out you will have to also
+make some changes per for every device
+right right now we we have only set this
+up for Windows we have optimized it for
+window Windows and Mac okay even with
+Mac I might have issues because you know
+Mac has now changed a lot of stuff they
+are prioritizing security so there's a
+lot of things that that we might you
+know come across and if we do we will
+figure out a solution okay because there
+is always a solution so now go ahead and
+say npmi which is going to install all
+of our dependencies and as you can see
+we have react and react on also included
+in this package so it's going to go go
+ahead and install everything and then
+you should see all the errors pretty
+much disappear okay so let me go ahead
+and refresh stuff and make sure
+everything is good to go now the first
+thing I'm going to do is inside my main.
+typescript file let me also zoom in a
+little bit more which is inside the
+electron folder you want to click on
+this and remove this line and then you
+also want to remove create require we
+don't need it for now okay next just to
+make sure that everything is good to go
+I'm going to type npm runev and hit
+enter awesome and if everything looks
+great you should see a native
+application that looks like this it's
+essentially just a counter application
+that uses react of course but if you
+don't see this for some reason just make
+sure you follow the right steps you can
+go back and do it one more time okay now
+electronjs does not come out of the box
+with Tailwind stuff installed so we have
+to go ahead and install Tailwind along
+with um any other components like shaty
+and UI or any other libraries that we
+need right so I'm going to go ahead and
+open up the browser and I'm going to
+search for shats Andi now click on
+installation click on VJs and you're
+going to find this Command right here
+you can copy this one we already did
+this so we don't need this we only need
+this part and I'm going to open up the
+terminal I'm going to quit my terminal
+right here I'm going to paste this
+command and hit enter next we have to
+create or in it Tailwind so it creates
+our files so in here I'm going to type
+the same command and hit enter and you
+should see a post CSS file and a
+Tailwind config file okay and this is
+going to use JS you can change it to
+typescript and you can change this one
+as well to typescript okay this entire
+project is configured using typescript
+but I don't know why this gave me
+JavaScript here but that should solve
+that problem now if you look into the
+installation you'll see the current
+version of Vite splits typ typescript
+configuration into three files two of
+which need to be edited the base URL the
+paths and properties to the compiler
+options uh and also the typescript
+configuration and this ts. app.config
+file as well okay so go into your
+tsconfig Json file which should be right
+in here and we have to essentially make
+these changes so I'm going to copy copy
+this and I'm going to go into my
+Tailwind sorry typescript configuration
+file and in here I'm going to add my new
+compiler options okay so I don't really
+have to do this instead I can go up here
+because I already have the compiler
+option right I just have to provide the
+base URL and the paths like this okay
+nice and that's pretty much it okay now
+let's go back here and see it also says
+we have to update the typescript config
+app.js so let me search for that real
+quick okay so I'm not able to find this
+file I think they probably removed it
+right I'm not sure if we even need it so
+if it's supposed to be there then you
+can update it at the moment I don't find
+this so I'm just going to skip over this
+and if any errors take place then I will
+come back to this okay so go ahead open
+up the terminal and you're going to type
+in the following command which is this
+one right here so I'm going to type this
+in and hit enter and now we can copy
+this right here and we have to add this
+to our file so Define config right here
+at the bottom you can hit enter right
+after this and you can put this inside
+actually not right here guys it's after
+this bracket okay you can put the
+resolve path right in here next let's go
+ahead and initialize chat cnii so I'm
+going to open up my terminal one once
+more and I'm going to say npx chat CN at
+latest in it and it's going to ask me
+I'm just has ask me some stuff I'm just
+going to hit yes for this and let's just
+give that a second okay it looks like no
+Tailwind CSS configuration was
+found and I think the reason is probably
+because it was looking for hm Tailwind
+let me just take a quick look at this
+all right so there was some error which
+was essentially telling me that it could
+not validate the Tailwind CSS which is
+really weird cuz it already generated
+the Tailwind config file so first thing
+did was I just changed this
+tojs I don't think it actually matters
+you can still keep these two at as
+typescript and the next thing I did was
+inside my TSC config.js I added the Pats
+and this is something that Shaden is
+giving me inside the documentation so
+make sure you add this in here next
+inside the TS node. Json you want to add
+the base URL like this and you want to
+also add the paths like this same thing
+okay next thing is inside the Vite
+config I added the resolve Alias and I
+passed in the at right here and I set
+the source as the um path to resolve to
+okay so make sure you type this out as
+well and once this is done I took a look
+into my index.css and for some reason it
+did not install any of the CSS related
+stuff in here so what I did was when I
+ran the command it said click on this
+Tailwind configuration to learn about
+how to wire up tailwind and I noticed
+the first thing is it said well do all
+of this and we already did this clearly
+it's telling me to to configure the
+templat I'm going to copy this right
+here and I'm going to go into my
+Tailwind config file I'm going to remove
+content and I'm going to replace it with
+exactly what I found okay then I'm going
+to add one more in here and it's it's
+it's called what is it called
+I think it's called
+dark dark mode
+or okay I don't think it's giving me
+that so it should be fine for
+now but let me take a look all right
+it's working so weird all right dark
+mode okay so go ahead and say dark mode
+and you want to pass it an array and
+pass in class inside it now if you click
+on this it's showing nothing is in here
+right so if you scroll down it says you
+have to copy these three
+utilities and you want to go into to the
+CSS you want to remove everything and
+you want to paste this in here then it
+tells you to run Dev but before that I
+want to also do npx shaten latest at
+latest and in it and if you hit enter
+it's going to give you this part saying
+it validated the Tailwind CSS file so
+now go ahead and click on neutral and
+New York and for yes for CSS variables
+and it's going to go ahead and do all
+the CSS stuff Tailwind CSS stuff okay
+nice
+now the next thing is I also want to
+install components in here so what I'm
+going to do is well you could either
+just install all the components or you
+could just do only the components you
+need and for this project it's a very
+small I mean very small project the only
+thing is we just need three Windows a
+recording screen access to you know
+stuff on the computer and that's pretty
+much it and we only need three
+components like the popover button and
+sonar so we should be good to go but I
+want to just get everything just for the
+sake of it so let's go ahead and do that
+first so I went into shat ceni and the
+same exact thing you want to copy this
+command and I'm going to open up my
+terminal I'm going to paste this but
+instead of button I'm going to remove
+this and just say add okay then you're
+going to ask me which component do you
+want I'm going to hit a and I'm going to
+pretty much install everything but
+before that guys I also want to make
+sure
+hm okay let's just do this and see if it
+installs it under the correct directory
+and hopefully it works and we'll get
+back once this is done okay awesome it
+went ahead and built a components folder
+and it also built a hooks folder with
+the hook that we need which is used
+toast so that looks great now let's go
+ahead and say Bun Run Dev and hit enter
+okay something looks wrong here sorry
+guys it's npm runev because we're not
+using hm H so something is wrong okay
+let me go ahead and fix this okay so
+nothing was wrong really it's just that
+we had the JS files for these and if you
+want to do that you also have to go
+ahead and configure your con your TS
+config file to essentially use the
+typescript configuration types okay so
+TS node so I don't have time for that so
+what I did is I just changed this to JS
+and now if I do npm run Dev that should
+spin up an application for us okay there
+we go guys great job the next thing you
+want to do is we are going to install
+clerk inside our application okay so for
+that we're going to need two environment
+variables so inside your env. example um
+I mean inside the GitHub repository you
+can find this you can copy it and paste
+it if not no problem all you have to do
+is you have to create your EnV file so
+I'm going to say EnV like this in the
+root and then also in get ignore we want
+to go in here and at the bottom we want
+to say EnV okay nice and the next thing
+is I went into GitHub and I created a
+new repository and I just copied this
+line by line right here because this by
+default does not come with the GitHub
+repository okay so I just copy this the
+get in it one line by line and just hit
+enter and that essentially uh install my
+GitHub repository into this
+and you will notice your EnV file will
+be pretty much grayed out like this okay
+this is exactly what you want I just did
+that right now so that way I know my get
+ignore is actually working okay so now
+I'm going to close this I don't really
+need this terminal so kill this terminal
+here okay and the next thing is I'm
+going to go into my example and I'm
+going to copy the URLs right in here and
+I'm going to paste it now I'm going to
+go into my other application which is
+our web application and I'm going to
+copy the clerk publishable key next
+let's go back into this and I'm going to
+paste that publishable key in here okay
+and this one when we need it we'll get
+to this right now we don't really need
+it so next we also need to install clerk
+so let's go ahead and do that now the
+next thing is because we're using VJs we
+have to install stuff with respect to
+the Vite version right so we have to go
+ahead and open up clerk documentation
+and I see a react quick starter guide in
+here and I see the command that I need
+so I'm just going to copy this command
+and in the terminal I'm going to open
+another one actually not sure if I have
+to quit this terminal it's very
+different from the traditional react
+application right so I'm going to go
+ahead and paste this in here and if I
+look at my okay in my package Json I see
+the clerk react okay and let's go ahead
+and run Bun Run Dev or npm run Dev and
+now I can restart and I should see a
+window popup okay nice so let me also
+make this a fulls screen window now
+first thing is I'm going to go into my
+index.css if you have the CSS file from
+GitHub you're good to go all you have to
+do is copy it from there and you can
+paste each and every class we're going
+to need these classes to essentially
+make each of our Windows draggable okay
+because they're all individual plugins
+right so you can create these classes by
+copying it from GitHub or you can pause
+and type the screen type from whatever's
+on the screen so first one is draggable
+and non-d draggable then for scroll bar
+I'm going to turn that off as well um
+sorry I'm going to change the width to
+five pixels and for Border radius on the
+scroll bar tracker I'm going to change
+it to 10 pixels and for the handle on
+the scroll bar it's called scroll bar
+thumb I'm going to set it to Gray and
+set the Border radius to 10 pixels okay
+nice now I'm going to go ahead and close
+this and let's let's go back into our
+app. TSX and sorry our main. TSX and
+let's continue from here so the first
+thing we want to do in our main file is
+we want to say const publishable key is
+equal to import met. env. Vite clerk
+publishable key next I'm going to say if
+there's nothing inside the publishable
+key then I'm going to throw an error and
+just say missing publishable key okay so
+so far so good because we have it so
+good to go next inside here this
+application is supposed to be wrapped
+inside our clerk provider so I'm going
+to grab our clerk provider and this
+clerk provider can be imported from
+clerk at clerk reacts and now the clerk
+provider is going to need the
+publishable key and the after signup URL
+so I'm going to say clerk provider like
+this okay and inside that I'm going to
+pass in my app and I'm going to pass the
+publishable key as well as the after
+signout URL okay and down here let me
+just make sure this looks good Yep this
+one looks good too and this is some
+stuff that we don't have to really care
+about it's just the IPC renderer
+essentially listening to events and
+stuff like that okay so you don't really
+have to bother about this now if you
+click into this app. TSX you're going to
+see this file right here right let's go
+ahead and remove everything from here
+and you can return a div and you can
+just say something in here like this and
+it should render inside your application
+okay nice now the next thing is we are
+going to need our react query uh react
+query and our client inside here as well
+so let's go ahead and grab that okay so
+I'm going to copy this Command right
+here and inside my terminal I'm just
+going to paste this and that should
+installed uh install react query for me
+and now that I have that installed I can
+import it from here say import query
+client and the query client provider and
+now I can do whatever I want in here
+okay so first thing go ahead and remove
+the state and since we don't need the
+state I'm also going to remove this
+import and now I need to First create a
+client right so I'm going to say const
+client equal to query client and then I
+also need to wrap our application inside
+this query provider so I'm going to say
+query client provider and inside this
+I'm going to pass in our new client so
+I'm going to say client equal to client
+just like this okay now in here we need
+to have um essentially our off button
+the widget and the layout for this app
+application but if we're using toasters
+we also need to import the toaster
+component so I'm going to grab that as
+well and the toaster component comes
+from soner so let me go ahead and
+install that so toaster just like this
+and I'm also going to render out toaster
+in here nice now I don't need these so
+I'm also going to remove this so it
+doesn't throw any errors and you
+shouldn't have any problems with your
+application as well so inside your
+folder structure right here you're going
+to create something called layouts okay
+and inside that you're going to create a
+control- layout. TSX now usually in a
+react application I like to name
+everything with capital letters now this
+is totally up to you you don't have to
+do it but I just like to do it because
+it makes more sense okay uh because
+these are components and they're not
+similar to routes so you can call this
+control layer. TSX like this and this is
+probably what you would see in a you
+know in a production environment as well
+now I'm going to going to go ahead and
+return a component right here and this
+is going to be called control layer
+because of the component name right here
+okay nice now this is going to need
+first the children and the class name
+prop so let's go ahead and grab that and
+let's destructure this from the props
+and now the first thing is we're going
+to create a state and this state is
+essentially going to check to see
+whether the IPC renderer wants to hide
+the Plugin or show the plugin and based
+on that we're going to set the is
+visible state to True okay so let's go
+ahead and create that state right here
+so is visible and is set visible and
+we're going to import UST State and this
+is going to be set to Fault by default
+now remember we had something called the
+IPC renderer right we're going to go
+ahead and call this method here call on
+hide plugin and we're going to pass in a
+callback function so it's kind of like I
+mean it's basically event emitor right
+think about it that way and I Al I'm
+also printing the event here so I can
+see what's going on and I have set is
+visible and I'm going to pass in the
+payload and the state okay nice so now
+once this is true down in here I'm going
+to render out a class name so I'm going
+to say class name and I also need the CN
+function so I'm going to say CN I'm
+going to import I'm going to invoke it
+and pass in anything that was passed as
+a prop for the class name and now if it
+is is visible then I'm going to set
+invisible to True okay so uh if is
+visible is true we'll render this if not
+we'll render in invisible right here
+okay nice and then after this we want to
+also pass in the default class names so
+I'm going to put a comma and I'm going
+to say the following class which is BG
+of this color Flex PX of One Flex column
+rounded 3XL overflow hidden and height
+screen and inside this let me see if I
+just return something okay it's not
+going to return and the reason is
+because I have to render out this
+component so let's go back one step and
+inside our app. TSX before the toaster
+we're going to render out our controlled
+layout okay so our controller our
+control layout is going to come from
+this folder so let's go ahead and
+install that and down here I'm going to
+go ahead and render out this component
+and the toaster can be outside that's
+totally fine okay and now inside this
+component we can render out the anything
+else that we want so now let's go back
+into our control
+layout okay so it looks like there's a
+problem with the Imports right because
+I'm getting this from a different file
+so I'm going to change this to
+controller layer or controller layout
+okay so there seems to be a problem with
+the spelling errors so layout
+like this and let's go back and I
+probably also want to change it right
+here this is why I hate typing guys I
+make so many spelling errors it's crazy
+but it's okay everybody makes problems
+everyone makes errors right so what's
+the
+issue let's see so this is a default
+export so we don't really need
+this okay nice and now this needs
+children and the props and we'll go
+ahead and pass that in so in here right
+now now we need to First create some
+components but let me make sure okay we
+still haven't completed our layout so
+let's go ahead and complete that first
+so inside this we're going to create
+another div okay and this is going to
+have the following class name Flex
+justify justify between items - Center
+and padding of five and then also we're
+going to make this element draggable
+okay so let me change this padding of
+five and I'm going to change this to
+dragable just like this and then I'm
+going to have our user button so I'm
+going to say span and inside that I'm
+going to change this to non- draggable
+and I'm going to import our user button
+component which comes from clerk okay
+nice now the next thing is I'm also
+going to have an x button right here so
+after this span we're going to show an x
+button like this and that's going to
+have a call back called onclose app and
+let's go ahead and create that one as
+well so inside your list Li folder
+you're going to find uh something called
+uols and inside the uols I'm just going
+to create this one in here okay so
+essentially anything that we need for
+our app we can put in here now just keep
+in mind guys this in no way is a
+production ready you know like structure
+or anything for our electron application
+I'm just getting it to work as fast as
+possible all right so you can go ahead
+and create all the folders whatever you
+want cuz I just showed you probably a
+10-hour course on how to do this and
+I've also created more than 100 plus
+hours of free courses that teach you how
+to create a good folder structure and
+you know maintain a production ready
+approach to your application use the
+same principles in here as well okay but
+for now I'm just going to go ahead and
+set it up this way because I want to do
+it as fast as possible so basically when
+the user clicks on the close app we're
+firing an IPC renderer called uh close
+app okay and then inside our main file
+when we start up our entire application
+we're going to set up the listener for
+this event and when this event is fired
+then we're going to essentially crash
+the window whatever we need to do okay
+quit the window sorry not crash okay
+that's probably what we need to do in
+there so just wanted to give you a heads
+up that events are going to be across
+different pages and if you don't
+understand well it's very simple if
+we're sending something from here we're
+probably receiving it from somewhere
+else and if you're receiving from
+somewhere else we're probably sending it
+from a different file so just keep that
+in mind as we develop okay that way
+you're not confused and you're not lost
+as to what's going on so now I'm going
+to import the on close click Handler and
+now this x button can act as a close uh
+a closing option for our application
+okay so I'm going to also import X from
+Lucid react and now I have that
+component all right awesome and after
+this div guys right here go ahead create
+another div and inside this we're going
+to say Flex -1 height of zero overflow
+of Auto and inside this another div okay
+and this one is going to have padding of
+five Flex with a full and now one more
+div inside this and this is going to
+have image so image tag and the source
+is going to be the opal logo and right
+now of course I don't have this so I'm
+going to go ahead and grab that so open
+up the old code base and search for the
+public folder and click on opal logo and
+just copy this file and you can paste it
+inside your public folder
+okay so yeah so now I can copy this
+directory and in here the path sorry I
+can just paste this in here I'm going to
+say slash
+logo.svg and that's pretty much it okay
+for all tag I don't really know if it
+matters but I mean sure so I'm just
+going to say app logo
+okay all right now after this I'm going
+to create a paragraph and I'm going to
+say opal and this is going to have a
+class name of text- white text- 2XL okay
+and that's it that's for the starting
+part of our application now as you can
+see we have this window like this with
+opal right here right also made a
+spelling error somewhere so Flex where
+did I make that spelling error let me
+search okay let me just change this to
+flex items Center and GAP X of two okay
+all right nicer so this is essentially
+going to be one part right so it's kind
+of like the login screen and if you
+close this it's going to fire that event
+and not sure if we can see this here
+probably can't right but essentially
+you'll be able to uh close the
+application so one more thing I want you
+to keep in mind is in our application
+we're going to have three different
+entry points okay because all of our
+apps are handled as separate react
+applications and this this is some
+custom configuration that we need to do
+because technically whenever you show an
+individual window it has to be an
+individual react application in itself
+okay so it's going to have its own index
+file its own app file all that kind of
+stuff so this window this window right
+here it's a it's essentially a layout
+for our controller right so we're going
+to have the type of you know the audio
+files or the um the audio you know
+devices the screens and all that kind of
+stuff inside this one okay and also the
+login screen so that's why we have this
+x button because this is the only
+component that you can close the entire
+application with Okay so let's go back
+in here now that we have this let me see
+what other errors we have okay we also
+have to render out the children elements
+so inside this you see this height of
+zero right let me do one thing let me
+remove this and I'm going to paste this
+after this okay and in here we're going
+to render out all the children elements
+so I'm going to say children like this
+nice now let's go back and inside this
+we now have to pass in our children
+elements and the first thing we're going
+to build is our o button sorry I kind of
+choked there it's our o button okay so
+go ahead and you're going to say off
+button like this and you want to open up
+your folder structure you want to go
+into your components you're going to
+create a folder in here let me close
+this um where is that okay components
+we're going to create a folder called
+o um or sorry
+Global okay and inside this I'm going to
+create another folder called o button
+okay and inside this an index. TSX and
+now in here I'm just going to return a
+component and change this to whatever I
+want now this does not have any props so
+you can pretty much remove this okay we
+don't need this there's a lot of
+squiggly lines so you could go into your
+typescript and change that if you'd like
+but all we need right in here is the
+sign out and the signin button so let's
+go ahead and grab those it comes from
+Clerk and first thing I'm going to say
+in here
+is signed out okay and I'm going to wrap
+this component all the components inside
+this so first we're going to create a
+div with flex Gap X3 height screen and
+we also to have justify Center item
+Center and inside this we're going to
+have the signin button and then the sign
+up button so sign in right here and this
+is going to need a button right here and
+it's called sign in okay and I'm just
+going to provide the following Styles
+please pause and type okay and then the
+and the but button right after this is
+the sign up button so I'm going to say
+sign up button passing a button again
+and say sign up in here okay cool so now
+let's go back and let's quickly import
+our off button and that should not have
+any errors okay nice and next thing is
+we're going to need to set up um the
+widget okay okay and our widget is is
+essentially our media sources and
+everything that we need in terms of this
+specific application right so as you can
+see sign in and the signup and opal got
+pushed to the bottom okay I just had to
+scroll down so opal is right here so go
+ahead and sign in okay it's taking us to
+Clerk and just give me a second okay so
+I try to access my account and it's just
+giving me some prompts so let me go
+ahead and try to to allow all right
+awesome and now I can see the clerk icon
+great job guys okay another quick fix I
+made in here is I went into the
+controller layout and I removed the
+height screen from here okay that way it
+doesn't always take the full height of
+the screen and it's just kind of in one
+single location okay feels easier okay
+next thing we're going to do is we're
+going to go into our app. TSX and in
+here we're going to need to create our
+widget components okay so go ahead and
+after this you're going to say widget
+like this and open up your folder
+structure you're going to go into Global
+components and I'm going to create a
+folder called widget and inside this an
+index. TSX file now let's go ahead and
+return the widget component itself this
+component does not need any props I'm
+going to remove all the props for this
+component and in here first thing is
+we're going to need to get the user
+state right we need all the user
+information
+so for this I'm going to create
+something uh sorry I'm going to invoke
+not create guys we already have a hook
+actually I thought I could create a hook
+but I don't think I need it so let me go
+ahead and say const user equal to use
+user okay and you can invoke that and
+now you're going to get access to the
+user and once you get access to the user
+itself you can scroll all the way down
+here and let's go ahead and return a div
+like this with the class name padding of
+five and after this down here I'm going
+to show a clerk loading component and
+this is going to have a div with the
+class name height of full and then I'm
+going to put flex justify center items
+Center okay nice and then inside this
+element I'm going to render a spinner
+component which I don't have right now
+so I'm going to go ahead and grab that
+component and you can pretty much
+um grab it from the GitHub or you can go
+in here and you can just pause the
+screen and type okay but I just suggest
+you just get the repository once you're
+going to be typing forever so I'm going
+to say loader like this and inside that
+I'm going to say spinner or index. TSX
+and maybe it makes sense to call that
+component loader right not spinner so
+loader like this and I'm going to quit
+this rename this to loader and I'm going
+to import it from our loader file nice
+so now that we have our spinner
+components after the loading I'm going
+to show the signed in signed in
+component and the signed in component
+comes from clerk as well so let me go
+ahead and grab that stuff so in here I'm
+going to say signed in
+okay or not sign in guys sorry signed in
+like this and we also need I think this
+is enough okay just signed in for an now
+and here I'm going to render out the
+signed in component but the signed in
+component actually needs the profile
+profile info so what I'm going to do is
+I'm going to grab some of the
+information um for the user profile and
+I'm going to need to create a state to
+actually hold that user right so let me
+go ahead and do that so up here I'm
+going to say const and I'm going to call
+this profile and set profile and this is
+going to be equal to use State and let's
+invoke that and this is going to have a
+default type okay so this type is going
+to be as follows so let me go ahead and
+copy this and save you some time so it's
+going to look like this right we have
+status the user and this is going to
+have the subscription plan Pro or free
+and the studio information which is all
+the settings right so the ID the screen
+the mic the preset everything that they
+need including the camera and the user
+ID and then we also have the user
+information in here which is the string
+email first name last name created at en
+clerk ID or this this one will be null
+or this entire data will also be null
+okay and by default I'm just going to
+set this to null right now okay now you
+can take this and put it into a
+different file um but I'm just going to
+keep it in here and the next thing we
+want to do is we need to have a use
+effect that can fetch this information
+right so I'm going to say use effect
+like this and in here I'm going to
+return an empty dependency or actually
+I'm going to pass in the user
+information from here right this is
+right here and I'm going to pass that in
+here and first thing I'm going to do is
+I'm going to say if the user exist and
+user. ID exist then I'm going to do the
+following so I'm going to say fetch user
+profile info like this and it's another
+um basically a request an API request
+that we need to make so we'll do this
+inside the U tools file but first thing
+is this is going to need the user. ID
+and then I'm going to say do then so
+once this is
+completed this is going to take a
+callback function uh and all I'm going
+to do is set the profile to the profile
+we get okay and all right so for now
+this should be good so let's go ahead
+and create this so go into your Libs
+folder and click on new tools and in
+here you're going to go ahead and say
+export const fetched user profile equal
+to an arrow function and this is going
+to be an async function that takes in
+the clerk ID which is going to be a
+string and in here I'm going to say
+const response equal await HTTP
+client okay and the htdp client is not
+showing up okay so weird so I'm going to
+say htdp client. get all right so let's
+do this instead guys so open up your
+terminal and we're going to say npmi
+axios okay and go ahead and hit
+enter and right here first thing is I'm
+going to say const HTTP client equal to
+axios and axios is going to get imported
+from axio so I'm going to import that
+right here and I'm going to say do
+create and I'm going to pass in some
+options so I'm going to set the base URL
+equal to import meta environment. vit
+host URL of course we don't have this
+right so we'll create that in just a
+second but for now I think we could just
+pass in the HM I think we could just
+pass in Local Host URL right so let me
+go ahead and do that okay so I said
+HTTP Local Host 3000 and let's go back
+now and where do we have that call okay
+we have the call done right here so in
+here I'm going to say the following so
+I'm going to say await acdp client doget
+we're going to invoke this and we're
+going to pass in the Au route so we can
+to say Au slash and this is going to be
+the back tick sorry and I'm going to say
+dollar sign clerk ID this one right here
+okay now if this is good also we have to
+pass in some headers sorry about that so
+after this go ahead pass in an object
+and I'm going to pass in the headers and
+I'm going to say contenttype
+application. Json and after this here
+I'm going to return this
+response.data just like this okay now
+the first thing to keep in mind is if we
+need to make requests between this
+application and the other one we have to
+create something called as a proxy okay
+so let's go ahead and set up that
+configuration so right right below this
+right here I'm going to say the
+following and I'm also going to quit my
+terminal so I don't get any errors and
+guys this is something that you can't
+see in real time right we can't because
+it's going to keep constant refreshing
+the entire application and it's going to
+keep navigating me to the app okay but
+this is just configuration stuff so for
+now we're

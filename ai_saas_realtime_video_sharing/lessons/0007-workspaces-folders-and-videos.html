@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspaces, Folders, and Videos</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="masthead">
+  <p class="kicker">Lesson 0007</p>
+  <h1>Workspaces, Folders, and Videos</h1>
+  <p class="lede">Implement the core content model: workspaces, folders, video records, and optimistic UI updates.</p>
+  <p class="meta"><span class="pill">CRUD</span><span class="pill">React Query</span><span class="pill">UX</span></p>
+</div>
+
+<section id="story">
+  <h2>Story / Concept</h2>
+  <p>The heart of Opal's dashboard is content organization. Users work inside a workspace, create folders, and manage videos. The transcript builds server actions and React Query hooks to load and mutate this data.</p>
+<p>Optimistic UI appears as a key UX pattern. When a user creates a folder, the UI can feel immediate while the server confirms the change. This makes the app feel fast and modern.</p>
+<p>The lesson also shows the difference between server state and local UI state. React Query handles cached server data; local state handles input fields, modals, and temporary interactions.</p>
+</section>
+
+<section id="concept">
+  <h2>Concept diagram</h2>
+  <figure class="illus" data-illus="concept">
+  <svg role="img" aria-label="Content workflow" viewBox="0 0 520 240">
+    <title>Content workflow</title>
+    <rect x="24" y="26" width="150" height="44" rx="10" fill="var(--accent)"/>
+    <text x="40" y="53" fill="#fff" font-size="15">Workspace</text>
+    <rect x="194" y="26" width="132" height="44" rx="10" fill="var(--gold)"/>
+    <text x="208" y="53" fill="#111" font-size="15">Folder</text>
+    <rect x="346" y="26" width="150" height="44" rx="10" fill="var(--accent)"/>
+    <text x="362" y="53" fill="#fff" font-size="15">Video</text>
+    <path d="M174 48h14" stroke="var(--ink)" stroke-width="2"/>
+    <polygon points="194,48 184,43 184,53" fill="var(--ink)"/>
+    <path d="M326 48h14" stroke="var(--ink)" stroke-width="2"/>
+    <polygon points="346,48 336,43 336,53" fill="var(--ink)"/>
+    <rect x="60" y="122" width="400" height="58" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="84" y="149" fill="var(--ink)" font-size="14">Server actions mutate data</text>
+    <text x="84" y="169" fill="var(--muted)" font-size="13">React Query refreshes or optimistically updates UI</text>
+  </svg>
+  <figcaption>Content features connect database records, server actions, and responsive UI.</figcaption>
+</figure>
+</section>
+
+<section id="quiz">
+  <h2>Check yourself</h2>
+  <p><strong>Q1.</strong> What is a workspace in Opal?</p>
+<span class="drill-gap" data-answer="A container that organizes a user&#x27;s folders and videos." data-explain="It is the main content boundary in the dashboard.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="1"></textarea>
+<p><strong>Q2.</strong> Why use optimistic UI?</p>
+<span class="drill-gap" data-answer="To make actions feel immediate while the server request completes." data-explain="It improves perceived performance.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="2"></textarea>
+<p><strong>Q3.</strong> What does React Query cache?</p>
+<span class="drill-gap" data-answer="Server-fetched data such as folders and videos." data-explain="Caching avoids unnecessary refetching and manages updates.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="3"></textarea>
+<p><strong>Q4.</strong> What is a mutation?</p>
+<span class="drill-gap" data-answer="An operation that changes data, like creating a folder." data-explain="Create/update/delete actions are mutations.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="4"></textarea>
+</section>
+
+<section id="vocab">
+  <h2>Vocabulary</h2>
+  <p><strong>server action</strong> — A server-side function used to perform data mutations or queries.</p>
+<span class="audio" data-say="server action">server action</span>
+<p><strong>optimistic UI</strong> — Updating the interface before the server confirms, then reconciling.</p>
+<span class="audio" data-say="optimistic UI">optimistic UI</span>
+<p><strong>mutation</strong> — A data-changing operation such as create, update, or delete.</p>
+<span class="audio" data-say="mutation">mutation</span>
+<p><strong>cache</strong> — Stored query results reused to make UI faster.</p>
+<span class="audio" data-say="cache">cache</span>
+  <figure class="illus" data-illus="vocab">
+  <svg role="img" aria-label="Key vocabulary map" viewBox="0 0 520 240">
+    <title>Key vocabulary map</title>
+    <rect x="10" y="20" width="500" height="170" rx="14" fill="var(--panel-2)" stroke="var(--rule)"/>
+    <text x="24" y="48" fill="var(--muted)" font-size="13">Workspaces, Folders, and Videos — key terms</text>
+    <rect x="30" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="40" y="102" fill="var(--ink)" font-size="13">server actio…</text><rect x="150" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="160" y="102" fill="var(--ink)" font-size="13">optimistic U…</text><rect x="270" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="280" y="102" fill="var(--ink)" font-size="13">mutation</text><rect x="390" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="400" y="102" fill="var(--ink)" font-size="13">cache</text>
+    <path d="M130 96h20M250 96h20M370 96h20" stroke="var(--gold)" stroke-width="2"/>
+  </svg>
+  <figcaption>The key terms you will use in this lesson.</figcaption>
+</figure>
+</section>
+
+<section id="grammar">
+  <h2>Rule / Pattern focus</h2>
+  <p><strong>Rule:</strong> Use server state for persisted data and local state for temporary UI.</p>
+  <p><strong>Why:</strong> Mixing these causes bugs. A folder name in the database is server state; an open modal is local state.</p>
+  <figure class="illus" data-illus="chart">
+  <svg role="img" aria-label="Feature actions" viewBox="0 0 520 240">
+    <title>Feature actions</title>
+    <line x1="40" y1="170" x2="490" y2="170" stroke="var(--rule)" stroke-width="2"/>
+    <rect x="60" y="74" width="70" height="96" rx="6" fill="var(--accent)"/>
+    <text x="68" y="66" fill="var(--ink)" font-size="13">4</text>
+    <text x="60" y="196" fill="var(--muted)" font-size="12">Create</text>
+    <rect x="160" y="50" width="70" height="120" rx="6" fill="var(--gold)"/>
+    <text x="168" y="42" fill="var(--ink)" font-size="13">5</text>
+    <text x="160" y="196" fill="var(--muted)" font-size="12">List</text>
+    <rect x="260" y="98" width="70" height="72" rx="6" fill="var(--accent)"/>
+    <text x="268" y="90" fill="var(--ink)" font-size="13">3</text>
+    <text x="260" y="196" fill="var(--muted)" font-size="12">Rename</text>
+    <rect x="360" y="98" width="70" height="72" rx="6" fill="var(--gold)"/>
+    <text x="368" y="90" fill="var(--ink)" font-size="13">3</text>
+    <text x="360" y="196" fill="var(--muted)" font-size="12">Move</text>
+  </svg>
+  <figcaption>CRUD actions need both backend correctness and good UI feedback.</figcaption>
+</figure>
+</section>
+
+<section id="speak">
+  <h2>Speaking tasks</h2>
+  <div class="sprechen-item" data-say="Optimistic UI makes folder creation feel instant for the user.">
+  <p class="sprechen-target">Read this aloud: Optimistic UI makes folder creation feel instant for the user.</p>
+  <button class="speak-btn">Read aloud</button>
+</div>
+<div class="sprechen-item" data-say="React Query should manage cached workspace and folder data.">
+  <p class="sprechen-target">Read this aloud: React Query should manage cached workspace and folder data.</p>
+  <button class="speak-btn">Read aloud</button>
+</div>
+  <figure class="illus" data-illus="sound">
+  <svg role="img" aria-label="Pronunciation focus" viewBox="0 0 520 240">
+    <title>Pronunciation focus</title>
+    <path d="M50 170 Q90 60 130 170" fill="none" stroke="var(--accent)" stroke-width="4"/>
+    <path d="M70 170 Q90 100 110 170" fill="none" stroke="var(--gold)" stroke-width="3"/>
+    <text x="55" y="198" fill="var(--ink)" font-size="13">Optimistic UI makes folder…</text>
+    <path d="M290 170 Q330 60 370 170" fill="none" stroke="var(--accent)" stroke-width="4"/>
+    <path d="M310 170 Q330 100 350 170" fill="none" stroke="var(--gold)" stroke-width="3"/>
+    <text x="285" y="198" fill="var(--ink)" font-size="13">React Query should manage …</text>
+    <text x="40" y="40" fill="var(--muted)" font-size="13">Stress the key technical words clearly.</text>
+  </svg>
+  <figcaption>Say the key sentences aloud and stress the technical terms.</figcaption>
+</figure>
+</section>
+
+<section id="writing">
+  <h2>Writing task</h2>
+  <p>Explain how Opal creates and displays folders. Mention server actions, React Query, cache/mutation, and optimistic UI.</p>
+  <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+</section>
+
+<div id="practice-actions" class="no-print">
+  <button id="btn-check" class="action-btn">Check answers</button>
+  <button id="btn-create" class="action-btn action-btn--gold" hidden>Create next lesson</button>
+  <span id="practice-status"></span>
+</div>
+<div id="correction-extra"></div>
+
+<footer>Lesson 0007 — Workspaces, Folders, and Videos</footer>
+<script src="../assets/speak.js"></script>
+<script src="../assets/drill.js"></script>
+<script src="../assets/sprechen.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,701 @@
+ makes
+it really simple for us to create a
+chatbot like experience um in our
+application okay so go ahead and drag
+and drop or you can also click on these
+blocks right here and the first thing
+that we're going to need is something
+called the set AI okay so I'm going to
+go ahead and drag and drop this right
+here and the first thing I'm going to do
+is I'm just going to give this a label
+so I'm just going to call this optimize
+and we can also give the same label in
+here so I'm going to say optimize
+question for the knowledge base right
+awesome and then make sure you click on
+data source AI model and for the prompt
+I already have a prompt in here this
+came from their templates so I'm going
+to go ahead and copy this and paste it
+in here and guys I'll put this prompt
+inside the Discord channel so if you
+join the Discord you'll just pretty much
+have it in there right when you join
+okay it'll be probably inside the
+support chats or in the general chat or
+just ask the prodigies community and
+they'll help you out okay so I'm going
+to go ahead and pass in the generated
+question um I'm sorry the prompt right
+in here and then we can apply this
+prompt to a specific variable so I'm
+going to call this the optimized
+question so essentially it's going to
+store that response inside this variable
+okay really really cool stuff and you
+can also create multiple prompts in here
+so you see we just created one right
+here right I'm going to create another
+one like this and it's going to show up
+at the bottom and now I can pass a
+different prompt into this and I can
+assign it a different variable so I'm
+going to call um I'm going to click on
+this and I'm going to paste a prompt
+that I got from their template as well
+and it's essentially I'll also read what
+it does but it's just prompts that
+essentially help the the chat Bots okay
+and we're going to apply this to a
+specific variable called language.
+language Json okay so please follow
+along with me that way you understand
+how to build these workflows and once
+this is done you can click on preview
+and you can give it you know some values
+in here if you'd like and I mean I'm
+just going to skip over this for now and
+just click outside here and that should
+still save that for us okay awesome now
+go ahead and also connect these blocks
+by dragging and connecting these cables
+together and the next thing we're going
+to need to do is search the knowledge
+base so let's go ahead drag and drop and
+I'm going to search for knowledge base
+which is under Dev so KB search okay
+awesome and now go ahead and rename this
+I'm going to say search knowledge base
+and I'm going to create this question in
+here okay now this question is
+essentially the optimized question that
+we got from the first step so I'm going
+to say optimized question like this so
+you see how we're also passing variables
+between different blocks right super
+cool stuff and now we want to save the
+chunks itself which we're getting from
+the knowledge base inside a variable so
+I'm going to use the chunks variable and
+store that in here as well and now what
+if we could not find any path or we
+could not find find any data right you
+can turn this on and now you can provide
+an pretty much like an an an else
+statement right so it's like a no block
+so in here I'm just going to say respond
+if no info found okay and now you can
+click on this block and you can
+essentially tell it what to do but I'm
+just I'm not going to do it right now
+because I I just wanted to show you that
+you can also do that in there okay so
+let's go ahead and now click on this and
+I'm just going to turn this soft for now
+and the next step is we're going to need
+to craft a response and this action or
+this block is called set AI so click on
+this AI response right here and you want
+to drag and drop the set AI block and
+now I'm going to change this to say
+craft
+response okay and you can click on this
+and now I'm going to give it a label so
+just say craft response as well what am
+I
+typing craft response okay and make sure
+you click on the AI model and same thing
+guys now I'm going to have a different
+prompt in here and I'm going to explain
+this prompt um in more detail and I'll
+also go over the other one as well but
+this prompt is essentially just you know
+giving some guidelines and how it should
+help the customer so you are an AI
+customer support bot helping a customer
+with questions so when communicating
+with guests follow these guidelines okay
+but these are all just guidelines like
+ensure the response strictly contains
+information from the trunks only and is
+not your own version right things like
+that right and the most important part
+is the input data in here the input data
+that were're passing in has the
+customers questions which means all the
+last occurrences or the utterances right
+and we also have the details from the
+chunks and the conversation history so
+this is their last question and here we
+have the history of the customer and the
+chatbot so it's going to essentially
+know what happened before and for I
+think it's 10 uh conversations that they
+had in the past and it'll essentially
+just use that as context okay and you
+can also pass in languages so um I'll go
+ahead and show you the other one as well
+right the other prompt but before that
+let's go ahead and apply this to a
+variable so I'm going to call this KB
+response okay and that should do it you
+can go ahead and click outside or you
+can click preview and you can assign
+variables or values to that but for now
+I'm just going to go ahead and connect
+this and our final step right now is we
+need to give the output right so go
+ahead and drag and drop click on talk
+and click on the message box and in here
+all we need to do is essentially pass in
+this KB response right that's pretty
+much it so I'm going to click on this
+text field and I'm going to say KB
+response so we just passing in that
+variable and that's pretty much it okay
+awesome now just to show you what this
+um prompt looks like it's pretty much
+the same thing just saying you know
+gener generate a single question from
+their you know from their big question
+if they ever ever asked anything and
+we're just telling it to format it right
+that's pretty much it so Focus solely on
+the aspect mentioned by the user do not
+include additional topics or comparisons
+unless specifically requested so this is
+how you should you know write prompts
+right should be in great detail and
+should give the AI enough information
+and in here same thing we're just
+showing the input data and the input
+data is the conversation history and the
+most recent question that the user asked
+okay and now once you have done
+connecting everything and also
+completing all of these steps you can go
+ahead and click on the Run button and
+you can test out this AI okay so let's
+go ahead and give it a shot so I'm going
+to ask it what is web prodigies let's
+just give that a second and let's see
+what it let's just give that a second
+and let's see what it has to say
+okay so it ran through all of our
+responses and as you can see it has a
+detailed message printed out right uh
+this is where you can get premium access
+to courses mentorship and stuff like
+that and if you go back all the way to
+this dashboard and click on knowledge
+base and in here you can add a data
+source so you can add a URL a Sit map or
+just a PDF file I just added web
+prodigy.com and it automatically knows
+every single thing about the website
+okay so if you ever have have questions
+on documentation guys you can do this
+right just copy nextjs documentation
+paste it in here and you can ask
+questions yourself okay how awesome is
+that I'm going to do that thing that's a
+cool idea all right cool awesome so now
+let's go ahead and use this uh workflow
+that we just created inside our project
+now go ahead and open up your folder
+structure you want to scroll down to the
+bottom inside your lips folder and by
+the way this is our web application
+version Okay click on voice flow Js and
+in here we're going to have a um a
+function a helper function that's going
+to help us inject a script okay now just
+for Simplicity sake I'm going to show
+you how to render the chapot on the
+website okay I want you to be a little
+more creative and take the idea and the
+knowledge you're getting from this
+course and figure out a way how to put
+it into either the dashboard or inside
+the activity panel I think that would be
+really cool right you could have your
+own uh chat Bots pretty much embedded
+inside that right so I want you to think
+above and beyond just this course but
+for Simplicity sake we're going to
+render this out on the website so let's
+go ahead and create that helper function
+that's going to help us load the script
+so I'm going to say export const load
+voice flow agent and this is going to be
+equal to an arrow function but we're
+essentially going to create an iffy in
+here okay if you don't know what this is
+you you probably have to learn
+JavaScript okay but anyway I'm going to
+create a function like this and this is
+going to help us create an execution
+context and immediately U pretty much
+Implement and get this script and inject
+it okay so I'm going to put this into a
+bracket and I'm going to invoke the
+function itself okay this is what an if
+means it's just an immediately invoked
+JavaScript function okay think about it
+that way and in here we're going to get
+access to two parameters which is the
+document and some value okay
+and in here first we're going to say VAR
+V equal D.C create element and inside
+this we have to pass in T and after that
+we're going to say why is this not going
+up here okay so let's create another
+variable too called s and this one is
+going to be
+d. get Elements by tag name and we're
+going to pass in t again and we're going
+to get the first value from here okay
+and now once this is done we're going to
+say V Dot
+onload and let's change this to onload
+this is lowercase all right guys it's
+equal to another function and this
+function is going to do the following so
+inside this we're essentially going to
+load our component so we're going to say
+window. voic flow. chat. load you want
+to invoke that and inside this we're
+going to pass in verify and this verify
+is just a property it's not from crypto
+I don't know why it's from crypto so
+we're going to say verify and inside
+this we have to pass in a project ID so
+I'm going to say project ID like this
+and this is equal to an environment
+variable that we're yet to of course
+create but this environment variable is
+called next public voice flow key so I'm
+going to say process.env
+dopu voiceflow key okay and I'll show
+you where to get that just give me a
+second let's just complete this first
+and then the URL that we're going to
+send this to is essentially the
+following which is H cdps /gen
+runtime. flow.com and after this we're
+going to pass in uh another property
+called version ID so I'm going to say
+version ID and set it to production and
+guys please do not make any errors
+because this is a Javascript file you're
+not getting typescript intelligence okay
+and after this we need another uh
+another variable actually we're adding
+The Source property to the V object to
+this element so you're going to say v.
+Source equal to https CDN .vo flow.com
+widget bundle. MJS okay and next the
+type of this uh the script essentially
+or the type of this element is
+Javascript okay so
+text/javascript and then we're going to
+say s. parent node so this element.
+parent node. insert before V and we're
+going to pass in this value in here as
+well okay now inside this we have to
+when we're invoking it we have to pass
+in the document so essentially we're
+giving access to uh we're passing the
+values that directly get passed in here
+so this like I said is document and this
+is an element we're trying to find so
+we're going to need to create the script
+and the script I think actually the
+script is coming from them I don't think
+it's ours but the element is essentially
+going to have a tag name called Script
+okay so we're going to say document and
+we're going to pass in script like this
+all right so this is how we're invoking
+it and passing this data inside this
+next you want to scroll up top right in
+here and you're going to find something
+called workspace ID let's go ahead and
+Shrink this actually we don't need that
+one we need the website and inside this
+you're going to find the page. TSX so
+inside here which is our home we only
+have the landing page and we have this
+um main page right here right we really
+did not create anything yet um so let's
+go ahead and say voice flow oh why can't
+I type okay voice flow
+agent and this is a new component that
+we need to create okay so I'm going to
+copy this component and I'm going to
+open up my folder structure so I'm going
+to say voice flow inside the components
+so inside Global components you can say
+voice flow and inside that an index. TSX
+and let's go ahead and return a
+component and I'm just going to call it
+voice flow agent okay now inside this
+we're going to need the use effect
+that's essentially going to help us
+Mount this component so I'm just going
+to return return a react fragment for I
+mean for now I mean you can return
+nothing if you want it doesn't matter
+but I'm just going to return a fragment
+and I'm going to create a use effect so
+use effect invoke this and inside this
+use effect we're going to pass in our
+load function now this needs to be use
+client because we're using use effect so
+let's go ahead and do that as well and
+inside this we're going to invoke our
+load voice flow okay our voice flow
+agent for some reason is not being
+exported or did we exported let me take
+a quick look so inside our Libs file
+right here we are exporting it okay not
+sure why it's not letting us do that but
+I'm just going to go ahead and do it
+manually so I'm going to say import
+voiceflow agent from lib at lib
+voiceflow okay just like this and now we
+can invoke our voice flow agent which is
+load voice flow agent and that should do
+the job okay so now we're mounting that
+uh file we're injecting it and that's
+pretty much it okay there's still more
+to do though
+um just keep follow through just just
+keep following uh through with us uh
+because we have to also create the um
+the routes that can listen to
+essentially when we're making the
+changes from our Express server right
+because we want to import and send all
+the data directly to the trans uh with
+the transcript directly to an endpoint
+so that's another thing we need to
+create as well and another thing we need
+to do is we have to create that script
+tag right because if we don't it's not
+going to be able to find that element
+when it's trying to load so so first
+thing is we're going to go into the app
+folder okay right here and we're going
+to create a route but this is using the
+underscore and we're going to call it
+scripts okay and inside that we'll
+create a voice flow. JS file and this is
+going to export a variable called voice
+flow agent I keep typing agency I've
+been doing too much agency stuff lately
+I think anyway so voice flow agent and
+inside this we're going to return a
+script tag okay so return script but
+this script comes from next script okay
+and inside this first is we can pass the
+type so I'm going to say type text
+JavaScript like this and inside this
+we're going to go ahead and pass in a
+function okay and this is pretty much
+the exact function that we had in our
+Libs folder but in here we're
+essentially going to do the following so
+just follow through with me okay we're
+going to need to create another iffy in
+here okay so I'm going to say function
+and I'm going to wrap this inside this
+and then invoke it okay and this is
+going to have a function body so let's
+grab that as well so again we're going
+to need to essentially insert this
+element right here okay so I'm going to
+say d and T so I can pass in these
+values you can pretty much copy the last
+um you know the the function we just
+created and paste it in here guys that
+works as well um let me go ahead and do
+that okay you can also pause the screen
+and type if you want to learn but I'm
+going to go ahead and copy and paste it
+in here all right guys now we need to
+populate a few values right inside our
+environment file the first one is the
+voice flow API key and this API key can
+be found from right here okay so click
+on this copy the key and paste it in
+here as well and then you're going to
+have some more options which is the
+voice flow knowledgebase API and that's
+a endpoint so you want to just go ahead
+and type this so pause the video and
+please type this out and then we're
+going to need the next public voice flow
+key okay this is essentially our project
+ID or a project key but the way to get
+it is actually through this and I
+totally forgot you can grab it right
+from here okay so I'm going to grab this
+and I'm going to paste that in here as
+well and now we can reuse this variable
+anywhere we want so let's go back to our
+code and this snippet guys the snippet
+that we created in the script is
+essentially the same thing that you see
+right here okay so I'm going to copy
+this project ID you can use the
+environment variable but I'm not sure if
+this component is going to get access to
+that but um I mean it should I don't
+know why but just for safety I don't
+want anything to break right now so I'm
+just going to go ahead and paste this ID
+okay so you can go ahead and do the same
+thing which is exactly what they're
+telling us to do all right awesome now I
+want to go into my page. TSX which is
+the website and I'm going to go ahead
+and import ort this this component now
+an important step to keep in mind is you
+have to be in production for this to
+work okay uh as you can see they
+literally say it I think they tell it in
+the documentation as well which is you
+would have to be in production and only
+then can you access the chatot right
+there you go you need to launch the
+production okay so if you don't you're
+not going to be able to use this and it
+makes sense everything just has to be
+more secure all right now I want to show
+you how this can work and first of all
+we don't really need this voice flow
+file I just realized that um there's two
+ways to do it right you can render out a
+script tag like this and you can do the
+same process that we have in here and
+you can render out this uh component on
+the you know the homepage right that's
+one way of doing it and the other way of
+doing it is which is in my opinion much
+more simple which is inside the page or
+just rendering The Voice flow agent
+using the use effects right so there's
+two different approaches the other one
+is if you're using
+this method right just render out this
+component that's pretty much it so both
+technically do the same thing because
+here we're creating a script tag and
+we're essentially you know creating an
+um an immediately invoked function and
+then we're passing in variables in here
+right so it's still going to do the
+exact same thing so because we don't
+need this in here sorry sorry about the
+confusion I'm just going to go ahead and
+delete this folder okay it's not
+important we just need this main file
+which is the voice flow component itself
+and that's going to essentially help us
+render now go back to your page. TSX and
+just make sure you're importing the
+right components okay it's from the
+global component which has the use
+effect all right awesome all right guys
+so turns out that it also renders in a
+local environment which is really good
+so if for some reason you don't see this
+um this chatot that means you know you
+need to be in production okay but just
+keep in mind that it's not going to it
+probably is not going to access the
+knowledge base because it is is in
+developments okay I think the chatbot
+will render but it's still not going to
+get access to the knowledge base okay so
+just keep that in mind now after this we
+also need to pass in the headers so I'm
+going to say headers like this and let
+me go ahead and complete this okay
+headers and we have to pass in accept
+and the accept here is application SL
+Json the content type is application
+Json and the authorization is the API
+key that we just pasted inside our
+environment variables okay next we're
+going to create the data so we're going
+to say data is going to be as follows
+and by the way if you're wondering what
+we're doing right here we're essentially
+creating the options and uh the options
+that we can pass into the axios request
+okay that's why we have to do all the
+setup so inside this data we're going to
+need to create another data object and
+this data object is going to get access
+to the schema which is the title and the
+transcrip script and then we're going to
+need the name so let's go ahead and pass
+in the name as well so name is content.
+tile and then we're going to need the
+items so I'm going to say items are an
+array with the title content. tile
+transcript body. transcript okay and
+those come up from here essentially all
+right now once this is done we can go
+ahead and create our axos response so
+let me figure out which is the last line
+okay right here we're going to say const
+update knowledge base equal to axos
+await axios do request and we're going
+to pass in those options okay now if we
+got a 200 response back from this only
+then are we going to return a 200
+request okay if not we'll respond back
+with a 400 that's pretty much it okay
+awesome all right guys with a heavy
+heart I think we're coming to the end of
+this amazing course and I hope you had
+fun but there's one more thing that we
+need to complete complete before we part
+ways it is the work in progress flag
+that I have right here which is for the
+AI hook now this is very very simple all
+you're doing essentially in here is we
+are looking to see if the user is on a
+free plan right so in this section right
+here and if they are on a free plan
+we're going to give them an opportunity
+to try the AI
+feature okay so they can try these AI
+features even on a free pre plan and
+that's only going to happen once so if
+you look at our Prisma schema let's go
+into Prisma click on schema you're going
+to find something called trial this
+trial is not for the user's subscription
+this trial here is to see if the user
+has tried the AI feature or not okay and
+this can help you even in email
+marketing you can pretty much do
+whatever you want um you can upsell
+whatever right you guys know what to do
+you guys are marketers anyway so all you
+need to do is you would have to check if
+the user is first on a free plan like
+this are they on a free plan if they are
+then have they already tried the AI
+feature if no then we're going to give
+them the opportunity to try so we'll
+have a try button that will allow them
+to essentially do the exact same thing
+that we're pretty much doing inside our
+Express server okay now I want to leave
+this up as a challenge for you okay
+because I have taught you so much I've
+given you all the knowledge that I have
+in building SAS applications you need to
+now take action and build this out for
+yourself that's the only way for you to
+learn now I'm also going to do you know
+most of the work and probably just I'm
+probably going to give out the solution
+inside the Discord anyway so if you have
+any problems and you don't know how to
+do this for some reason you're confused
+you can hop in the Discord but I want
+you to try Okay the answer will be in
+there but I want you you to try okay now
+I'll also tell you what you need to do
+in here the first thing is you need to
+do use mutation I'm not going to give
+you too much you know too much of a hint
+right just just enough so you can at
+least try for yourself so you're going
+to need use mutation and this is
+essentially going to give you access to
+mutate right and through that mutate you
+can pass in the um the new data and also
+you'll need a server action okay so I'm
+going to say server action and This
+Server action is to generate titles and
+description that's it very simple okay
+and after this down here you want to
+wire up the if conditions depending on
+what you want to show in here okay and
+if you want you could also limit the AI
+feature to be performed only when the
+user clicks generate in here rather than
+automatically updating all the AI
+features in um in our Express server
+that's another thing you can do if you
+want okay all right guys now for
+deployment unfortunately we are out of
+time okay we cannot do it in this video
+because this tutorial this free course
+is already more than 13 hours long and
+YouTube is not going to allow me to
+upload such a big video okay so fingers
+crossed hopefully I can get this out in
+one part but what I will do is inside
+the Discord I'm going to record the
+deployment section or our team members
+will record the deployment section and
+we'll post it in there okay you guys can
+just go ahead and grab it it's
+completely free if you join the Discord
+you can also get support from our AI
+chatbot so if you ever get stuck you can
+get 24/7 support and the the community
+is amazing it's all SAS developers and
+business owners you're going to get a
+ton of support and that's pretty much it
+and once you're done with that you are
+done with building opal I hope you had
+fun building this entire project this
+was one of the most challenging projects
+because we built three different type of
+applications I mean guys look at the
+date I have been I have I've literally
+been recording for the past 2 weeks and
+my intentions here are very clear all I
+want to do is give away all the value
+that people charge thousands of dollars
+for completely for free because I truly
+believe that we need more SAS developers
+in this world I believe that anyone can
+scale from $0 to $10,000 per month and
+the best way for me to do that is to
+build the application for you that's
+exactly what I did I spent two to three
+months I did every single thing and I
+gave it away for free so you now have
+access to every single thing all that's
+left for you to do now is start you need
+to start getting customers start helping
+people and launch your SAS the most
+difficult part in your SAS Journey is
+already done for you I have invested
+thousands of dollars into the production
+of this video that way you can get
+access to all of this free value and not
+have to invest even a single dime or
+waste any of your time this way you have
+zero excuses to take action and
+hopefully in the future when you're
+ready to scale to the moon and once
+you've hit 10 20 or even $30,000 per
+month through your SAS that's when yours
+truly can come in and I can essentially
+invest my time and my energy into your
+SAS company and help you scale to the
+Moon okay that's pretty much it guys I
+hope you enjoyed this video and I will
+see you in the next one

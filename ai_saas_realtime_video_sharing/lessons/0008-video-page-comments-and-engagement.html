@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Page, Comments, and Engagement</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="masthead">
+  <p class="kicker">Lesson 0008</p>
+  <h1>Video Page, Comments, and Engagement</h1>
+  <p class="lede">Build the video details experience: preview, metadata, comments, and engagement signals.</p>
+  <p class="meta"><span class="pill">Video Page</span><span class="pill">Comments</span><span class="pill">Engagement</span></p>
+</div>
+
+<section id="story">
+  <h2>Story / Concept</h2>
+  <p>A recorded video needs a home. The video page shows the player, title, description, author/workspace context, and actions. This is where sharing and follow-up become useful.</p>
+<p>The transcript adds engagement features such as comments and activity. Comments let viewers or teammates respond. Activity/notifications help the owner know when something happened.</p>
+<p>Metadata matters for AI and usability. A good title and description make videos searchable and understandable. Later, AI can generate or improve this metadata from the transcript.</p>
+</section>
+
+<section id="concept">
+  <h2>Concept diagram</h2>
+  <figure class="illus" data-illus="concept">
+  <svg role="img" aria-label="Video page signals" viewBox="0 0 520 240">
+    <title>Video page signals</title>
+    <rect x="24" y="26" width="150" height="44" rx="10" fill="var(--accent)"/>
+    <text x="40" y="53" fill="#fff" font-size="15">Video player</text>
+    <rect x="194" y="26" width="132" height="44" rx="10" fill="var(--gold)"/>
+    <text x="208" y="53" fill="#111" font-size="15">Metadata/comments</text>
+    <rect x="346" y="26" width="150" height="44" rx="10" fill="var(--accent)"/>
+    <text x="362" y="53" fill="#fff" font-size="15">Engagement follow-up</text>
+    <path d="M174 48h14" stroke="var(--ink)" stroke-width="2"/>
+    <polygon points="194,48 184,43 184,53" fill="var(--ink)"/>
+    <path d="M326 48h14" stroke="var(--ink)" stroke-width="2"/>
+    <polygon points="346,48 336,43 336,53" fill="var(--ink)"/>
+    <rect x="60" y="122" width="400" height="58" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="84" y="149" fill="var(--ink)" font-size="14">A shareable page with context</text>
+    <text x="84" y="169" fill="var(--muted)" font-size="13">Signals tell the owner what happened</text>
+  </svg>
+  <figcaption>The video page turns a file into a collaboration and outreach asset.</figcaption>
+</figure>
+</section>
+
+<section id="quiz">
+  <h2>Check yourself</h2>
+  <p><strong>Q1.</strong> What is the main purpose of the video page?</p>
+<span class="drill-gap" data-answer="To play the video and provide useful context/actions around it." data-explain="It is the destination for viewers and owners.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="1"></textarea>
+<p><strong>Q2.</strong> Why are comments useful?</p>
+<span class="drill-gap" data-answer="They allow feedback and discussion around the video." data-explain="Comments create collaboration or prospect response.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="2"></textarea>
+<p><strong>Q3.</strong> Why store video metadata?</p>
+<span class="drill-gap" data-answer="So videos are understandable, searchable, and ready for AI features." data-explain="Metadata supports both UX and automation.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="3"></textarea>
+<p><strong>Q4.</strong> What is an engagement signal?</p>
+<span class="drill-gap" data-answer="An event that shows someone interacted with the video." data-explain="Views/comments/notifications guide follow-up.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="4"></textarea>
+</section>
+
+<section id="vocab">
+  <h2>Vocabulary</h2>
+  <p><strong>metadata</strong> — Descriptive data about a video, such as title and description.</p>
+<span class="audio" data-say="metadata">metadata</span>
+<p><strong>comment thread</strong> — A sequence of user messages attached to a video.</p>
+<span class="audio" data-say="comment thread">comment thread</span>
+<p><strong>activity feed</strong> — A list of recent events related to content or users.</p>
+<span class="audio" data-say="activity feed">activity feed</span>
+<p><strong>engagement signal</strong> — A useful event such as a view, comment, or notification.</p>
+<span class="audio" data-say="engagement signal">engagement signal</span>
+  <figure class="illus" data-illus="vocab">
+  <svg role="img" aria-label="Key vocabulary map" viewBox="0 0 520 240">
+    <title>Key vocabulary map</title>
+    <rect x="10" y="20" width="500" height="170" rx="14" fill="var(--panel-2)" stroke="var(--rule)"/>
+    <text x="24" y="48" fill="var(--muted)" font-size="13">Video Page, Comments, and Engagement — key terms</text>
+    <rect x="30" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="40" y="102" fill="var(--ink)" font-size="13">metadata</text><rect x="150" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="160" y="102" fill="var(--ink)" font-size="13">comment thre…</text><rect x="270" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="280" y="102" fill="var(--ink)" font-size="13">activity fee…</text><rect x="390" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="400" y="102" fill="var(--ink)" font-size="13">engagement s…</text>
+    <path d="M130 96h20M250 96h20M370 96h20" stroke="var(--gold)" stroke-width="2"/>
+  </svg>
+  <figcaption>The key terms you will use in this lesson.</figcaption>
+</figure>
+</section>
+
+<section id="grammar">
+  <h2>Rule / Pattern focus</h2>
+  <p><strong>Rule:</strong> Show the primary object first, then supporting context and actions.</p>
+  <p><strong>Why:</strong> Users come to watch the video. Metadata and comments support the video; they should not compete with it.</p>
+  <figure class="illus" data-illus="chart">
+  <svg role="img" aria-label="Video page elements" viewBox="0 0 520 240">
+    <title>Video page elements</title>
+    <line x1="40" y1="170" x2="490" y2="170" stroke="var(--rule)" stroke-width="2"/>
+    <rect x="60" y="50" width="70" height="120" rx="6" fill="var(--accent)"/>
+    <text x="68" y="42" fill="var(--ink)" font-size="13">5</text>
+    <text x="60" y="196" fill="var(--muted)" font-size="12">Player</text>
+    <rect x="160" y="74" width="70" height="96" rx="6" fill="var(--gold)"/>
+    <text x="168" y="66" fill="var(--ink)" font-size="13">4</text>
+    <text x="160" y="196" fill="var(--muted)" font-size="12">Title</text>
+    <rect x="260" y="98" width="70" height="72" rx="6" fill="var(--accent)"/>
+    <text x="268" y="90" fill="var(--ink)" font-size="13">3</text>
+    <text x="260" y="196" fill="var(--muted)" font-size="12">Comments</text>
+    <rect x="360" y="98" width="70" height="72" rx="6" fill="var(--gold)"/>
+    <text x="368" y="90" fill="var(--ink)" font-size="13">3</text>
+    <text x="360" y="196" fill="var(--muted)" font-size="12">Activity</text>
+  </svg>
+  <figcaption>Playback is central, but context and engagement create product value.</figcaption>
+</figure>
+</section>
+
+<section id="speak">
+  <h2>Speaking tasks</h2>
+  <div class="sprechen-item" data-say="The video page should make playback and context immediately clear.">
+  <p class="sprechen-target">Read this aloud: The video page should make playback and context immediately clear.</p>
+  <button class="speak-btn">Read aloud</button>
+</div>
+<div class="sprechen-item" data-say="Comments and notifications turn a shared video into a feedback loop.">
+  <p class="sprechen-target">Read this aloud: Comments and notifications turn a shared video into a feedback loop.</p>
+  <button class="speak-btn">Read aloud</button>
+</div>
+  <figure class="illus" data-illus="sound">
+  <svg role="img" aria-label="Pronunciation focus" viewBox="0 0 520 240">
+    <title>Pronunciation focus</title>
+    <path d="M50 170 Q90 60 130 170" fill="none" stroke="var(--accent)" stroke-width="4"/>
+    <path d="M70 170 Q90 100 110 170" fill="none" stroke="var(--gold)" stroke-width="3"/>
+    <text x="55" y="198" fill="var(--ink)" font-size="13">The video page should make…</text>
+    <path d="M290 170 Q330 60 370 170" fill="none" stroke="var(--accent)" stroke-width="4"/>
+    <path d="M310 170 Q330 100 350 170" fill="none" stroke="var(--gold)" stroke-width="3"/>
+    <text x="285" y="198" fill="var(--ink)" font-size="13">Comments and notifications…</text>
+    <text x="40" y="40" fill="var(--muted)" font-size="13">Stress the key technical words clearly.</text>
+  </svg>
+  <figcaption>Say the key sentences aloud and stress the technical terms.</figcaption>
+</figure>
+</section>
+
+<section id="writing">
+  <h2>Writing task</h2>
+  <p>Describe the ideal Opal video page. Include player, title/description, comments, and one engagement signal for the owner.</p>
+  <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+</section>
+
+<div id="practice-actions" class="no-print">
+  <button id="btn-check" class="action-btn">Check answers</button>
+  <button id="btn-create" class="action-btn action-btn--gold" hidden>Create next lesson</button>
+  <span id="practice-status"></span>
+</div>
+<div id="correction-extra"></div>
+
+<footer>Lesson 0008 — Video Page, Comments, and Engagement</footer>
+<script src="../assets/speak.js"></script>
+<script src="../assets/drill.js"></script>
+<script src="../assets/sprechen.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

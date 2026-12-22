@@ -1,0 +1,79 @@
+/* Base stylesheet — dark theme. The course palette and component styles
+   used by the lessons and by assets/site.css additions. */
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --panel-2: #1c2330;
+  --ink: #e6edf3;
+  --muted: #9aa4b2;
+  --rule: #2a3240;
+  --accent: #4c8dff;
+  --accent-soft: rgba(76, 141, 255, 0.16);
+  --gold: #d4a94e;
+  --good: #3fb950;
+  --warn: #d29922;
+  --danger: #f85149;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.55;
+}
+h1, h2, h3, h4 { line-height: 1.25; margin: 0.4em 0; }
+h1 { font-size: 1.9rem; margin-top: 0.2em; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0.5em 0; }
+a { color: var(--accent); }
+code, pre { font-family: var(--mono); }
+ul, ol { padding-left: 1.4em; }
+/* masthead */
+.masthead { padding: 1.2rem 0 0.4rem; }
+.masthead .kicker {
+  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); font-weight: 700; margin: 0;
+}
+.masthead .lede { color: var(--muted); max-width: 60ch; }
+.masthead .meta { margin-top: 0.4rem; }
+.pill {
+  display: inline-block; padding: 0.12rem 0.6rem; margin: 0 0.3rem 0.3rem 0;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--panel-2); color: var(--muted);
+  font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+}
+/* sections */
+section { margin: 1.6rem 0; }
+section > h2 { border-bottom: 1px solid var(--rule); padding-bottom: 0.25rem; }
+/* drill-gap: click to reveal answer + explanation */
+.drill-gap {
+  display: block; padding: 0.5rem 0.7rem; margin: 0.4rem 0;
+  background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent);
+  border-radius: 8px; cursor: pointer; font-size: 0.95rem;
+}
+.drill-gap .drill-answer { display: none; margin-top: 0.4rem; font-size: 0.9rem; }
+.drill-gap.open .drill-answer { display: block; }
+.drill-gap .drill-explain { display: none; margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted); }
+.drill-gap.open .drill-explain { display: block; }
+/* sprechen items */
+.sprechen-item {
+  border: 1px solid var(--rule); border-radius: 10px; padding: 0.8rem 1rem;
+  background: var(--panel); margin: 0.6rem 0;
+}
+.sprechen-item .sprechen-target { font-weight: 600; }
+.sprechen-item textarea {
+  width: 100%; margin-top: 0.5rem; padding: 0.5rem; border: 1px solid var(--rule);
+  border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit;
+}
+.sprechen-item.ok { border-color: var(--good); }
+/* audio / vocab spans */
+.audio {
+  display: inline-block; padding: 0.15rem 0.6rem; margin: 0.15rem;
+  border: 1px solid var(--accent); border-radius: 999px;
+  background: var(--accent-soft); color: var(--ink); cursor: pointer; font-size: 0.9rem;
+}
+footer { margin: 2.5rem 0; padding-top: 1rem; border-top: 3px double var(--rule); color: var(--muted); font-size: 0.85rem; }

@@ -1,0 +1,1184 @@
+ and Link and
+this is coming from shaten so that's why
+I'm providing them right here and then
+go ahead and destructure these okay nice
+and next we're going to have um the
+button here so first let me import it so
+I don't see any errors so copy link
+bring that in and now down here I'm
+going to return a button component and
+inside this button component I'm going
+to show the link element that comes from
+Lucid
+react okay and let's just give that a
+second okay so I returned the wrong
+button this button comes from our
+components folder not from react day
+picker okay and inside this link I'm
+going to have the following props so
+we're going to have the size and the
+class name so the size is going to be 20
+and for class name we're going to have
+the text set to the following color okay
+then the other props that need to be
+passed into the button are the variant
+so I'm going to say variant like this
+equal to variant and next I need onclick
+which we're going to create in just a
+second but I'm going to just say onclick
+like this and set it to an empty value
+and then the class name is going to be
+set to the class name that was passed in
+now for the onclick all we're going to
+do in here is first this needs to change
+to a client component actually hm I
+think it should be fine but here we're
+going to say const on copy clipboard
+equal to an arrow function and this is
+going to do Navigator
+docboard do write
+text you're going to invoke that and
+you're going to dynamically pass in a
+string okay now this is going to come in
+from our environment variables but for
+now it's going to look like this okay
+process.
+environment. next public host URL and
+slash pre preview and Slash the video ID
+so we'll eventually create that right
+that route and that time this will work
+but let's also go into our environment
+file and first I'm going to copy this
+here so you can you probably will also
+have this but I'm going to copy this and
+go into my environment and I'm going to
+paste this value in here okay all right
+just like that and now I can set this to
+the to that public host variable so
+let's go back because of course we don't
+have it right so let's go back let's go
+in here and let's see what's the issue
+okay let's grab this onclick Handler and
+let's pass it in here finally I'm also
+going to show a toast message saying
+copied and we're just going to return
+toast that comes from uh use toast we're
+going to pass in copied and down here
+I'm going to pass in description and I'm
+going to have a link saying I'm going to
+have a message saying link successfully
+copied okay let's use sonar for this
+that might be better so let's import
+sonar okay that's actually going to work
+for our syntax and I'm going to go back
+and just make sure this works I'm going
+to remove this overflow hidden and if I
+click on this let's see what happens
+absolutely nothing happens which is
+great okay let me fix this guys okay so
+it is working but for some reason my
+toast message is not showing and I think
+I know the reason why if you scroll down
+and go into your root file which is
+under layout. TSX I think we also need
+to show the toast in here right we have
+to have some sort of a provider or a
+component I think that's how shatan
+wants us to do that so let me go ahead
+and get that for us so right in here I'm
+going to say Toaster like this and I'm
+going to import it from sonar and okay
+no more errors Let me refresh the page
+and when I click on it now I can see
+that show up okay okay so let's go back
+here and now after this copy link
+element we're going to have another link
+component okay and this link component
+is going to render out a a video and
+it's also going to have like uh pretty
+much a um the source which is like a
+thumbnail right we're going to render a
+thumbnail in there we're going to have
+um an H2 just like this right we'll have
+title we'll have Avatar image and all
+this kind of info so let's go ahead and
+build that out so right after the first
+div I'm going to say link and I'm going
+to import this link from the next link
+we're going to have the href which is
+going to be preview of course and we're
+going to pass in the props doid and then
+we're going to have a class name please
+pause and type this class name and
+inside this link we're going to have the
+video elements so let's go ahead and say
+video like this okay video elements and
+this is going to have a closing tag as
+well and in here we have to say controls
+false so we have nothing inside right
+preload is going to be set to metadata
+class name is going to be with full
+aspect video uh opacity 50 Z of 20 okay
+and now for Source we're not going to
+have all this right now we're just going
+to put it for now all right but if you
+don't see anything it's fine don't worry
+about it it's just for um just to have a
+layout and now when you hover over this
+you're going to notice the borders
+change to Sharp borders right the reason
+is because this entire container does
+not have overflow hidden that's why so
+now we can bring back that overflow
+hidden so it makes more sense okay there
+we go next after this video I'm going to
+create a div tag so I'm going to say div
+and give it the following class names so
+padding X of five padding y of three
+Flex Flex column and then we need gap of
+Y of two Z of 20 and inside this we're
+going to create an H2 tag and the class
+name is going to be text small font
+Boldt so semi Boldt text Dash and I'm
+going to add the following style and
+after this inside the H2 I'm going to
+say props do tile okay so we can render
+that out in here and I also think
+there's something wrong with this let me
+go into the click link the copy link and
+let me see what problem we have in here
+okay so for variant maybe we could pass
+in let me see so for variant what if we
+pass in ghost okay that looks so much
+better okay so the first thing is the
+variant removes the background but I
+also want to change the icon itself so
+I'm using the links icon that comes from
+our components folder okay not the Lucid
+react one cuz I just feel this looks so
+much better it just it's a little too
+light and I might want to get this color
+instead so let me see if I can grab this
+one so what do we have in here
+Foundation Gray let me grab this okay
+and let me go into this component and
+see if I can change it okay so so we
+have it's the same color hm why does it
+feel so light okay let me grab this one
+the foundation 600 and I'll change the
+background and see if that changes so
+we'll set this to let me go back real
+quick and in here the BG is going to be
+a color and I'm going to just put this
+color in here let's just see what that
+does okay of course it just completely
+transformed I don't really know what the
+hell is going on here uh let me fix guys
+give me a second okay so for some reason
+the colors that are in figma and the
+colors that are in here don't really
+match up even though they're the exact
+same thing sometimes this can happen U
+so I'm just going to go down here and
+I'm going to change these colors okay so
+if you hover over the fill or if you add
+a class name I think we can see G and
+set this to a custom color okay so we
+can see it from here itself so I'm just
+going to increase this color remove this
+and add it in here okay and let's see
+what this does okay that's so much
+better so I'll change this in here as
+well and if you're noticing your your
+inspect element sorry your console is
+blowing up with the fill Rule and the
+clip rule that's because this needs to
+be changed to clip rule okay but I'm
+just going to keep it like this for now
+cuz I'm not really bothered about it um
+but that's pretty much it and the other
+thing is this move icon right might want
+to have a slightly better icon for that
+one as well so let me go ahead and fix
+that all right so I just made a couple
+changes and I just want to walk you
+through what I did so the first thing is
+I added group out here right I'm sorry
+on this uh element that way inside this
+one I can say group hover flex but by
+default be hidden so having this shown
+by default just looks really weird and
+odd so that's why I'm hiding it um when
+we're not essentially hovering over them
+and that's how how the figma mockups are
+also made right so that's why I'm going
+to keep them uh pretty much hidden and
+then once I hover I'll show them okay
+then the next thing is inside the copy
+link I change the color uh for the
+button uh and that's right here so I
+change the color to BG and I set it to
+this one then inside the card menu I
+Chang the move color to the following
+fill and the text so that way it has a
+slightly different lighter color right
+cuz we're going for that low contrast
+design right so you can add that one as
+well if you like this and I think this
+one looks so much better and for the
+variant I also changed the variant of
+the copy link uh I removed it uh you
+know uh completely because I did not
+like the other design as well okay okay
+now after this you're going to create
+another div and you're going to give it
+the following class name and I it looks
+like I'm making too many spelling errors
+guys when I type and I really hate it
+cuz it gets me like you know going crazy
+cuz I don't know where stuff is coming
+from so I'm going to copy paste the
+class names from now on okay that way
+you can just pause and type saves me
+time and the video is going to be hours
+shorter okay so Flex Gap X2 items of
+Center and inside this we're going to
+use the Avatar icon okay um and if you
+have seen chaden in the past it's very
+simple it's just the Avatar Avatar image
+and a fallback okay so let's go ahead
+and bring in the Avatar image component
+we need the Avatar itself make sure you
+import everything from the the right
+folder okay which is components UI and
+for user I'm also going to import the
+Lucid react icon all right nice look at
+that looks awesome now on the Avatar you
+can add a class name and we're going to
+give it give it margin top of four okay
+so it has a little more space or even
+two is fine you don't need too much okay
+not too bad and maybe we can set some
+width and height on this so width and
+height I'm going to set it to eight and
+that should be good to go now after the
+Avatar down here we're going to create
+another div and inside this we're going
+to create a paragraph tag and this is
+going to have the following class names
+so I'm going to say class name
+capitalize text text small and inside
+this we're going to put the user's first
+name and their last name as well so I'm
+going to say props do user. first name
+and props do user. last name okay just
+like this and maybe you can change this
+to EXs we don't need such a huge name
+right and you can also change the font
+color make it a little bit darker um if
+it will change today okay awesome all
+right then after that we're going to
+also need to show the days right uh when
+this video was created So Below this
+paragraph create another paragraph with
+the following text and we're going to
+say text EXs and if the days is zero
+we're going to say today if not we're
+going to show the number of days okay so
+24 days ago whatever we're pretty much
+just going to render that in here also
+one more quick fix guys we're going to
+go in here to margin top six on the
+Avatar and we're going to remove that
+and we're going to set it on this div
+itself okay and in here uh sorry it was
+margin top two for you and I'm just
+going to change it to margin top of four
+okay that looks like a decent amount of
+spacing and yep all right so that's it
+and let's scroll down here and next I
+added a DOT icon and I added Flex items
+Center okay and it shows today in here
+and if it was created another day we'll
+essentially show you know how many days
+from today that's pretty much it now
+after this div two divs down below we're
+going to create another one and inside
+this we're going to create a span tag
+and let's give it Flex also let me copy
+uh I don't want to make any spelling
+errors Flex Gap X of one we need fill
+and items of Cent item Center okay then
+we're going to show a little share icon
+and this is called share to from Lucid
+react and we're going to give it the
+following style okay fill class name and
+size of 12 and for this we can also give
+it a class name margin top of two or
+four if you want to make it uh more
+uniform and I think that one looks
+slightly better actually okay awesome
+and after this we need to show who uh
+essentially I mean which workspace it
+was shared from you see it shows a name
+right so we're going to need to create a
+name in here so we're going to create a
+paragraph tag right after the share icon
+with the following in class name and
+we're going to say props do user.
+firstname apostrophe s workspace okay
+not workplace workspace and I'm also
+going to remove the text that I have on
+the um on on this name right here and
+I'm going to add that same class name to
+the days okay and I'm going to copy this
+from the title whichever I have right
+here which is right here copy that I'm
+want to scroll down below and I'm going
+to put it in this name so they both look
+alike all right awesome so now if I go
+back to my library file and uh Library
+routes and if I take a look at this it
+should show one video inside this folder
+and when I click on this folder it's
+going to instantly take me into that
+folder and it's also going to show me
+the video itself right in here and also
+went ahead and changed the title to see
+what it looks like if the title was
+longer and it looks great okay awesome
+guys now let's quickly go back to our my
+library route which is in here so my
+library where are you hello okay page.
+TSX and if you scroll down here we have
+our folders right we also need to render
+out some videos in this file but I would
+like for you to take this up as a
+challenge I just showed you how to
+create files in here right how to create
+videos and pretty much how to render
+them inside a folder right now the
+challenge here is that you're going to
+need to render out um videos inside
+inside the Library itself so you can
+Loop over you know all the work all the
+videos that you get or you can just pick
+the first couple videos that the user
+created and you can render them out in
+here okay so I'd like for you to take
+that up as a challenge and complete that
+section but I'm going to move on into
+the next stages which is to get this
+video stuff up and running did a quick
+search like this to check for any work
+in progress flags and we have a bunch of
+stuff to do so let's just quickly clear
+that up the first one is moving the
+folder right so uh moving the video into
+a different folder so we want to try to
+see if this works and um right now we
+don't have anything set up so let's just
+quickly go ahead and set that
+up so the first thing is if you try to
+go into the use um the use move videos
+hook you'll notice that we are using the
+state right here which is Redux state
+but of course we aren't setting anything
+inside the data right inside the state
+itself we have only configured the Redux
+state but we haven't sent or dispatched
+any actions along with the data into our
+store so first we need to do that in
+order to use this data inside our
+applica inside this uh hook and that way
+we can get all of the folders along with
+the workspaces so that was the problem
+right here okay that's why we weren't
+seeing anything so of course we have to
+go ahead and do that so let's go ahead
+and do that first so first go into
+sidebar into index. TSX and you're going
+to scroll down here and the reason why
+we need to go into this file is we're
+fetching the workspaces already inside
+this place right so when we get the data
+we want to store that inside our Redux
+store so we're going to say if is
+fetched okay and if workspace exists
+then we're going to dispatch so to get
+dispatch we also have to use a hook here
+so let's scroll up top
+and you're going to say const dispatch
+equal use dispatch right and if you
+invoke this now you can uh pretty much
+use this and this of course comes from
+react Redux so once we get this we can
+invoke dispatch and now we have to fire
+an action okay dispatch an action to our
+store and the action that we need is
+workspaces right here we're going to
+invoke this and we're going to pass in
+the workspaces and we're going to set it
+to workspace
+workspace okay just like this and all
+right let's see what's going on cool so
+now that we have stored the work spaces
+the next one is we also have to dispatch
+all of the folders so let's go ahead and
+do that as well so open up your folder
+structure and you want to scroll down
+into folders click on the index. TSX and
+if you scroll up top you see we have a
+work in progress flag right so let's
+remove this and first thing we want to
+do is get get our dispatch function so
+const dispatch equal to use
+dispatch and now down
+here we can say if is
+fetched and we have
+folders then we're going to dispatch the
+following action so we're going to say
+folders we're going to invoke it and the
+folders that we're going to pass in is
+going to be our folders data okay
+awesome so now when you click this m
+move icon you're going to see we're
+going to get data that comes from our
+state right from a Redux store and that
+Redux store data is essentially just
+getting populated in here that's pretty
+much it so now I'm going to go into the
+change video location form and okay we
+still have some stuff to do in here as
+well and I think we also have a
+component let me go ahead and find fig I
+mean figure out the component where it
+is first okay so inside the video card
+we have card menu okay and then we have
+something called change video location
+all right now we can go through this
+component so this is inside our change
+video location form and inside this
+let's just quickly complete this
+component as well so I just quickly made
+some changes here first is I changed the
+H2 to current workspaces then I remove
+the word workspaces itself so that way
+it doesn't just Spam and show you know
+em Manual's workspaces SL workspace is
+just too much all right and what I did
+is I removed the margin top top and I
+just kept it as current workspaces and
+below that we can see the workspace
+itself and then in here I'm going to
+remove this so we can see the um what do
+you call this all right let me also
+change this one here okay so I just
+removed the text size and now we can see
+the current folder right so I created
+another H2 same exact stuff here but I
+added margin top and I said current
+folder and I said um now I have to
+render out the folder that we're inside
+so all we're going to do in here is
+we're going to say if folder exist then
+we're going to do something if not we'll
+do something else so inside here we're
+going to return a p uh P tag and we
+don't need any class name just render
+this out we're going to say folder. name
+okay and if there's nothing we're going
+to say
+this this video has no folder okay
+awesome and then after that down here we
+have the separator so this is good to go
+we have a div H2 uh a label we have the
+paragraph tag to show the workspaces and
+then we have something called two here
+so two and we want to show which
+specific workspace right so we're going
+to have the paragraph that says
+workspace in here and then we have a
+section here with options inside so
+let's go ahead and remove this option
+and first thing is now that we have
+register I'm going to use the spread
+operator and I'm going to bind register
+to this element okay uh what seems to be
+the issue here
+okay so register sorry guys I'm using
+the wrong um the wrong notation so it's
+register like this
+okay all right nice so we're using that
+in here and the next one is we can also
+provide a class name let me make sure we
+have everything correct okay background
+transparent nice let me open this and
+the next thing we want to do inside this
+is we want to Loop over all the
+workspaces and render out an option for
+them so workspaces do map we're going to
+get one space in here and for each of
+these we're going to render out an
+option element this is going to have a
+key and the key is equal to the space.
+ID and for class name I'm just going to
+pass this in and for the value I'm going
+to remove this and say space. ID as well
+okay there you go now it shows something
+called workspace because that's the text
+we're going to remove this and we're
+going to say space. name next I also
+have this on form submit function so I'm
+going to go up here and say on form
+submit or on submit and I'm going to
+pass in our new callback function okay
+now let's go down here and after our
+separator or after the label sorry we're
+going to create a bracket here and we're
+going to say if we are still fetching
+then we're going to do something here
+conditionally so first we're going to
+return a skeleton component so just
+bring in skeleton from chaty and UI and
+we're just going to provide some class
+names on top of this so we're going to
+say class names withd full height 40 and
+rounded Excel and then if this is false
+then we're going to render a label
+component so essentially we can also
+change the workspace and the folder so
+in here we're going to create the other
+options for all the folders that are
+available as well okay so first thing is
+we're going to use a P tag so I'm going
+to say paragraph f ERS in the in this
+workspace right like this and I'm going
+to add some class name
+here okay and for this I'm going to add
+the following
+Flex Flex Das column and I want to add
+Gap y of
+two and now inside this after the
+paragraph I'm going to say is folders so
+if something exists in here and is
+folders.
+length right so if this is true if this
+is greater than zero then we're going to
+conditionally render something in here
+as well so if we have elements we're
+going to again return a select
+component okay and we're going to give
+it a class name rounded
+DXL BG -
+transparent and
+text-base okay and now we also have to
+use register to register this element so
+so I'm going to use register like this
+okay with a spread operator and you want
+to invoke it and inside that you want to
+pass in the ID so one more thing in here
+is because these are different elements
+we have to provide it for the workspace
+as well so workspace underscore ID okay
+nice and I just want to make sure
+there's no spelling errors and here I'm
+going to use the other one which is
+folder ID okay now inside the select
+element now I can render out the options
+for these for the folders so is folders.
+map and for each of these we're going to
+get access to a folder and the key right
+so I'm going to Loop over the folders
+and I'm going to render based on if the
+key is equal to zero so if key is equal
+to why is this not letting me type okay
+so if this key is equal to so zero then
+we're optionally going to return
+something else so I'm just going to do
+this for now and first thing we're going
+to return here is an option so just to
+save some time guys I'm just going to
+copy paste just a little bit and I'll
+also read it if that helps you okay so
+we have an option it's going to have
+class name key and value and we're going
+to have the name of the option as well
+inside this okay and if this is not true
+if this is false then we're going to
+render this for all other elements other
+than this key zero okay so here we're
+rendering out the same thing nothing
+different and let me also go ahead and
+open this okay now after this so if we
+don't have folders then we have to
+return a message right so we're just
+going to say there are no folders in
+here inside a paragraph So if you open
+this you can see now we have all the
+different type of folders in here right
+and I'd actually encourage you to use
+the shat cnii components I just did not
+have time and just for you know the sake
+of getting this video done with I I had
+to just put this in here okay it was
+just easier for me so um if you want
+please go ahead use Shad cnii that
+should definitely make it look so much
+better now after this I'm going to hit
+enter here and I'm going to create a
+button component and inside this button
+I'm going to use our loader component
+and inside this I'm going to say State
+equal to is pending and the color is
+going to be hash 00 okay not dollar sign
+definitely don't want to have that much
+okay and inside this we can say
+transfer okay so let's go ahead and
+quickly test this out so if you click on
+this right here and if you move this
+from the prodigies University folder
+into the client Outreach folder and go
+ahead and click on
+transfer it changes the folder and if we
+click inside the client Outreach folder
+it's going to show this video in here
+okay awesome
+and just to show you if you go back to
+my library it's going to show you the
+the folder here that also says one video
+in here and if you click inside
+prodigies University you're not going to
+find it in here as well okay great job
+guys now the next thing is what happens
+when you click on this video right so if
+I click on this it's going to take me
+into a page right I wanted to navigate
+somewhere else but because we don't have
+this page it's going to show a 404 so
+let's go ahead and set that stuff up uh
+stuff as well but before that I also
+want to create some work spaces in here
+cuz it just looks really empty so what
+I'm going to do is I'm going to go into
+my Prisma studio and I'm going to close
+this and I'm going to click onto click
+on the user itself right here and inside
+the user we're going to find a bunch of
+information right here right we're going
+to find something called plan let's see
+so we have trial um let's turn this
+trial to true for now and we're also
+going to need to change the plan that
+the user is on let me see if we have
+subscription where is the subscription
+okay subscription in here and in here we
+have free plan so I'm going to open this
+in a new tab and I'm going to change the
+free plan to the Pro Plan okay and I'm
+going to save this and go to my front
+end and just quickly
+refresh and now I can see a bunch of
+buttons right here so I can create a
+workspace in here as well but I want to
+First go into my um let me see if I can
+go into the create workspace um you know
+button and then essentially change this
+cuz I think I did not add that yet okay
+so inside the create a workspace
+component which is right here so create
+workspace index. TSX you're going to
+find this button here but inside this we
+forgot to mention create workspace right
+so you can add that right here so users
+can um they can pretty much know what
+they're trying to do when they click on
+this button I'm also going to zoom in
+just a little bit more so you guys can
+see clearly okay so much better now when
+I click on this modal should popup nice
+and now it ask me for the workspace name
+and if I click on this just to see to
+make sure we have our onsubmit okay nice
+and this also adds the okay y this also
+adds it so I'm just going to quickly
+pass in a workspace okay and I'm going
+to click on create workspace let's see
+if everything was
+successful okay so it says error and it
+says workspace created so something
+looks off hm all right so looks like we
+made an some sort of an error in here
+let me take a look so go into the create
+workspace
+endpoint okay so it worked and I think
+the reason why it looked like it didn't
+work is because we probably had cached
+data cuz I did not refresh the page
+right so I'll give it a shot once more
+and if I see it then you know we'll
+probably have to look into what's going
+on but let me go ahead and try once one
+more
+time okay so so the reason why that was
+happening is in here we're returning a
+2011 response okay and it's actually
+correct there's nothing wrong here but
+we could probably make some improvements
+to our used mutation data hook right so
+in here we can say if it's equal to 200
+or if it's equal to 2011 and we can keep
+going that way or you can create an
+array up top and you can say data.
+status do includes in that array that's
+another way okay but just for Simplicity
+sake right here I'm just going to say or
+data. status is equal to 2011 right then
+we will show success so let me go ahead
+and refresh this and try once more so
+create a
+workspace okay so I'm going to create a
+new agency in here um workspace
+essentially they also put an alert
+message so I'll just remove that and if
+I cancel there you go it says success
+now okay and now you can automatically
+see the new workspace is added in here
+great job now one thing I will agree is
+this part does look a little empty when
+um we don't have the the upgrade button
+right so what you could do guys and I
+would really suggest you do this for
+your SAS as well which is you need to
+have a plan to help people at a higher
+level and what that means is just
+because you are a SAS doesn't mean you
+can't sell oneon-one Services we do this
+in our SAS as well and we we have helped
+so many other clients so many other SAS
+business owners pretty much increase
+their revenue make more money every
+single month because of this very simple
+strategy just because someone's using
+your your software it doesn't mean that
+it ends there they probably need more
+assistance they need more help and if
+you genuinely care about your clients
+you will probably have a system in place
+to help them out at a more high level
+experience right give them a more give
+them a one-on-one like experience with
+you
+so you could have something in here that
+says want us to handle your client
+Outreach for example because a lot of
+people who are going to be customers of
+opal are going to use this software to
+reach out to customers right to reach
+out to clients so in that case you can
+essentially maybe have like an upsell in
+here or what we'd like to call more help
+okay that's a better word so if you want
+to provide more help to your customers
+you can have a third tier that is kind
+of like hidden it's it's not really out
+there because not everybody should have
+the ability to work with you right only
+qualified individuals can can work with
+you so you can have a you know some sort
+of an onboarding a preet process all
+that kind of stuff okay honestly
+speaking I really like I really like the
+UI this is so nice if you've noticed I
+always have dark dark mode themed
+websites and applications and the reason
+is simply because I hate light mode and
+I saw someone in the comments the other
+day saying can you please use light mode
+I am sorry I don't care even if you pay
+me a million dollars I will never do
+that just because dark mode is in my
+opinion it's supposed to be an
+accessibility thing at this point right
+people hate light mode it hurts your
+eyes okay with something that is built
+in dark mode you can use it even if it's
+dark okay because it doesn't hurt your
+eye okay if it's light mode it's going
+to burn your retina anyways okay moving
+on
+all right guys so go ahead open up the
+folders and come on we got to speed up
+now we've been been on this for a couple
+hours so I'm going to you know go
+through this a little faster please keep
+up the pace okay pause the video and
+type that's the best way for you to
+learn all right okay so first thing I'm
+going to do is I'm going to shrink
+everything right here okay shrink
+everything and you want to open up your
+Source folder and then open up the app
+folder and inside the app folder we're
+going to create another route and this
+route is called the preview route okay
+this is the route that we can share with
+other people so they can view these um
+the videos and essentially whatever was
+shared with them along with activity and
+all that kind of stuff okay and inside
+this you want to create a dynamic route
+called video ID okay and inside that a
+page. TSX next go ahead and return a
+component and rename this to video page
+or just keep it as page. TSX doesn't
+really matter okay now we need to get
+the pams from this right so go in here
+you're going to say pams or you can do
+it from here as well so pams like this
+and we're going to get the video ID
+which is going to be a string okay and
+I'm also going to go in here and
+destructure these so
+pams and I'm going to get my video ID
+okay now in here first I'm going to
+create a query client because we're
+going to prefetch all the all the video
+data okay the preview video data so
+first thing you want to say const query
+equal new query client go ahead and
+invoke this and then next thing is you
+want to prefetch the data so we're going
+to say prefetch query and since this is
+an await we need to make this an async
+component and in here we're going to say
+prefetch query for this specific query
+key which is preview video and then the
+server action is get preview video okay
+so go ahead copy this name and I'm going
+to go into my actions folder inside
+workspaces and going to scroll all the
+way to the bottom and in here I'm going
+to say export const get preview video
+and this is going to need the video ID
+which is going to be a string so video
+ID is going to be a string nice what is
+this not sting string all right next we
+have to check if the user exists right
+so let's do that inside a TR catch so in
+here try catch block and up here I'm
+going to say const user equal await
+current US user and change this to an
+async component if the user does not
+exist then we're going to return 400
+okay then the next thing is we got to
+create the uh the request to go into our
+database and get us the video file so
+we're going to say
+const await video equal await client.
+video. find unique for this specific
+video ID okay so where video ID is equal
+to this video ID that we passed in then
+we want to select the following data the
+first thing we need well there's a bunch
+that we need so please pause the screen
+and type this I'm just going to copy
+this from here and all we need inside
+this one is as follows so we need the
+title created at source description
+processing views summary and the user
+data right so select first name last
+name the image the clerk ID trial and
+their subscription plan as well all
+right so let me go ahead and quit this I
+don't know why I open that all right now
+at the bottom here we're going to say if
+the video exists so we found a video
+from the database then we're going to
+return 200 okay so return 200 we're
+going to pass in the data in there the
+author as well and we're going to say
+author is equal to user ID if this is
+equal to the clerk ID then we'll return
+true or false Okay then if something
+happened wrong we're just going to
+return a 404 and we'll return a 400
+right here or 500 doesn't really matter
+now I'm going to close this and let's go
+ahead and import my my server action and
+the next thing I need to do I hope you
+remember is we need to wrap our
+component inside a hydration boundary so
+go ahead and bring in this hydration
+boundary and the dehydrate as well so we
+can pass in the query and in here we
+don't need to destructure this we just
+need to pass in the video ID okay and
+now inside this component we're going to
+create two things first we need the
+video preview and then actually I think
+that's about it because I also want to
+reuse this video preview components and
+another file as well right so that's why
+so inside this what we're going to do is
+I'm going to go ahead and create the
+video preview component like this okay
+and I'm going to copy this name and
+let's open up the folder structure go
+into globals so components Global and
+I'm going to create the video
+Das preview I think we already have a
+video file right okay we already have
+something in here so inside this we can
+create preview and inside this index.
+TSX and let's return a component and
+change this to video preview okay the
+first prop this component is going to
+take is the video ID so I'm going to
+grab the video ID in here and then we're
+going to need to fetch the data so what
+do I need to use if I want to get data
+using query uh react query great
+hopefully you said use Query data that's
+exactly what we need so I'm we're going
+to say cons data equal use Query data
+and then we also need the get preview
+video um server action so we can fetch
+all the video details using this
+specific video ID okay now let's go back
+quickly import this component as well
+and now we can pass in that video ID so
+let's go up here video ID equal to video
+ID all right so now I already have this
+page set up so if I click on it let's
+see what happens okay we see an error
+that's because inside the video preview
+component we are using a hook so this
+has to change to a use client component
+okay there we go nice now the next thing
+is we're going to get router here
+because if the user um does not have or
+maybe if we're trying to fetch some data
+and we're not getting it back something
+is not true or not authorized then we
+can re reroute the user right so I'm
+going to say const router equal to use
+router
+this one comes from next navigation not
+next router and then down here I'm going
+to say from this data if I received a
+status that's not equal to 200 then I
+want to return the user right but before
+that I also want to type cast some
+values I'm going to say const data reset
+it as videos status and the author and I
+need something here called video props
+okay not videos video prop so we have to
+go ahead and create that so go down into
+your types file inside here and at the
+bottom you're going to do the following
+so you're going to say status number
+data and for this is user first name
+last name image clerk ID trial
+subscription and you can also just if
+you have the GitHub you can just copy
+paste it from there as well right but
+pause this video if you don't and you
+can pretty much just type it out I'm
+going to go back in here and quickly
+import my video
+props okay nice and once I have this
+data I want to make sure that the status
+is 200 okay but if it's not I want to
+Route the user back to the root domain
+okay to the root page next thing here is
+I want to get the days ago uh number as
+well so I'm going to do the same thing
+in here which is days ago equal math.
+floor new date. getet time minus when it
+was created and divided by 26 into 60
+into 60 into th000 okay so once I get
+this now I can essentially render some
+data out here now there's one more thing
+I want to do on this page when a user
+gets access to this page if the person
+who viewed the page is not the owner or
+essentially they're not the one who owns
+this video then we we need to basically
+update the view counts and we also need
+to notify the user that someone viewed
+your video this is super powerful right
+I have used a strategy and made so much
+money I can't even explain okay so this
+strategy is great and this feature
+itself is a reason why people would
+might might want to use our software
+okay so what I'm going to do is I'm
+going to put a work in progress flag and
+I'm going to say setup notify first
+view okay so for now I'm just going to
+call it like that and down here we're
+going to need to do the following so
+first this div is totally fine I'm just
+going to add a class name so please
+pause and type this class name because
+we're running out of time um and then
+after that inside this we're going to
+have another div and this div is going
+to have this class name right here and
+if you want to know what we are building
+let me quickly show you we're
+essentially building this side of the
+page only this only this part okay this
+section is not there because we're using
+the preview page so the preview page is
+going to look something like this guys I
+would really really suggest you get the
+figma file okay you're going to learn so
+much from this if you have not built or
+designed you know SAS applications
+you're going to learn a lot from this
+okay so I really really suggest you get
+it but if not I'm just showing you right
+now so you can see what it looks like so
+we're just building this basically okay
+so I'm going to go back to the code and
+in here the first thing we need is the
+video title so the video title is going
+to be inside this right so create
+another div and inside that we want one
+more div with the class name Flex Gap X
+of five item start and justify between
+okay and inside this we're going to have
+our H2 so our H2 element like this and
+that's going to show the video title so
+let me expand this so you can see video
+title all right looks awesome and after
+the video title we want to get the
+author so who created the the video
+itself so we're going to say author if
+the author exists then we're going to
+give the edit video right here or we're
+going to show an empty fragment and if
+you don't know what this is it's totally
+fine don't worry about it U but you will
+come to know as we build all right but
+that's pretty much what we're going to
+show in here so I'm just going to
+comment it out for now and then after
+the div guys right here hit enter and
+you want to create a span with two
+paragraphs inside that span okay so span
+two paragraphs inside it and we're going
+to essentially show the date of when it
+was created and we also want to show the
+user who created the file okay next up
+here I'm going to also give this margin
+top of four so we can give some spacing
+up top there or two also might be better
+okay two is so much better okay and let
+me shrink this so you guys can see more
+and after this we want to render out a
+video element so after this
+div right here you want to say video
+we're going to put preload the metadata
+for class name we're going to put width
+full aspect video opacity 50 rounded
+Excel and we're going to show the
+controls okay and inside this we need to
+provide the source so go ahead and
+render out a source elements and the
+source is going to have this following
+ID okay so all of this is going to come
+from cloudfront remember that's pretty
+much how we're getting the video Source
+right so we're going to grab all of that
+from cloudfront and we're going to also
+render it with a specific ID okay so
+video Source just like this hash1 and we
+need all of this stuff for the video to
+render so just go ahead put this in here
+and you can copy this and if you don't
+have I mean you're going to have it but
+I'm not going to so I'm just going to go
+in here and add this to my environment
+file so I can store it when I need to
+and let's move on to the next part right
+after this so after the video file go
+ahead and create a div right here and
+then inside this we're going to need one
+more div so I'm going to create another
+div inside and now first we need the
+paragraph to show the description right
+so we're going to say description in
+here and then if the user is the author
+again we're going to do the same thing
+down here so hit enter if user is the
+author we're going to show the edit
+video component if not we're just going
+to show an empty fragment but for now
+I'm just going to remove this and down
+here after this div I'm going to put the
+video description itself okay so right
+now I'm just going to show no
+description because that's the default
+value and now after this div guys so we
+have one two two divs right here you
+want to create another div and inside
+this div you're going to create another
+div inside that and please pause and
+type the class names okay don't expect
+me me to type it guys it's very
+difficult and then in here we're going
+to have the copy link component so let's
+go ahead and import the copy link
+component component we need to pass in
+the video ID and you know anything else
+whatever components we need to pass in
+here and then we're going to need
+another component in here called the
+rich link okay so go ahead copy this
+Rich link component and you want to open
+up your folder structure and let's see
+where we have our video so video in here
+we have our links in here right so I'm
+going to create a file in here called
+Rich dl. TSX I'm going to return a
+component and I'm going to rename it to
+Rich link now the rich link component is
+going to take a bunch of props I'm going
+to provide them right now and in here
+I'm just going to destructure all these
+values okay nice I think there's one
+more okay that's pretty much it nice now
+let's go back and also import this
+component so rich link let's go ahead
+and import this
+one and for the description we're going
+to essentially use a helper function and
+this helper function is called truncate
+string so let's go ahead and grab that
+as well it's very simple um let's go to
+the utils file first so Libs utils and
+at the bottom we're going to say
+export so export const truncate string
+we're going to receive the string and
+slice number and down here we're just
+going to say string. slice from from
+zero to whatever number or 30 and then
+we're just going to add dot dot dot okay
+or if you want you can also add the
+circles which I did for the sidebar
+elements that one works as well okay
+let's go back in here and I'm going to
+import the truncate string and then
+we're going to have the ID and all the
+other props that this component needs
+right so I'm just going to pass it in
+nothing nothing else crazy and inside
+this component the first thing we need
+to do is we need to create um a
+component in here called copy Rich text
+and this this Rich link is essentially
+like an embeddable link okay this is
+super powerful because in

@@ -1,0 +1,1191 @@
+ emails you can
+essentially embed the video itself
+directly in that email and your clients
+can see what what that video looks like
+before they even click on it right even
+more powerful you can take this to a
+whole different level and you can change
+this into a gif and that way your client
+will see exactly what the video is cuz
+it's going to play right gif's play
+inside an email so for now we need to
+create this Rich Text template and just
+please follow through with me okay so
+first thing is I'm going to say const
+Rich text like this copy R text and this
+is actually a call back right it's it's
+essentially a Handler and down here
+we're going to have the button that's
+going to help us copy this so first I'll
+say button like this and I'm going to
+import this button in here and inside
+this I'm going to say get embed code
+okay and in here I need the on click
+hand Handler so the onclick Handler is
+going to be the copy Rich text that we
+just created and this um I don't like
+that I put a capital letter here let me
+put a small letter and after this we
+want to also have a class name set to
+rounded D full all right nice so there
+you go now it says get embed code okay
+now in here first thing we're going to
+do is we're going to get the original
+title so I'm going to say const original
+title equal to the title that's passed
+in from the props next we have to create
+a thumbnail right so I'm going to say
+const thumbnail equal to this is a uh
+we're going to use back tis in here and
+please just if you have the GitHub open
+the GitHub and copy the section because
+I don't want you to waste your precious
+time okay but essentially it's just an
+anchor tag that's going to have some
+stuff on it like H3 a paragraph like the
+description and all that kind of stuff
+right so that's pretty much it so I'm
+going to copy this so I don't waste my
+time as well and essentially it's just
+this okay it's just a template so please
+go to the GitHub and copy it if you have
+access if not pause this video and type
+it out all right anyway so that's it and
+after this inside this we're just
+rendering out all of this data right
+which is the original title and the
+description as well and we're just
+rendering this out so we can embed it
+okay that's pretty much it next we're
+going to need a thumbnail so ins inside
+this or right after this anchor tag
+you're going to say thumbnail blob and
+that's equal to new blob and you're
+going to pass in the thumbnail right
+here pass it in here and the type is
+text and HTML all right next we need the
+blob title so we're going to say blog
+title is new blog and inside that we
+have to pass in the original title and
+we're going to say text plane all right
+next we need uh an object sorry we need
+an array called Data okay and this data
+is going to create a new clipboard item
+and it's going to copy all of this stuff
+along with The Blob information okay
+that way we can paste it kind of like an
+embeddable uh like an embed itself all
+right so down here we're going to say
+con data equal new clipboard item and it
+create an object and for text plane that
+means this one we're going to pass in
+the blob title and for text HTML we're
+going to pass in the thumbnail itself
+now we need to do the Navigator docboard
+dright right so Navigator docboard
+dright this this data do then we're
+going to show a
+toast from sonar and we're going to say
+embed link copied so if I get this I'm
+going to get all of this data and right
+now it's going to it's just going to
+show like this let's see what happened
+something happened here oh that was just
+because I pasted it in here sorry about
+that so if I get the embeddable link I
+can essentially paste this wherever I
+want because it's it's all of this data
+okay okay so I just pasted it inside an
+email and as you can see it put a link
+with you know with the elements the h2
+tag and all that kind of stuff the only
+reason why we don't have the video is
+because nothing is being rendered right
+so nothing's going to work for now
+because we don't even have the API um
+sorry the endpoints itself right so
+because of that nothing is going to show
+but I just want to show you what it does
+itself right so this is pretty much what
+it does you see it's putting the entire
+thing as an embed inside your inside
+your Gmail okay so let's go back and I'm
+going to shrink this page all right and
+now I'm going to go back to our what is
+this the preview page and just make sure
+everything is imported all right nice
+and after this I'm going to have a
+download button okay just for it to look
+nicer really doesn't really matter right
+it's just a download button you can
+change the color if you like probably
+want to fix this as well so this is
+justify content items Center okay that's
+much better and I'm going to also change
+the class name to something a little
+darker okay so something like this looks
+much better all right nice so you can
+also download the file if you'd like all
+right and it's not too difficult to do
+that I'll I'll show you how to do that
+later or maybe uh okay we'll just do it
+later guys it's not important right now
+we don't even need it as part of the you
+know the feature of the app right okay
+so now after this um down here we have a
+div here and one more down down here
+sorry right below this one not the
+second one right below this you're going
+to create another div and inside this
+div we're going to create a tab menu
+okay so tab
+menu which will never show up okay so
+instead of doing the tab menu I'll
+create a custom component and I'll put
+the tab menu inside that okay so go into
+forms and I'm going to create a
+component in here this is called
+tabs and inside this an index. TSX and
+I'm going to say export const tab menu
+equal to an aror function and first
+thing is this component or let me let me
+actually do it this way okay so first
+thing is we're going to need some props
+in here so the first props are the
+triggers the children and the default
+value okay the triggers are a bunch of
+it's an array of strings and children
+again you know react node and the
+default values string as well so let's
+go ahead and import uh destructure all
+of these from the prop so we can use
+them and next in here I'm going to
+render out a tabs component and this
+tabs component is going to have the
+default value not default check sorry
+default value and this default value is
+going to be set to the default value we
+just got in and the class name is going
+to be set to with of full all right
+let's go to that one more time okay nice
+and inside this we now need to have our
+tabs list so tabs list
+component is going to have the following
+class name
+so Flex justify start BG of
+transparent and what seems to be the
+issue we need to import this component
+so I'm going to go in here and I'm going
+to import the tabs menu component
+component and I'm also going to pass in
+the three different um triggers that I
+need so first one is default value I'm
+just going to call this all and triggers
+are going to have a bunch in here so
+first one is all of course second one is
+summary and the third one is activity
+okay so I'm going to pass in three and
+if I expand this okay let's Al refresh
+all right let's move back here cool and
+this is going to need some children
+components inside this so for now I'm
+just going to create something in here
+okay so let's go back to the tabs menu
+and for the tabs list we have to return
+a tab trigger right so inside this
+trigger inside the list itself we're
+going to say triggers do map for each of
+these we want to return a tabs trigger
+component okay if it will it will allow
+me then I can do it but I don't think it
+wants to all right there we go man next
+just really hates me man all right um so
+the first thing is in here we're going
+to get the trigger so let's grab that
+value and we're also going to get the
+key itself so first pass in the key you
+guys know the drill so the key is going
+to be the actually you should never do
+this guys you should probably pass in
+the trigger this is much better let's
+not use the key
+okay next we need the value and the
+value is going to be set to trigger like
+this and the next thing we need is the
+class name and for class name I'm just
+going to capitalize everything say text
+base data State active we're going to
+change the background color okay and now
+inside the tabs trigger we're going to
+pass in the trigger itself so let's see
+what this looks like
+hey look at that really nice right so
+you can switch between these and any tab
+content that you have rendering for that
+specific trigger is going to show up
+down below okay so first let's also
+return the children components and let's
+go back into this right here and for
+this we need to have the um first we
+need to have the values for the content
+right so let's go ahead and render that
+out so first thing is I want to change
+this uh the titles guys I'm going to
+call this AI tools okay and in here I'm
+going to call this transcript and
+finally this one can be the activity tab
+that's fine all right so the AI tools is
+essentially all the stuff we get like um
+taking the title creating a title the
+description and you know pretty much U
+anything that we're trying to do AI
+related okay but one of the AI features
+is going to be inside transcript which
+is uh essentially getting the the
+transcript of the video so users can
+also take that and you know pretty much
+do whatever they want with it right I
+think having a transcript is insanely
+powerful and the reason is because you
+can leverage that transcript to create
+content right so and I have other ideas
+uh as to how to use a transcript like
+for example imagine you had a chat bot
+that could speak to your entire uh video
+right they can ask it questions and
+stuff we would need a transcript for
+that because because we can take the
+transcript we can feed it directly into
+a knowledge base and the knowledge base
+will have the uh answers to any
+questions that the users ask on that
+video super super powerful right anyway
+okay so the first thing that I will
+build right here is the AI tools so I'm
+going to go in here and I'm going to say
+AI tools like this it's a new component
+of course so let's go ahead and copy
+this and right now we're not going to be
+jumping into wiring up whisper AI or
+open AI or anything like that we just
+want to create a uh like a mockup right
+just the uh the layouts and then we'll
+come back to it to wire up the back end
+or anything else we need to do all right
+so once we have these AI the AI tools
+component go down into your Global
+folder I'm going to say AI tools. TS
+sorry not. TSX it's just this and inside
+that we'll create an index. TSX and this
+component is going to again um I'm just
+going to render something in here and
+I'm going to call it AI tools so this
+needs the plan first and the plan has to
+be Pro Plan or free plan right and after
+this we're going to have the
+trial which is a Boolean
+property and then we're going to have
+video ID which is a string so what is
+trial so we want to also give the user
+the ability to essentially
+use one of the AI features just once
+okay to kind of get a glimpse of what it
+can do that's the main reason and for
+that reason the best way to do it is
+just using something called trial all
+right so this is not trial for their
+subscription okay there's there's no
+trial really they only have free tier
+and pro tier but there there's no trial
+okay the only trial here is for using
+the AI tools okay so I just went ahead
+and I'm destructuring all these values
+as
+well um just give me one second okay all
+right and after destructuring here down
+here we're going to render out the tab's
+content okay and I think default value
+all means it's not going to work right
+we want to select the AI tools as the
+default value and then it should select
+that one as the first one okay nice now
+it's selecting right great um why is
+this not shrinking Let me
+refresh okay it's cuz the video was
+taking the whole screen all right so
+going back into our AI tools component
+I'm going to remove this and I'm going
+to return a tabs content component like
+this and inside this I'm going to give
+it the value and this value is going to
+be the AI tools okay next inside this
+we're going to give it the following
+class name so I'm going to hit enter
+here and I'm going to say padding five
+uh just pause and type this class name
+okay and if you want to know what we're
+building here um let me see if I can
+show you so we're building something
+similar to this okay it's not going to
+be exactly like this but something
+similar so we can you know at least have
+options where we can pretty much click
+and you know generate summary and titles
+and things like that okay so it's going
+to look somewhat like this not exactly
+like this okay so let's go back to our
+component and in here first thing is
+we're going to have a
+div and we're going to need a div inside
+this as well and this div is going to
+have width Set uh class
+name what what is this okay class name
+and in here we're going to be it's going
+to be with
+8x2 and inside this create an H2 tag
+with the class name text of 3 Excel font
+Das bold and in here we're going to say
+AI tools okay just like that nice and
+after this H2 we're going to have a
+paragraph tag in here called take your
+video to the next level
+or the next step with the power of AI
+okay power of AI sounds better all right
+nice then after this we want to
+essentially look at the tier that they
+have and then depending on that we want
+to return a button okay so please follow
+through with me so after this div down
+here we're going to say plan if it's
+equal to
+free then we're going to do something
+here like this or we'll do something
+else right here so if it is equal to
+free then we want to make sure they're
+not on the trial okay and if they're not
+on the trial again we're going to return
+something here or we'll return another
+condition so if they are not on the
+trial then we're going to return a
+button component okay from components
+and in here we're going to say class
+name and set this to with of 4 by 12
+okay margin top of two text - smm okay
+and inside this button we're going to
+essentially render out a loader that
+says try now okay it's a loader and uh
+inside that we are going to have try now
+right so let's import our loader
+component and for state is pending we're
+not going to have this right now so I'm
+just going to set it to false and let's
+go up top and I'm going to say work in
+progress and we need to set up the
+AI why did a not show up okay the AI uh
+AI hook okay so we're going to set it
+just like that and just for now I'll
+also maybe just remove this so we can
+see what it looks like Okay cool so we
+have a button that says try now like
+this and after this button I'm also
+going to um I might also want to render
+out a button for users to pay right so
+let me see what I can do for that or
+maybe I'll just create another button
+down below for now and I'll call this
+pay and I'll just hide this
+comment if it'll allow me to okay pay
+button so work in
+progress pay button okay and we're just
+going to have a pay now or something
+like this okay we'll figure out what to
+put in there all right looks great and I
+also noticed there's no gap between
+these elements which looks really bad so
+I'll go up here and I'll create another
+uh maybe like a
+div and I'll move all these buttons into
+this div okay and I'm going to set it to
+class name Flex items Center justify
+between gap of four if we need okay we
+don't need a gap really um let's just
+say justify between and see what happens
+okay for width we'll remove the
+width okay that looks
+decent okay nice now if we grow and
+Shrink that tab looks so much better and
+we can give this a gap of
+four okay nice now maybe for the pay
+button we can give it some different
+styles maybe we can call the variant and
+maybe I'll just give it secondary
+something like this right looks great
+awesome now after this button down here
+we're also going to have another button
+called generate now so I'm going to copy
+this same button here where is this copy
+this button and after this uh div so
+right here we have a div right after
+this I'm going to show another button
+that says generate now okay something
+like this and this is essentially going
+to help us generate the AI transcripts
+or whatever that whatever tool we're
+essentially clicking on right or maybe
+we can just put this button inside this
+guys why do we need it here right so let
+me drag this and put it in here so
+generate now okay looks nice and this is
+so let me just tell you why we need the
+button so first we needed to generate AI
+features but we're using this button
+only if they're not on the free tier
+okay so if they have a paid tier then
+this button will apply all right okay
+cool so next I'm going to scroll down
+here after this div I'm going to create
+another div and give it the class name
+of flex justify between okay and inside
+this we'll create another div and we'll
+give this a class name as well we'll set
+this to flex Flex D column items D
+Center and then we need text- Center as
+well we need text
+at a different color so please pause and
+type the color with me okay and then I'm
+going to set this to Gap y of two and
+then text of SM I made a mistake here so
+let me just fix this Y 2 text SM and
+this should be good to go and inside
+this I'm going to use my video recorder
+duone icon so I'm going to import the
+duone icon like this and I'm going to
+set the width and set this one equal to
+36 and the height and the height will be
+equal to 36 as well okay so let's just
+take a look and see what that looks like
+it kind of looks horrible and I will see
+how I can fix the design but let me just
+get some stuff up and going first and
+then we'll get to that so I'm going to
+say generate video summary for example
+okay and then I'm going to have some
+more buttons in here uh one is going to
+be the create and read video button so
+right after this div I'm going to create
+another one for create and read video
+and then download icon okay again this
+is just for uh design sake doesn't
+really matter so I'm just going to
+import something in here and let's
+refresh okay looks great but I'm going
+to need to fix the UI looks like
+something is wrong here so let me
+quickly fix that as well all so I just
+made some changes here and this makes it
+stand out a little bit more and all I
+did here for the AI tools was I just set
+um a element here and I gave it a
+background color and I just created one
+div on top to essentially you know
+handle this part right and then I
+created a div to wrap all these elements
+so one div for this one div for this and
+one for this I had a left div and a
+right div okay left if right div same
+thing and I just use flexbox so you can
+pause the screen and you can type this
+out or you can try to take it up as a
+challenge and try to build something
+that looks similar to this or just use
+your own design skills that's fine as
+well or you can just copy it from GitHub
+okay so now I'm going to save us some
+time I'm just going to go back real
+quick this essentially does not do
+anything so it's just styling right so
+it doesn't matter too much just get
+something in for now okay so now right
+below this I'm going to have another
+component called video transcript okay
+and this video transcript comp component
+is going to have the transcript prop
+right here and this transcript prop is
+going to get the video description we're
+just going to pass that into it so open
+up your folder structure create a folder
+inside your Global components called
+vide transcript and create an index. TSX
+and in here we're going to need the
+transcript as the as the prop right it's
+a string and I'm also going to
+destructure it in here and then I want
+to create a tab content element that
+goes right in here and this is going to
+have the um the value set to transcript
+and for now all we need to do is render
+out a paragraph in here that will show
+the transcript okay and right now we
+have no description so it's just going
+to say no description all right cool
+that's pretty much it also I realized
+this weird bug here and I don't know
+where this is coming from it's just
+something CSS related I see this thing
+at the bottom and I don't know where
+it's coming from but if I turn off one
+of this it goes away and if I turn off
+one of this it still shows so is it this
+like I'm really confused if it's if it's
+the video transcript what seems to be
+wrong inside the video transcript like I
+really don't know what's what's wrong
+here it's still a tab content and I
+imported it from the right
+folder and H just not sure what's going
+on but it just looks like a bug because
+I'm able to also kind of swap between
+elements right so something just seems
+off maybe you guys can take a look at it
+and let me know what's going on but I'm
+not too bothered about it I mean it's
+still working the way it's intended to
+right but anyway yeah this is this is
+annoying me now actually whatever guys
+all right so I just take a look at it
+see what's going on there all right so
+let's go back now and after this we're
+going to need an activity panel and this
+is where users can essentially comment
+on the video okay so for now I'm just
+going to create something in here uh
+with the value activity okay and I'm
+going to get back to this later cuz I
+need to set up some stuff before that so
+I'm going to say Activity Set up
+activity okay like this nice we have a
+lot of work in progress Flags so I'll
+also take a look at that and just keep a
+keep an eye on it to make sure we're not
+Crossing too many but I think so far
+this should be good to go so I'm going
+to take a moment to quickly solve all
+our work in progress Flags because we
+have a bunch right the first one and the
+way to actually do this is hit command
+shift F on Mac I'm sorry I can't really
+help Windows people okay and in here
+you're going to look for work and
+progress like this and I'm just going to
+select these two all right or you don't
+even need to it's fine it's going to
+give you all different options and the
+first one is AI hook this is okay uh add
+loading States I see this inside folder
+and if you scroll down inside is uh
+inside the loader we have to pass in the
+is pending right so you can do that and
+then you can remove this nice then we
+have uh wire up invitations this is fine
+the invite button that's okay as well
+and then we have the upgrade button this
+is going to need stripe we're not in
+stripe yet uh videos logic of course we
+haven't or have we actually done the
+videos Logic Let me just take a quick
+look I think we're good to go on this
+one so I can just remove this work in
+progress flag right here okay and then
+we have wire up date this one is done as
+well cuz we already completed that
+upgrade button notify I first view we'll
+get to this in a second and set up
+activity we'll also have to get to this
+so I think everything else looks good
+let me just make sure one more time all
+right good job guys all right guys now
+before we move forward I just want to
+give a big shout out to stream who's
+also the sponsor of today's video now
+stream gives you access to a bunch of
+really cool apis that can allow you to
+pretty much speed up your web
+development process or your SAS
+development process now stream is
+essentially the foundation for realtime
+inapp experiences so whether you're
+building chats or activity feeds or even
+video calling features inside your
+application streams apis and sdks are
+built for this so they're built for
+developers who pretty much need reliable
+High Performance Tools that can scale so
+stream now Powers over a billion users
+across apps that are developed by SAS
+developers just like yourself at the
+moment they offer three different type
+of apis that you can leverage and you
+can use this inside opal guys you could
+literally offer more value to your
+clients or even if you have another SAS
+application you can leverage streams
+features and go live much faster than if
+you needed to build all of these
+applications from start to finish right
+so these features will definitely take a
+very long time I mean you guys can see
+how long it took us just to wire up
+authentication this is going to take you
+even longer than that because it's
+real-time support and everything scales
+so first you can leverage the chat API
+if you want something that's fast
+customizable and scalable right and
+streams chat API supports messaging for
+social apps collaboration tools live
+streams and so much more now they also
+offer sdks for different type of
+programming languages so if you're using
+Swift cotlin or react native and there's
+more of course but if you're using
+different languages you can use the same
+API so what you get is essentially a
+pre-built component that is fully
+flexible so you can customize it and
+it's also scalable and on top of that
+it's tested that means you don't have to
+spend time building and then testing
+everything and I'm sure you want to
+spend more time towards just building
+the application in general and getting
+your product out there as fast as
+possible so they can handle all of the
+workload for you that way you don't have
+to focus on building something that's
+scales now their chat API also handles
+one-on-one conversations group and
+Community chats but the coolest thing is
+it also has a buil-in moderation for
+safety now the next awesome feature is
+the videos API so if you're looking to
+build realtime video and audio
+experiences they have a solution for you
+okay because their solution their API is
+optimized for low latency and high
+quality calls so everything is going to
+feel premium so you can use this feature
+inside opal as well let's let's say if
+the prospect wants to also communicate
+with the business owner you could have
+something like this in here or let's say
+if you wanted to host probably webinars
+I think that's a really cool idea what
+if business owners can host webinars
+inside opal and you can also use the
+chat feature where users can text in
+real time you know ask questions and I
+think this is a great opportunity for
+marketers to also leverage in their SAS
+as well with the video's API whether
+you're building one-on-one chats or
+one-on-one video calls or even large
+group conferences stream offers flexible
+Solutions with Advanced features so you
+can leverage them inside your
+application for pretty much any you know
+given situation right they also have
+picture and picture and custom reactions
+which I mean you can literally build
+whatever you like right so I think their
+videos API and their video streaming
+capabilities is going to be very helpful
+for your SAS application if you want to
+get things out as fast as possible and
+you don't want to care for you know
+building a scalable back end or building
+the front end and testing everything and
+all that kind of stuff now the next
+feature is the feeds API and I hope you
+remember we're also building an activity
+tab inside our application now if you
+want this activity tab to scale you're
+going to need to have a backend system
+that can handle real-time data so for
+example let's go back to our webinar
+experience so if you have have 50 or
+60,000 people who are watching a webinar
+all at once chatting at the same time
+you're going to need to build a backend
+that can scale with this component so
+the feeds API essentially gives you the
+ability to not only do this but they
+also give you realtime features so
+everyone can see what's happening inside
+that webinar so Under the Hood stream
+uses go and rocks DB so essentially they
+save your data and optimize it so it's
+fast and consistent regardless of the
+load now my favorite part of streams
+sdks and apis is they follow a developer
+first experience which means it's
+flexible it's performant and it's made
+to be easy to understand okay you can
+integrate it into pretty much any stack
+of your choice and you can customize all
+the UI components and you can rely on
+clear and detailed documentation so they
+show you how everything works and it's
+step by step now stream supports any Tex
+stack so so you can use it in this
+project as well you can use it in opal
+in grupal in you know plura or any of
+the applications that we have created on
+web prodigies and it's going to work
+because stream supports any Tech stack
+of your choice and of course guys this
+doesn't only work for web applications
+it's also for Native applications as
+well so I think how stream makes this
+possible is they probably built
+everything on the edge Network right so
+essentially they have multiple Global
+points which give you access to their
+apis and it's almost instantaneous that
+your users don't feel the delay at all
+and this pretty much gives you like
+99.999% uptime all right so handling
+millions of concurrent Connections in a
+single channel is not going to be a
+problem with stream and streams
+architecture is designed for this it's
+designed for highs scale low latency
+because real time should always be in
+real time right you don't want real time
+to be 5 seconds from now and of course
+they also have security bakon with
+compliance to S SO2 gdpr and hippo
+compliance standards so they essentially
+offer you the endtoend encryption
+experience and all your data Frameworks
+can trust them right but yeah if you're
+ready to start and you want to use
+stream API for this project it's
+completely free to get started there's a
+link down in the description you can
+click that link and it's going to take
+you into getstream.io where you can
+essentially leverage any of the apis
+that you want for groupal or any of the
+projects that we built okay all right
+now I'd like for you to take up a
+challenge now of course if you don't
+know how to do this I will show you
+exactly how to do it but I want you to
+also render out the component which is
+the video component that we just created
+inside our dashboard as well because
+right now we only Built the preview
+version that means when we share a link
+to someone else they will see the
+preview version and not the dashboard
+version because they're not logged in so
+I'd like for you to try to render the
+same component inside the videos route
+so just to give you some context as well
+you would want to create a folder called
+video inside workspace ID and inside
+that you want to create the video ID and
+ap. TSX and our video component s should
+essentially load inside this page. TSX
+okay so go ahead pause this video and
+give it a shot and if you don't know how
+to do it I will show you exactly how to
+get this answer all right awesome
+hopefully you got the right answer if
+not this is exactly what you need to do
+now the first thing is you're going to
+notice the video ID is also getting
+getting printed in here and that's a
+little Annoying I get it and you could
+essentially go into the global header
+and you could change that if you'd like
+but for now I'm just going to keep it in
+here okay because it shows the video ID
+and I can also copy this anytime I want
+so I thought maybe it might be useful
+all right but essentially all you have
+to do is first you want to go down to
+your preview page. TSX just copy
+everything in here then you want to go
+into your workspace ID right here
+dashboard workspace ID create a folder
+called video and inside that you want to
+create the video ID uh Dynamic folder
+and inside that Dynamic folder you're
+going to create the page. TSX okay now
+that's pretty much it you don't really
+have to do anything else crazy um the
+only other change I made was there there
+used to be some padding and um I just
+removed it okay so I removed the padding
+of X which was 10 or 20 and that created
+some weird indent so I've removed that
+and it sort of fixed a lot of the
+problems okay so you can remove that if
+you would like I just removed it so it
+looks uh better but if not no worries
+and that's it so now you're rendering
+this component inside the dashboard
+itself now there's one more change you
+need to make and that change is when the
+user clicks on the video itself right
+because right now if let's say I clicked
+on this video it's taking me into this
+that's because I made the change but for
+you it's going to take you into the
+preview page so what you would need to
+do for that is first you need to scroll
+down into your video card component so
+I'm going to search for video I'm going
+to go to video card. TSX and down here
+you're going to find a preview slprs ID
+right
+props.for ID SLV video slprs ID so when
+the user clicks on this video uh on the
+video itself it's going to take them
+into the video not the preview link okay
+hope that makes sense and that's pretty
+much it okay so hopefully you made this
+change and great job to you if you got
+the right answer the next thing I'm
+going to do here is I'm going to shrink
+everything going to go into Source into
+app into dashboard and I'm going to
+create uh inside the workspace ID I'm
+going to create the billing page okay
+page. TSX I'm not going to go crazy in
+this page but if you want you can take a
+look at the design file the figma mockup
+and I put some really really nice
+designs in there so you can translate
+that if you want into um your
+application okay but for now I'm just
+going to call this billing page like
+this and this billing page is we're
+first going to need to get the payment
+information of the user of course we
+don't have this setup but um all we need
+to do is just essentially get their
+subscription plan that's it so we can
+technically still make this work so go
+into user and at the bottom we're going
+to say export const get payment info
+which is going to be an arrow function
+and in this all we're going to do is
+we're going to look at the current user
+that's logged in so first we're going to
+say try catch and on top here we're
+going to first get the current user and
+then if the user does not exist we'll
+return 4 404 and also change this to an
+async function because we're using await
+here and then we're going to get the
+payment from the database so we're going
+to say users. find unique okay so we're
+going to say const users. find unique
+for uh so sorry and await client. user.
+find unique and then inside this we're
+going to say for the clerk ID so where
+the clerk ID is of type ID and what do
+we want to select sorry guys this is
+user. ID not just ID and we want to
+select the following information we want
+their subscription we want to select the
+plan info all right and we're going to
+set this to true so that's how we get
+the plan info and then down here if we
+received everything we're going to
+return 200 and return the the data but
+if something went wrong we'll return 404
+or 400 sorry okay now let's go back and
+inside this component I'm going to first
+get the payment info of the customer so
+I'm going to say get payment info and we
+need to change this component to an
+async components as well and now that we
+have this data we can render it out okay
+so first this div right here the first
+div you see is going to have the
+following class name so I'm going to say
+class name and let me just copy this cuz
+it's not too big but I don't want to
+type in make spelling errors but just go
+ahead and type in this class name to
+give it some styling and let's also try
+to navigate into our billing page so
+let's go into billing okay awesome it
+took us to the billing page and I see
+something is wrong here what seems to be
+the problem let me just take a quick
+look guys just give me a second okay so
+the problem here is inside our Global
+header component which is under the
+globals folder right here we're
+essentially getting the first element
+and the first element is going to be the
+backslash right so we're going to need
+to change that to the first element so
+we're getting the second one technically
+and then we need to start from the
+second element onward so from the from 0
+1 two okay so this is zero this is one
+this is two so essentially starting from
+later on and that way we're able to
+remove the backslash and also capitalize
+the first character okay so let me go
+back and make sure library is working
+fine now
+this should work good all right and if I
+go to the homepage I'm not going to have
+anything I think it's just going to
+throw an error okay it's going to throw
+an error that's fine but um what other
+okay we don't really have any other
+Pages other than the folder so let me
+try to click on folder okay it says my
+library this is fine and it shows a
+folder name okay cool awesome all right
+so now let's go back to our building
+page and I'm going to close this here
+and now we can essentially continue from
+this section okay so inside the Billings
+page first thing is I'm going to have a
+div with an H2 and a paragraph So div H2
+paragraph it's going to be text to excel
+it's going to say current plan and in
+here we're going to say your payment
+billing okay what seems to be the issue
+here why is it still showing okay it was
+just taking some time to reload and next
+we need to have another div that shows a
+subscription plan along with the name of
+the plan okay so down here I'm just
+going to say div H2 and paragraph again
+so in here I'm just going to show the
+plan that they're on and right now this
+user is on a Pro Plan right because I
+already upgraded them uh through the
+schema right sorry not through the
+schema but through uh through Prisma so
+because of that they're just
+automatically upgraded that way we're
+able to see all these features but right
+here I'm just going to say $99 or 0 per
+month and down here I say standard
+subscription of course please feel free
+to change this if you'd like um you can
+also you know render out exactly what
+their plan is so free plan or Pro Plan
+that might probably be better right so
+let's go ahead copy this information and
+I'm going to render payment dot the plan
+itself okay so Pro Plan like this okay
+nice this probably looks good um or you
+can just keep it like this I think the
+plan just makes it look
+weird all right nice that's it very
+simple you don't have to go crazy and
+overboard but if you take a look at the
+figma mockups which you can grab from
+the description I gave some really nice
+designs so you can use that and you can
+pretty much make that production ready
+right all right so now that the billing
+page is done let me see if I can create
+any more pages here okay let's create
+the notifications page so I'm going to
+say notifications like this and inside
+that I'm going to create our page. TSX
+and in here let's return something and
+call this
+notifications all right awesome and
+inside this first we're going to need to
+get some data right so we're going to
+need to use usequery data and of course
+this is going to become a client
+component so I'm going to say use uh use
+Query data and I'm going to get all this
+data from here or maybe I can try to
+just use the query client and try to
+prefetch the queries here so here's what
+I'm going to do guys so first thing is
+I'm going to create I'm going to import
+the server action get
+notifications then in here I'm going to
+say query equal new query client that
+way we don't have to make this a client
+component and then I'm going to say
+await query. prefetch queries user
+notifications okay and down here we're
+going to say query function get
+notifications and we're going to we
+don't even have to invoke this we can
+just remove this because it's a function
+right we can just pass the function
+itself and
+now uh we can I think we might be able
+to will prefetch query actually return
+anything let me just take a look all
+right so I think inside our code we're
+actually
+prefetching let me take a look so user
+notifications okay we're actually
+prefetching that guys we don't need to
+prefetch again so it does make more
+sense to just use use Query data okay I
+hope you understood why we're doing this
+and if you don't know the reason is
+because we already prefetched the data
+right so if we do make this call we're
+going to instantly get the data it's not
+going to take time to load anything so
+we're uh we're okay with changing this
+to a client component okay so I'm going
+to say use clients all right and
+essentially use Query data and this
+one's user notifications and we're just
+going to pass in the same callback
+function in here okay now the next thing
+is I want to do the same type casting
+and I also want to rename some stuff so
+down here I'm going to say const data as
+notifications okay and I'm going to
+provide the status like this and this is
+going to be equal to notifications
+and this is going to be uh typ cast it
+as the following so please type this
+with me so first we're going to say
+status is number and the data is an
+object and it's going to be uh inside
+this we're going to have notifications
+and that's going to be an array of this
+object which is ID user ID and content
+okay that's pretty much it so it looks
+like we have some uh something okay just
+remove this s here and this is the
+notification and this is notifications
+okay cool now if status is equal is not
+equal to 200 so something happened with
+this so if status is not equal to 200
+then we're going to return a div okay
+and this div is going to have the class
+name
+Flex Also let's go to the notifications
+page so we can see what's going on all
+right let's just give that a second to
+spin up okay so of course we can't make
+this a client component right so I mean
+we can't do async here so let's remove
+that and let's
+refresh all right nice
+so um let's go back I don't know why it
+sent me back to billing all right so
+down here this is going to be Flex
+justify
+center
+items Center and then height of full and
+then width of full as well okay and
+inside this we're going to create a P
+tag and we're going to say no
+notifications okay all right awesome
+there we go now if there were no
+notifications then we have to show
+something right so what are we going to
+show well first we're going to create a
+div here we're going to set it to flex
+and flex of column then we're going to
+Loop over all of our notifications so
+over this one right here notification
+we're going to Loop over that and we're
+going to grab notification from there
+and we're going to say map and for each
+of them return a div and for that div
+we're going to return an avatar okay so
+I'm going to say
+Avatar Avatar fall back the user I if
+nothing
+exist and then down here I'm just going
+to say the content so what is the
+message of the notification and if you
+want to see what this looks like it's
+going to look something very similar to
+this one right here where is that there
+we go okay so we're going to have
+notifications just like this all right
+you can do much more advanced stuff like
+have the date time all that kind of
+stuff no problem but this is the basic
+this this is pretty much the basic of
+what you need right the base of what you
+need okay nice so the next page that
+we're going to be building is the
+settings page so open up your folder
+structure create a folder called
+settings and inside that create a page.
+TSX Now using tsrce I'm just going to
+return settings page like this and I'm
+going to rename it to settings page okay
+don't worry what you're I mean what you
+see right here I'll explain in a second
+but just do as I say for now okay now
+once this is done go into your Prisma
+schema and just I mean just make sure
+cross check that you have first view
+Boolean and it's set to false okay cuz
+initially I had it set to true so just
+make sure it's set to false so what is
+this
+feature if you were sending videos to
+your clients wouldn't you like it if you
+had a notification being sent to you
+saying someone just viewed your video
+right that would be great so this
+feature essentially allows us to keep
+track of the first person who views the
+video and all the user has to do is go
+in here and turn on this switch
+component and that essentially will turn
+on this feature for every video in their
+in their dashboard okay so the first
+thing is we're going to create a state
+here so I'm going to shrink everything
+so it doesn't confuse you too much we're
+going to create a state called first
+View and set first view as well and this
+is use state in here and the default
+types are undefined or Boolean so I'm
+going to pass an undefined right in here
+and the reason is because the way shats
+and UI has switches setup is horrible I
+hate it all right I wish they get to
+change this hopefully sometime in the
+future but that's the first thing okay
+you want to create a state now don't
+worry about this theme it's just a bonus
+stuff just some bonus stuff that I put
+in here in case you want to add it for
+into your application and I'll give you
+some instructions on how you can use
+this as well so the first thing is when
+we load this component I want to create
+a use effect that will fetch the data
+that will fetch information whether this
+component has to be on or off okay
+whether the user turned this feature on
+or off by default so we're going to have
+a function here called Fetch data it's
+going to be an async function and we're
+going to invoke this function down here
+immediately inside of use effect now
+next thing we want to do is we're going
+to pass in the first view in

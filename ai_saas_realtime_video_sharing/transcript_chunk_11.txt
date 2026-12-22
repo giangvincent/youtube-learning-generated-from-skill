@@ -1,0 +1,1185 @@
+ here okay
+and if the first view is not equal to
+undefined we also want to return right
+because we don't want to always keep
+fetching information what seems to be
+the issue here let me just take a look
+sorry guys it's not equal to undefined
+then we'll return so what this means
+is if the user has already fetched the
+information then we don't want to
+refetch again okay so if I refetch let's
+say if I refresh like this it's going to
+make one call in the beginning and it's
+going to populate this value because
+we're fetching data and after that if
+I'm changing it here based on what's In
+inside this dependency array it's not
+going to refetch every single time so
+that's why I'm returning it right here
+and that's why this undefined is going
+to help me okay hope that makes sense so
+what are we doing in here very simple we
+have a server action called get first
+view so let's go ahead and create that
+so inside your users. typescript inside
+actions you want to create this function
+called export const get first view it's
+an acing function and this function has
+a tri catch block and inside the try
+first we're going to get the current U
+user once we get the current user if the
+user doesn't exist send a status of 404
+saying error uh I mean an error took
+place right then if the user does exist
+we're going to go into our user table
+where the user's clerk ID is the same as
+the user that's logged in and then we
+want to select the first View and return
+it back so that way we can tell whether
+the user had this option turn on or off
+now if we got data we'll return 200
+along with that data
+okay that's it and then here return 400
+if everything's wrong you guys know this
+I'm not going to explain that stuff okay
+so going back in here that's all we're
+doing we're making the call then if the
+response is 200 we're going to set first
+view to response.data so if it's true
+it'll immediately set it so if I refresh
+because it's false right now it's
+turning it to the false option if it was
+true and if I refresh it's going to turn
+it to the true option okay awesome so
+let me quickly just undo this nice and
+let me refresh cool so I hope that makes
+sense that's pretty much all we're doing
+in there okay
+now when we first load we want to turn
+this off okay we want to turn this off
+because it's going to take some time to
+render that out right so first thing
+we're going to return is an H2 tag for
+the for the title here I'm just going to
+call it video sharing settings and a
+paragraph tag for this detail and then
+we're going to have the label and the
+switch okay this switch component is
+going to need to have that option in
+there which is disabled if first view is
+equal to undefined so when we're first
+spinning this up uh when you're first
+spinning this up not off first spinning
+this up if you look at it it's going to
+be gray out let me see if I can zoom in
+a little bit more okay you see when I
+refresh it's grade out right and I can
+see the um the um disa disabled cursor
+right that's basically what you want now
+once the user changes this so if they
+click on this then we want to only use
+this value nothing else so this state
+that was used in here so this one okay
+so how do we do that on check change has
+to be set to switch State okay and
+switch state is a call back function so
+when the user changes something we want
+to essentially
+get some value right we want to fetch
+information and then when the user
+clicks on this you can set first view to
+um to the opposite of what we have
+stored or you can do the same thing
+inside set on check change right but the
+reason why actually we can't do that guy
+sorry about that so when we first load
+right when we first load if we are
+fetching
+information right here if you first load
+this gets invoked once so that's why I'm
+not going to do this onclick stuff
+inside this as well because if it gets
+fetched once it's going to immediately
+reverse what I have stored okay so
+oncheck change is going to be a a call
+back function let's leave that for now
+I'll get to that in a second disabled is
+going to say first view equal undefined
+and checked is going to be first view
+okay so based on the state we're going
+to have this on or off that's pretty
+much it now on click here is essentially
+when the user clicks on this we're going
+to turn this off that's it okay now
+let's go all the way up here now let's
+look at the switch State all we're doing
+is we're making another server action
+called enable first View and we're
+passing in the value the checked value
+that is stored inside the switch State
+uh switch component and if we got a
+response we'll just show a toast message
+that's literally it okay so let's go
+into enable first view all we're doing
+is we have a TR catch we're getting the
+user info if user doesn't exist return
+44 then we're going to go into user and
+we're going to update the uh for this
+specific user where the clerk ID is like
+the user ID and then we're going to
+change first view to the state that we
+just passed in and that's it just return
+200 back okay that's literally it and
+now this works amazing so if you refresh
+you see it takes a second to load but it
+has the data so here's a challenge for
+you you don't have to do it right now
+but something you can maybe keep for
+later I want you to improve the user
+experience right now when we get data
+we're doing it client side which means
+it's going to take some time you can
+either have a loading state that looks
+slightly better or what you could do is
+you could pre-render all of this data
+pull that data and then load it
+immediately in here so because this is a
+client component and this component down
+here the switch component is a client
+component I need to change this to a use
+client component right so because of
+that we have to Al fetch data client
+side so see if you can figure out a way
+to improve the performance and maybe
+improve the use experience just a little
+bit more but that's not the Focus right
+the focus is to get maximum value out of
+this feature now I also added a bonus
+feature in here called use themes and
+you will get this of course when if
+you're getting the license or you're
+just purchasing or just getting the
+GitHub uh repository to take a look at
+the code you will get access to this all
+right essentially it is a theme creator
+where let me see if I can turn this on
+and you're going to have three different
+type of themes okay which is system mode
+light mode and dark mode so you can use
+this to toggle between them okay looks
+really nice and looks per professional
+as well so that's why I just put that in
+there we actually use that in one of our
+past projects so you can use that for
+this video okay for this project as well
+all right cool now next thing we want to
+do is now that we have this turned on
+let's see if I can complete maybe the
+activities tab right so let's go into my
+library okay so this is our video file
+file looks great but we need to change
+the activities tab right so first thing
+is I'm going to go into my Prisma schema
+and I want to add a property now I think
+you will not need to do this CU you
+would probably I mean if you copied it
+from the GitHub you're probably not
+going to have this problem right but we
+need to add comment which is going to
+have another model called comments okay
+and it's an array of this comment so
+let's go ahead and create that comment
+model as well the comment model is going
+to look like this right below here so
+going to have ID the comment itself
+created at let me bring this all the way
+down we're going to have reply which is
+a nested comment so a reply can have a
+bunch of comments in it as well right
+and then we want to have the comment
+this one is essentially just relation
+stuff and the common ID that we're
+speaking about and then this is also
+attached to a user so we're going to
+have user and user ID and then we're
+going to have video and video ID because
+the comments are going to be for a video
+right and then that's it and then the
+created ad you guys already know about
+it so let's go back and now that we have
+that we have to open up our terminal and
+we want to say bun X
+Prisma generate going ahead enter and
+then bun X Prisma DB push okay there we
+go all right I think I made a spelling
+error just one second okay it's bun X
+Prisma space DB space push okay so once
+that's that's done now all of our
+schemas will have that value okay next
+next thing we need to do is we're going
+to create a component in here called
+activities okay and I'm going to copy
+this name okay and we're going to open
+up the folder structure and let's go
+ahead and build out this component so
+inside the preview tab you can create or
+where wherever we have the video
+transcript okay we have a separate
+component for that so I'll create
+another component in here called
+activities okay and inside that an
+index. TSX let's return a component and
+I'm going to change this to activities
+now this is going to need first the
+author and the video ID so I'm going to
+grab those props and I also need to
+destructure these props from here okay
+nice and once this is done let's go back
+and also make sure we import this
+component so inside index. TSX I'm going
+to import activities component like this
+nice now this component is going to need
+those props so let's go ahead and pass
+in those props first so we're going
+going to say workspace ID sorry guys not
+workspace ID let me see what we need the
+author is going to be the following it's
+going to be video. user. first name and
+we're just going to set that as string
+and then next we need the video ID
+itself so I'm just passing that in in
+here okay now if I click on the
+activities tab I should see the
+activities panel in the um at the bottom
+now click on activities and this is
+going to need the tabs content component
+so let's remove this and render a tab
+tabs content component and let's import
+this component as well and I'm going to
+change this to activity so now if I
+click on this it's going to show up you
+see this is really weird it's create
+it's creating a container for for each
+element and I have no clue why it's
+doing this but it's it's really
+bothering me hm or maybe that's how it
+works I don't think so
+right is that how it works guys I don't
+know anyway I don't really care because
+it does the job so I'm happy anyway so
+let's go into this component and the
+first one is we're going to create a
+comment form right we need the input
+field so we're going to need a comment
+form and then we're going to Loop over
+all comments and render out a comment
+card so two sections so first let's go
+ahead and say comment
+form okay just like this and let's go
+ahead and build this common form so copy
+this Title Here open up your folder
+structure and in here I'm going to say
+comment Dash actually inside forms I'm
+going to create a folder and say
+comment Das form and inside this index.
+TSX and schema. typescript so inside my
+index file let's quickly return a
+component and I'm going to rename it to
+comment form and then I'm also going to
+go ahead and build out my schema so for
+the comment form we're only going to
+have the comment which is a string right
+so I'm going to first import Zod so
+import Z from Zod and next I'm going to
+export const create common schema which
+is going to be Z doob and we need to
+provide comment which is z. string.
+minimum of one character and the message
+is comment cannot be empty so let's go
+back and also import the comment form
+component
+first okay awesome this is inside
+activities and inside this now we can
+pretty much build out the comment form
+itself I hope you guys remember in order
+to create a form first we're going to
+need to use the use Zod form hook right
+now we also need a bunch of other stuff
+like the video ID the comment ID and
+whatever we're trying to like we also
+need the is pending States right errors
+and all that kind of stuff so the best
+way to do this is because we're going to
+need react query and all of this let's
+put it into a hook okay so scroll down
+here and I'm going to create a hook
+called use video comment so down here
+use video okay and inside this I'm just
+going to call it use
+videos video sorry guys so use video.
+typescript okay now I'm going to export
+H use video comment and this is going to
+be an aror
+function all right nice and this aror
+function is going to need two things the
+video ID and the comment ID so let's go
+ahead and grab those and inside this
+first thing is we're going to use use
+Query data because we need to get some
+data okay so we're going to say use
+Query data and we only want the user
+profile all right so we're fetching for
+user profile information and once we get
+this response down here we're going to
+destructure data from this so we're
+going to say data is going to be rename
+to user okay we're going to destructure
+this and we're going to also get status
+from that okay and then we're going to
+typ cast this and say status number data
+is ID and image that's pretty much it
+now after this we're going to need use
+mutation data so let's say const data
+equal to use mutation data we're going
+to invoke this and in here first we need
+our mutation key this is a new comment
+the next one we need why did this not
+import why is it panicking hello okay
+sorry guys this is not an object this is
+just a function with different
+parameters right
+and after this we're going to need a
+callback function that's going to help
+us create the comment and or any replies
+so I'm going to say Arrow function and
+I'm going to create a server action
+called create comment and reply and I'm
+going to pass in the user ID the data in
+the comment the video ID and the comment
+ID as well okay now after this we also
+we're also going to need the mutation uh
+ID not mutation ID we're going to need
+the what do you call this one the query
+key key right so I'm going to pass in
+the query key which is video comments
+and then finally a server action that's
+going to help us reset the form okay not
+a server action guys sorry this is the
+call back right so on success we're
+going to have a callback function that's
+going to help us reset and reset is
+going to come from our uh from use
+mutation sorry guys not use mutation
+we're going to get reset from use Zod
+forms okay from use form hook basically
+so right now I'm just going to say reset
+for now because we're going to need it
+anyway and then I'll come back to this
+so it doesn't scream at me okay so up
+here first thing is let's go ahead and
+use Zod form very simple setup so we're
+going to say use Zod form import use Zod
+form and first thing is we need our
+schema that we just created and we also
+need the mutate function right now where
+is our mutate function going to come
+from it's going to come from our use
+mutation hook so first thing is let's
+move this up top here okay and down here
+use mutation data is going to give us is
+pending and mutate so let's grab this
+now we can pass it into Zod form okay
+now we need to also create This Server
+action so let's go ahead and open up our
+folder structure and I'm going to scroll
+up to users and down here I'm going to
+say export const create comment and
+reply and this is going to need a couple
+parameters we need the user ID the
+comment the comment itself the comment
+ID and the video ID and in here first
+step you guys know we're going to create
+the TR catch block right uh why is it
+not showing okay TR catch and first
+thing is let's get the comment so I'm
+going to say const reply or comment
+whatever that's fine equal
+await client. comment oh need to change
+this to an async function okay client.
+comments. update
+where the ID is equal to the comment
+ID and then we want to get I mean we
+want to update some data not get data we
+need to update some data and the data
+we're updating here is we're going to
+set reply and we're going to create a
+reply we're going to pass in the comment
+we're going to pass in the user ID and
+we're going to pass in the video ID okay
+nice now at the bottom if everything is
+successful the reply was successful
+right here we're going to return to 100
+and we're going to say reply posted okay
+now we also need to create a new reply
+so essentially if this reply already
+exists then we're just in a way we're
+just updating that comment right but if
+the reply does not exist then we need to
+create a reply down here so we're going
+to say new comments equal await client.
+video. update for this video ID and
+we're going to create a new comment so
+what seems to to be the problem here
+okay so for some reason bun X Prisma
+generate did not win uh did not did not
+work so I'm going to say bun
+X Prisma
+generate and I'm going to hit enter okay
+and then I need bun X Prisma DB push so
+hopefully this does not cause okay there
+are no problems all right we're good to
+go my server is still running nice let's
+go back okay that solved my problem so
+it was just Prisma okay so anytime
+anytime you get this error just make
+sure your schema is up to date and your
+and you did Prisma generate okay so at
+the bottom if we have a new comment
+everything was successful in here then
+we're going to return this back okay
+still looks like something is wrong guys
+okay so I made a spelling error maybe
+that's what's causing it so this needs
+to change to comment okay not comment
+it's comment with a capital all right I
+think this is what it needs and then
+you're going to create the following
+data okay I think this is better all
+right and if an error took place I'm
+just going to return 400 down here okay
+nice let's go back and let's import our
+create a comment and reply hook okay
+sorry server action now we need to
+return all of this right the register on
+form submit the errors uh and is pending
+so we can grab the these states let's
+use that uh let's export it and now
+let's use it inside this component so
+I'm going to say const some data equal
+to use video
+comment and let's invoke that and this
+needs the video ID and the common ID so
+I'm going to go ahead and grab those
+from the props because that's where
+we're getting this from right so I'm
+going to say video ID comment ID author
+and close okay now in here I also need
+to destructure these values so let's
+grab that and I want to make sure I pass
+in those values that I need into this
+comment form okay so in here I'm going
+to say author and the video ID itself
+and that that's coming in from props so
+just pass that in here
+okay now inside this component we also
+need to grab all of the stuff that we
+just that we used from here right so I'm
+going to grab those and then I'm going
+to come down here and I'm going to
+return a form
+component okay nice form and this is
+going to going to have a class of Rel
+relative so I'm going to say class
+relative with set to full and then I
+want to check if the user has a close
+function in here if they have a close
+function then I'm going to have an x
+button that's going to help them pretty
+much close that elements right or
+basically fire um the close function on
+click okay so what I'm going to do guys
+is in here I'm going to say if close
+exist like this then I'm going to render
+an X button from Lucid react and I'm
+just going to put their close function
+on that okay and that's it so I just
+have this in here and if you don't know
+what this is um right side let's see
+what the error here is okay this needs
+to change to a use client component
+first okay now if I click on this
+something is still messed up let me see
+what's the issue guys just give me a
+second so I figured out the problem so
+the reason is because we are using use
+Query data and use Query data is going
+to look at the data that we already have
+and which is a pre-etched data and it's
+going to try to get it from there okay
+so you see if you click on this you're
+going to see right side of assignment
+cannot be destructured that's because we
+are not prefetching the data in a
+different part in our application so
+first thing you need to do is go into
+your users. typescript right up here
+we're going to create a server action so
+we can fetch the user data so we're
+going to say get user profile and say
+export const get user profile you want
+to create a TR catch and inside the tri
+block you're going to say const user
+await current user you guys know the
+drill and if there's no user just return
+404 next profile ID and image equal
+await client. user. find unique for this
+specific clerk ID we're going to select
+their image and the ID and then we're
+going to return this if everything is
+successful okay so now inside the video
+file right here which is video
+dashboard okay dashboard workspace ID
+and video video ID page. TSX we're going
+to pre create our prefetch request so
+we're going to say await query. prefetch
+query we're going to pass in query key
+which is user profile and the function
+itself okay so now we're prefetching
+this data so copy the same thing now and
+you want to go into your preview folder
+video ID and click on that page. TSX and
+paste the same thing in here and just
+import the get user profile okay now
+once that is done let's go back into our
+hook which is use video hook and in here
+I think now everything should be good so
+if I click on activity now I don't see
+that error Okay the reason is because
+data did not exist in the beginning so
+when we try to destructure we're getting
+nothing back okay that's the reason okay
+cool and also one more thing is in here
+in the get user profile just make I'm
+sorry the Callback function just make
+sure to provide the get user profile as
+the Callback so now when you click on
+this it's also firing that callback
+function okay now let's go back to our
+video preview component or which is the
+activities tab inside comment form and
+let's proceed from here so the first
+thing we need here is the form generator
+component so I'm going to create form
+generator and I'm going to import this
+register um sorry import import it and
+I'm going to pass in some props I'm
+going to say register in here then I'm
+going to say errors pass in the error
+object the placeholder which is respond
+to author the name is comment input type
+is text area lines eight and the type is
+text so now as you can see you can you
+have a text area component in here and
+you can add whatever you want and if you
+don't like this you can also check
+change it to let's see what else we have
+an input field it's pretty much the same
+thing and that's probably what you would
+want to have right so you can have an
+input field in here and I don't think we
+actually need the x button guys because
+I would like the input field to actually
+remain in there right so let's have the
+input field in here this should be good
+to go and next we're going to have a
+button where the user can submit this
+form so right here I'm going to say
+button let's import this button and then
+we're going to have a loader
+component okay we're going to have the
+send
+button nice and then we're going to pass
+in the loading state which is the is
+pending next we're going to have the
+send icon which is going to have the
+following class name and the size and
+don't forget to add type submit on the
+button as well and don't forget to put
+these class names as well now I see that
+we have this here but it just looks a
+little out of place so let me see if I
+can change this okay so first thing is I
+changed bottom two to top of one pixel
+and that just brought it right in there
+so that's pretty much all I need I don't
+really need anything else and then write
+three this is good to go so cool now um
+on the form element we also have to pass
+in our on some on form submit so I'm
+going to say on submit and I'm going to
+pass in the on form submit function okay
+so now when I click on the submit button
+it's going to submit this data so now
+let's go back from the form and if
+there's no points and adding any data
+right now so I can't really test it
+because we're not rendering all the
+comments right so right below the
+comment form we just have to render out
+a small component called the comment
+card so let's go ahead and build that
+out so down here I'm going to Loop over
+any comments or actually since we don't
+have any comments for now I'm just going
+to create a comment card just like this
+and inside this uh actually first let's
+go ahead and create the comment itself
+so go into Global folder I'm going to
+create the comment dasc card and inside
+this an index. TSX and let's return the
+comment card itself okay nice now inside
+this we're going to need some props so
+let's go ahead and First grab those
+props so first we're going to need the
+comment itself we're going to need the
+author which is image first name and
+last name the video ID the comment ID
+and the reply which is going to be a
+custom type which we'll create in just a
+second and then we're also going to need
+the is reply okay so now let's go ahead
+and create the commments type so scroll
+down here to types and inside these
+types at the bottom you're going to say
+export type comment replies props which
+is going to be ID comment created at
+comment ID user ID video ID and then the
+user itself and all of that information
+okay so pause and please type this if
+you need to or you can copy it from the
+GitHub repository now going back here
+I'm going to import our comment replies
+props all right awesome and after that
+down here we're going to need to
+destructure all of these values okay so
+let me go ahead and destructure nice
+cool now let's go back and make sure
+we've imported the Comon card component
+and that should solve this bug right
+here okay awesome and now if I click on
+this I can see the comment card nice so
+let's go back into the component and now
+first thing we need to do is we need to
+create a state here and this state is
+essentially to keep track of replies
+okay so it's not all the replies but
+it's just the reply itself so if
+something is if if we're essentially
+reply to something then we're going to
+have a button a state here that you know
+pretty much keeps track of if we're
+replying or not and then based on that
+state we can render out some data so
+first I'm just going to create the state
+called on reply so let's invoke you
+state and pass and Boolean for now so
+this is going to help us keep track of
+that okay next we're going to need to
+create a card component so I'm going to
+remove this and create a card component
+and let's also import CN function and
+this card comes from components UI and
+if the you if this specific reply is a
+um or this comment is a reply then we're
+going to give it the following Styles
+which is we'll kind of indent it a
+little bit more from the left side and
+we'll give it border of none okay if not
+we'll give it border one pixel and the
+specific border with a padding okay nice
+now um inside this we're going to first
+create a div or this is actually for the
+Avatar right the Avatar section so in
+inside this hit enter and we're going to
+create a div and inside the div we're
+going to have Avatar and the user's name
+so div Avatar and the user's name
+instead of paragraph so go ahead and
+import this component as well just like
+this nice and please pause and type
+these class names as well but here we're
+just going to have the author's image
+itself in there so we can show uh what
+the what the user's icon looks like I
+see an error here so let me try to see
+if I can solve this error on defined is
+not an object author is not being passed
+in so let me go back and let me quickly
+pass in these props so it doesn't scream
+at me anymore so I'm going to say right
+here comment is a comment. comment ID
+and I'm going to get this in just a
+second as well but just for now the key
+is the ID as well the author I'm just
+going to pass in values and now we need
+to capture that information right where
+are we going to get the data well we
+need to get the data from get video
+comments so I'm going to go ahead and
+say get video comments or actually let
+me create it in the other server action
+file so open up your folder structure
+you want to go down uh all the way up
+here and you want to say export const
+get video comments equal to an arrow
+function this is going to be an async
+function and this needs the ID which is
+a string and in here first thing we're
+going to do is have a TR catch block and
+let's get the comments first so comments
+equal to await client comment. find many
+okay we're going to invoke this and down
+here we're going to say where where um
+and just please type with me okay so
+don't make any spelling errors here
+we're going to have an or condition and
+we're going to say the video ID is as
+follows or we need the comment ID so the
+comment ID as as follow is as follows as
+well okay so comment ID is the following
+ID okay and then after this we're going
+to to say the comment ID is null
+okay cool now after this we're going to
+need to include the reply and the user
+info so I'm going to say include reply
+and for this we need to include the user
+true and I'm going to say user in here
+as well true for this comment itself
+okay nice now if everything is
+successful and we got responses we'll
+return 200 so if comments and comments.
+length is um is successful then and it's
+greater than zero then we'll return 200
+with that data and if not return 44 here
+and return 400 inside this error okay
+let's go back now and now that we H have
+the server action done let's go ahead
+and use the usequery component sorry the
+usequery hook to fetch this data okay
+but I think we also have to create a
+prefetch I'm not entirely sure let's see
+if we need it so video ID we're going to
+pass it in here let's import use Query
+dat data and get video
+comments okay so it says comment is not
+available that's because we need to uh
+do the same type casting and renaming
+our data right so we're going to say
+data is going to be comments and we're
+destructuring that from data now it says
+the right side of the argument cannot be
+destructured and the reason is because
+we haven't uh first we need to create
+these props as well so let me go ahead
+and grab this typescript prop and again
+you can scroll down to types
+and at the bottom here I'm going to say
+video comment props is going to be data
+and in that we're going to have user
+with the ID email first name last name
+created at clerk uh clerk ID the image
+trial and the first view or null and
+here the reply is going to be this
+comment replies props okay so you can
+pass that in there which is also going
+to have the ID comment created at
+comments ID user ID and video ID and
+that's an array of all of these okay so
+please pause and type that or you can
+copy it from GitHub and I'm going to get
+this in here so now this is no longer
+going to also throw some errors so how
+do we need how do we get this data well
+we are going to need to first um make a
+fetch right so first we need to make the
+prefetch request so what I'm going to do
+here is I'm going to open up my folder
+structure okay and I'm going to scroll
+to where I find I think I can put this
+inside let me just think guys give me a
+second maybe we can just put this inside
+the same folder right so okay just go
+into video page. TSX and down here I'm
+going to say video comments I'm going to
+invoke this and pass in the video ID
+okay so this is the prefetch request so
+video comments get video comments and
+pass in the video ID okay and now inside
+our preview page right here I'm also
+going to do the same thing in here okay
+so now that error is gone but we're
+still having the cannot find comment
+error so I'm going to go back into to
+activities and I see the comment here is
+renamed to
+comment okay so we have okay so
+essentially what we need to do is we
+need to render out a comment right so
+for now I'm going to say
+comments. map and for each of these I'm
+going to render out the comment itself
+and here I'm going to get this comment
+okay so let's see if this throws okay no
+more errors and undefined is not an
+object if evaluating contents comments.
+map okay so it looks like this data
+returned undefined okay so we're not
+able to Loop over them so let me see if
+we can fix this all right guys so I had
+to make some changes here it looks like
+something was broken so the first thing
+was inside our create comment and reply
+action down here first we need to put
+this inside an if block because if we
+don't do it and the user provides um and
+we're essentially providing an optional
+comment ID right so this is this is not
+required so if it's undefined we're
+going to send undefined into this call
+and it's not going to work so if that
+comment ID was provided that means the
+the entry already exists and it's just a
+reply so then we can do this step okay
+if not of course we need to create a new
+comment so that's why outside the if
+statement we're going to do this down
+below okay then the next thing is the
+get video comments so I made some
+changes here which is essentially down
+here I had return 200 and I think it was
+inside a an if condition which is if
+comments exist then only if comments are
+greater than zero are we going to return
+that but that's not true because we want
+the comments which is going to be a
+default array to be returned regardless
+okay so just return 200 of and um also
+return the comments as the data okay
+nice so now when you try to create a
+comment here here you see it's showing
+that little uh component with the user
+icon right that's exactly what we want
+okay cool nice now I'm going to get out
+of this so get out right here and let's
+go back to our component main component
+our form sorry I meant to say the the
+comment card so I'm going to go into the
+comment card component just like this
+and now I can add the message as well
+cuz right now I only have the Avatar so
+let's go ahead and add that in so after
+this div guys right here I'm going to
+create a div and inside the div a
+paragraph Okay so div and paragraph just
+like this and let me try to refresh okay
+so I just had to spin up the server once
+more and now you can see right here we
+have the image we have the user's name
+and we have the message itself right
+honestly you could remove whatever you
+want cuz if if you know someone who's
+not does not have an account is trying
+to comment then you want to of course
+show Anonymous right I'm going to leave
+all of that up to you I don't really
+care about if I'm having the user's name
+or not uh I think what would be cool is
+when the user tries to comment and if
+they don't have an account then we can
+prompt them to sign up right so you can
+get more signups for your application as
+well so super cool feature okay next you
+want to check if this is a reply so down
+here if this is a reply I'm sorry if
+this is not a reply then we're going to
+return a div just like this and again
+here we're checking if this is not a
+reply then we're going to return a
+button
+here okay just like this and we're going
+to say reply to this message so let me
+open
+this okay and we also need the comment
+form so I'm going to bring back this
+comment form real quick all right and it
+says use dat picker why do I have this
+component I'm not actually using this
+okay so first thing is I'm going to
+change this component to use client
+because I'm using some use States in
+here not sure if that's causing the
+issue or not probably that's probably
+not it let me see guys just give me a
+second okay the button is from the wrong
+folder it's supposed to come from
+components folder okay so let's go back
+into the activity so you see I can click
+on this and when I do it's going to open
+up the response or the comment form
+that's pretty much it okay nice so let
+me go ahead and refresh again the next
+thing is I also changed the width and
+height here to six pixels uh to six
+sorry width six and height six on the
+Avatar so it's slightly smaller and for
+the reply button I'm trying to see if I
+can put it h just give me a second guys
+let me see what I can do here all right
+never mind well I thought I could put
+this reply button up here but then it's
+just going to change a whole bunch of
+stuff and looking at the figma mockups
+it looks a little similar so I think
+we're good to go okay so if you click on
+reply it's going to show a message here
+and now you can respond back to this one
+okay so again in here if this message is
+a reply then we're going to be rendering
+this and if the user tried to click on
+the on reply button then we're going to
+be returning either the comment form or
+if they haven't yet then we'll show the
+button itself okay cool next if we have
+some replies we also want to map over
+those response uh responses and we want
+to render them out down here maybe with
+a small indent right so we're going to
+say reply. length if it's greater than
+zero then we're going to show a div here
+and then we're going to say reply. map
+we're going to get the reply in here and
+then for the comment card we're going to
+response we're going to provide is a
+reply and for reply we're going to set
+it to an empty array or maybe I might
+need to change that let me see right
+here so reply is going to be comment
+reply props I don't think we really need
+it because we're recursively rendering
+out replies in side right so I don't
+think we need it really cuz yeah okay
+that's fine and inside that we're going
+to put in the comment the common ID
+video ID key ID and then the author who
+created it okay so let me go ahead and
+refresh and let me test this out okay so
+as you can see I just responded back to
+this message and just like that I can
+see a button in here uh I can see a
+response to this message down here okay
+awesome guys all right guys I finally
+figured out why we had that real really
+ugly looking those rectangles that that
+pretty much showed up for every single
+tab right so first thing is you want to
+go into each of these uh elements right
+so let me go back and show you right
+from here so first click on AI tools and
+why is this not taking me inside okay
+and you're going to find a class name
+right just remove this class name on the
+tab content so essentially the tab
+content was rendering I guess but it's
+also rendering for I mean it's showing a
+background color I I don't know how that
+works um but if you remove the class
+name and you remove the the background
+color it just removes the padding and
+everything that created that element
+itself so it's still like magic to me
+and I don't know I think it's just how
+the component works okay so remove that
+class name then you want to go into
+video transcript you remove it from
+there if you I mean remove only the
+background color then same thing for the
+activities and here remove the
+background color as well okay that's
+pretty much it so there we go great job
+now I just want to quickly finish up the
+work in progress Flags cuz we only have
+a few more things and the payment option
+and then we can move on to our electron
+application and the express app okay so
+in here first I'm going to click on the
+first one that's called AI hook all
+right and then we have the pay button um
+send invitation okay let's do that one
+okay so why up sending invites to
+customers or to team members sorry so
+first thing I'm going to do is I'm just
+going to skim over this so I can see
+what I have missed out in here okay and
+I'm going to change my workspace from my
+personal workspace to a public workspace
+okay so I'm going to go into prodigies
+University that way I can see this
+invite to workspace model and if I click
+on it now I can search for users and
+pretty much invite them into the
+application so let me quickly go ahead
+and create another user inside my app
+and then I'll see if I can invite them
+into this specific workspace all right
+so just to test if our search
+functionality is working I logged in
+with a different user and I created a
+bunch of users inside um our database
+and now if I switch to a public
+workspace so I'm going to switch to
+product University now I can click on
+invite to workspace and I'm already
+seeing two users right away so I can go
+ahead and let me see if my search
+functionality is also working awesome
+there we we go so this way you can
+select users and invite them but of
+course we don't have the invite button
+set up and I can tell based on the
+invite button because there's no onclick
+Handler so let's go back here and inside
+the search component if you scroll down
+you're going to notice when you click
+the invite button there's nothing
+happening on the onclick Handler right
+so we need to complete this
+functionality right here so what we're
+going to do is I'm going to scroll up
+top right here here and where I have
+this mutation um the use mutation data
+I'm going to need to First uncomment
+this okay so I'm essentially um calling
+this use mutation data so I can make
+that that call uh that API call and to
+make that I also have to pass in the
+server action to get the user right so
+so I'm going to create
+invite user this is another server
+action or invite
+members and I need to First invoke this
+let me also shrink the screen a little
+bit okay invite members and I'm going to
+invoke it and inside this I'm going to
+pass in all of the values that I have
+here okay so first I need uh actually
+let's first go ahead and create this
+sorry guys so go into actions and I'm
+going to go into user and first thing is
+I'm going to say export const I'm going
+to put this Arrow function and this
+Arrow function is going to take the
+workspace ID the receiver ID who is
+essentially the the user right user ID
+and then the email ID itself and in here
+first thing is we need to do try catch
+so I'm going to call try catch like this
+and first I need to get the current user
+and because I'm using a weit I need to
+make this an async
+component and after this if there's no
+user I'm going to return status of 404
+and next I'm going to look in the
+database and search if the sender info
+exists so I'm going to say const sender
+info equal to await
+client. user. find unique I'm going to
+invoke this I'm going to say where
+for the clerk ID where the clerk ID is
+equal to the user. ID okay and I'm going
+to select their ID and set this to true
+all right so now that I'm getting this
+information here I can see if the I can
+say if the sender's information exist
+and the ID exist on the center info then
+I want to do the following so in here
+I'm going to First grab the workspace so
+I'm going to say const
+workspace equal to await client.
+workspace doind unique sorry this isind
+unique and I'm going to Simply pass the
+S I'm going to say where the ID is like
+workspace ID and I want to select the
+following info so I want to get the name
+okay so I'm going to say name
+true next right here I'm going to say if
+the workspace data exist so if
+workspace
+exists then I'm going to first create
+the invitation so I'm going to say const
+invitation equal await client. invite.
+create and in here I'm going to
+essentially pass in an object and I'm
+going to create the data so I'm going to
+say data like this I'm going to pass in
+the sender info which is basically the
+sender info. ID right and this is right
+up here basically the user that's
+sending the request then I'm also going
+to pass in the request the receiver's ID
+and then I need to pass in the workspace
+so which workspace we're inviting the
+user into and then some content so I'm
+going to say you are invited to join
+this workspace and workspace right here
+click accept to confirm okay next down
+here I'm going to say select ID and I'm
+going to set this to true and after this
+down here I also want to create a
+notification so I'm going to say const
+notification equal to await
+client. user. update and for this I'm
+going to pass in so invoke it and inside
+this I need to pass in where and I'm
+going to say where the clerk ID is like
+user. ID and the data that I want to
+create is going to be notification and
+we're going to set we're going to create
+an entry in here we're going to set the
+content equal to I'm going to put back
+ticks and then I want to say user. first
+name and user do last name
+invited dollar sign and we're going to
+add this invitation user that we just
+sent an in invitation to which is the
+sender info right so sender info and
+what else do we have here let me just
+take a quick look let me see if I can
+get some more information so maybe I can
+get the first
+name right and last name as
+well set this to true and now I can go
+down here and I can say sender info.
+first name okay into
+um into this workspace so I'm going to
+say dollar sign workspace do name okay
+it's not required but I just want to
+show you uh that you can send
+notifications just like this okay and we
+don't really need to save this so I'm
+just going to remove it but yeah that's
+pretty much it now we have created the
+first um entry but I mean we have pretty
+much sent the user an invitation but now
+we have to send an email so the user can
+click on the that email and then join
+right so how do we do that I'm going to
+show you in just a second so right after
+this um the notification one right here
+I'm going to first check if invitation
+is
+successful right after this one guys
+sorry I made a mistake I put it inside
+the object so if the invitation is good
+to go we're going to use um we're going
+to be using

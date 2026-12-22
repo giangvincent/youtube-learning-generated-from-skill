@@ -1,0 +1,1181 @@
+$975
+million that's how much Loom was
+acquired
+for but the question here for assas
+developers is not what they did to
+accomplish this but what goes into
+building an application so
+powerful and today you will learn how to
+build an
+application just as powerful as Loom
+from Real Time streaming to
+revolutionizing client acquisition this
+video is going to teach you far more
+than just SAS
+development the project that we'll be
+building today is called opal and opal
+is going to revolutionize client
+Outreach now before we start building
+the project we need to understand what
+we're building and how everything works
+under the hood so please do not skip
+this or the next module because I'm
+going to explain the backbone for the
+entire application now the target mark
+market for opal is Freelancers agency
+owners and business owners and instead
+of the traditional approach of sending
+thousands of CMS to prospects online
+opal can help them build personalized
+videos that they can send to their
+prospects that are instantly available
+when they stop recording that means in
+this project you will learn how to save
+and stream videos in real time and the
+best part is we're not going to be using
+a third-party Library we're going to
+build every single thing from scratch
+now the biggest problem with reaching
+out to prospects and sending them
+resources is you'll never know if they
+engaged with the resource that means did
+they even find it useful and you're not
+going to be able to follow up with your
+customers and for that reason when a
+viewer clicks on an opal video we will
+send our users a notification this way
+our users can follow up with their
+prospects and close more deals this
+strategy that I created was implemented
+in a student's business inside prodigy
+University and they took their business
+from $0 to
+$115,000 in less than 2 weeks you can
+also call this a loom clone if you like
+but we also implemented AI features into
+opal users who have a pay tier are going
+to get access to opal AI they can
+leverage AI to create titles
+descriptions a summary for the entire
+video and also extract the transcript
+from the video itself now if you are a
+creative person you could leverage this
+transcript itself and create an email
+marketing campaign using something like
+chat gbt the possibilities of opal is
+unlimited you could literally send a
+birthday wish to a friend in less than 5
+seconds so the application that you're
+building today is extremely valuable
+that means you don't have to stick
+around that price point of $97 or $100
+per month you can charge $500 per month
+if you have the value to offer and
+before we get started the sponsor of
+today's C coffee is 5 Minute Podcast
+940 thank you so much for supporting us
+and giving back to the web prodigies
+Community this way we are able to give
+you so much more free value just like
+this and my goal here is very
+straightforward I want to help SAS
+developers quit their 9 to-5 and attain
+Financial Freedom through their SAS and
+the best way for me to do that is to
+give away all this value completely for
+free and then hopefully you take action
+and you start and scale your SAS to
+$20,000 per month and then yours truly
+can invest his time and energy into your
+SAS business and help you scale to the
+Moon with the strategies that I have
+seen working in companies over and over
+again and with that being said let's get
+started we will be using bun or npm AWS
+and S3 buckets shat C nuui Tailwind CSS
+neon for our database the latest stable
+version of nextjs Prisma node mailer
+stripe Z and react hook forms Redux
+clerk authentication typescript react
+query for server side States and caching
+electronjs VJs and vanilla react to
+build a native application for both
+Windows and Mac OS that allows users to
+connect their camera their microphone
+and their screens socket IO to upload
+video chunks in real time to AWS
+simultaneously Express to build a
+backend whisper AI for video
+transcriptions open AI for titles and
+descriptions CMS feature from Wix studio
+and finally voice flow for an advanced
+AI agent that can understand the video
+context allowing users to ask questions
+and get AI powered support here's a
+quick demo of opal opal has two
+different type of pricing plans the free
+tier and the Pro Plan now this slide is
+important because based on the plan that
+the user has we're going to need to
+build the application in such a way that
+we can give proplan members access to
+their premium features okay so take a
+mental screenshot of this we're going to
+need this in this project now free tier
+members can only upload 25 videos per
+month and each video can only be 5
+minutes long recorded in 720p only okay
+now every member also gets access to a
+free workspace and this workspace acts
+as a personal workspace so users cannot
+invite other members into their personal
+workspace feature members also have the
+ability to try AI features before they
+commit to a pay plan super cool pricing
+model we're going to teach you how to do
+that okay the Pro Plan on the other hand
+gives the user unlimited access to opal
+that's it so all videos can also be
+recorded in 1080P with the Pro Plan and
+they can also swap between 1080P and
+720p based on their preference users can
+sign into the application using Google
+authentication and once they are
+successfully signed up they're
+redirected to the library page this is
+where they can see the folders along
+with the videos that they have recorded
+now the best part of opal is not only
+are we going to be building a web
+application version we're also going to
+be building a native desktop application
+using
+electronjs the first awesome feature of
+opal is optimistic UI when the user
+tries to create a folder the data
+instantly reflects on the client side
+even though this is done on the server
+this means no more load times and your
+application is going to feel blazing
+fast to rename a folder just go ahead
+and double click the title now you can
+change it to whatever you like and if
+you click outside that's going to save
+the title name the notifications tab
+shows all of the notifications that the
+user received the bildings page shows
+their current plan and the settings page
+is going to give the user the ability to
+add light mode dark mode or even change
+enable first View mode this means when a
+prospect views a video the user will get
+a notification and that notification of
+course can be accessed through the
+notifications page the homeage acts like
+an onboarding guide that we will be
+building using CMS only that means our
+team members can get access to the CMS
+and they can launch campaigns or share
+new updates on newer features Fe inside
+opal the workspaces tab down here shows
+all of the public workspaces that the
+user has been invited into this means
+that the user is dedicated a personal
+workspace and they can also join other
+public workspaces as well if you click
+on a video right here this will take you
+into the video dashboard this is
+essentially the page where you can see
+the summary the AI given titles and the
+descriptions for the video as well you
+can also play this video if you'd like
+to watch it or you can click on the tabs
+on the right side the first one is opal
+AI which is our AI tool free tier
+members have the option to try AI
+features before purchasing a Pro Plan
+and if they want to pay they can also go
+ahead and upgrade their plan to get
+unlimited access to AI features the next
+tab is the transcript tab inside this
+tab you can see the transcript of the
+video and this feature is also powered
+by AI inside the activity tab prospects
+can leave comments on the user's video
+so for example I'm going to say amazing
+video and if I hit enter the comment
+will show right below these components
+are also recursive that means users can
+respond back to a comment and respond to
+comments infinitely if for some reason
+the AI did not do a good job with the
+title and the description you can update
+this information by clicking on the edit
+icon click on update and the information
+will also be updated in real time users
+can upgrade to a Pro Plan by clicking on
+the upgrade button and that takes them
+to a stripe hosted page where they can
+enter their credit card information for
+$99 per month so for example I'm going
+to go ahead and click on subscribe and
+this is going to take us back back into
+the dashboard once the payment is
+successful awesome and now because the
+user is on a Pro Plan we are no longer
+showing the upgrade button switching to
+a public workspace gives the user the
+ability to invite other users into their
+public workspace the invite to workspace
+button has an optimized search feature
+that gives the user the ability to
+search and add users directly into their
+workspace the invited user also gets an
+email notification where they can
+directly click on the link to accept
+their invite now because I am not signed
+in with the right account it's going to
+give me a not authorized page now I
+signed in with the correct account and I
+also have the new workspace that I just
+got invited into users can also move
+videos from one folder to another so as
+you can see I'm going to move this and
+just like that it is now moved into the
+client Outreach folder now the most
+powerful part of opal is users can
+directly copy a link to a video and they
+can share it with their prospects and if
+you open that link you will see a
+preview version now my favorite feature
+in opal is the embed code if you click
+on this button users get a piece of code
+that they can paste inside an email but
+this feature is so powerful because if
+you paste this link inside an email it
+will also show a custom thumbnail for
+that video this way you can instantly
+grab your prospects attention because
+they can see exactly what you're
+speaking about before they even click on
+the video and of course the title and
+the description is also pasted in here
+you can change it if you like to now
+let's quickly take a look at our
+electron version of our application
+first step is to go ahead and sign in
+into clerk Authentication so let's go
+ahead and click on sign in and then we
+can go ahead and click on the account
+that we wish to sign in with and that's
+pretty much it now the first step is to
+prompt the user to give security access
+to their microphone and desktop settings
+so let me go ahead and do that first all
+right there you go opal now has access
+to my microphone and the different
+screens that I have available on my
+computer the first step is opal will
+look into the database to see the
+settings that the user has set as a
+preset for their opal application so if
+I already created a preset or used some
+devices in the past opal is going to go
+ahead and remember that so the next time
+I sign in it's going to use the same
+devices now because I'm a new user it's
+going to look at the available devices
+and set the first device as the default
+setting now the next window that you're
+going to see down here is called the
+studio Tri
+this has access to the recording feature
+along with a popup that can show the
+screen that I am currently recording and
+you can access that widget by clicking
+on this icon and then setting the screen
+that you wish to see and you can see a
+small little recording here which I
+think is a really cool feature and this
+will also not show when you're recording
+the screen itself another feature is
+when the user starts to record the main
+window which we call the studio will
+also be hidden so that's not going to be
+there in the video as well now I hope
+you remember each tier has access to
+different features if you're on a Pro
+Plan you can record your screen and your
+video camera in 1080P and if you want to
+change that to a lower resolution you
+can select between the available options
+now we are saving and streaming this
+video from AWS so you're going to learn
+how to use Amazon web services in this
+video now because we are saving and
+streaming in real time which means we're
+going to be taking buffer data and
+sending it across into a server and then
+processing all this buffer data creating
+a temporary file and then pushing that
+file to AWS we're going to need web
+sockets and we will also be using
+socket.io in this project now to make
+this work we're also going to need a
+separate application that's essentially
+our server which is going to be made
+using our Express server so let's go
+ahead and take a look at that another
+cool feature to point out is our opal
+application is essentially a layout on
+top of all of other applications as well
+so even if you are on full screen mode
+you can still record your screen and now
+the first thing as you can see my socket
+is connected and my video chunks are
+being saved in real time that means as
+everything is running right now as we're
+recording it's being sent to AWS okay so
+we're creating this uh file essentially
+right here and then we're going to push
+this so now if I stop this video it's
+going to save everything and it's going
+to let me know that it's successfully
+uploaded to AWS so let's go ahead and
+stop this video there we go it's
+successfully uploaded now so let's go to
+our dashboard and take a look and see
+what's going on okay if you go to your
+dashboard now you can find the screen
+recording that I just made right here
+and if you click on it you're going to
+notice that we have an AI generated
+title a description and we also have the
+transcript that is instantly available
+to us and of course you can also play
+the video listen to it and watch it if
+you want to so before we get started I
+would like for you to understand the
+architecture of the entire application
+how do all the building blocks and opal
+connect to one another this is the most
+important part of this entire build so
+so please give me some of your attention
+stop what you're doing and focus because
+if you skip this part in this project
+nothing else will make sense from here
+on so just like every other application
+this application also has a couple
+building blocks the first one is nextjs
+nextjs will serve as the front end for
+our application we will also host a
+couple endpoints where we can call this
+application to store some data or get
+some data from the database as well the
+next one is our database so let's go
+ahead and say DB right here awesome the
+next building block is the
+authentication system for our app so I'm
+going to use clerk for our
+authentication system and finally we're
+going to need a way to connect our users
+native devices to our application as
+well because we not only want to record
+the browser we want to give the user to
+record their entire screen which means
+we're going to need access to the
+operating system and this is going to be
+possible through
+electronjs electronjs is a free open
+source software framework developed and
+maintained by openjs Foundation the
+framework is designed to create desktop
+applications using web technologies that
+are rendered using a version of the
+Chromium browser and the nodejs runtime
+environment and that's how we're able to
+build native applications using some
+like react or JavaScript now these
+building blocks serve as the main
+backbone for our app but there's more to
+this as a dependent you can think about
+it as a dependency for all of these to
+actually work so since we're using
+realtime data that means while the user
+is recording their screen we are
+instantly saving these video chunks
+which means we're going to need
+something that leverages sockets now
+since we can't use sockets in nextjs we
+got to figure out another way and the
+best way right now is to create another
+Express server right here and this
+Express server is going to have sockets
+listening to when data comes in from our
+electron application now we'll get to
+more details I just want to show you the
+overall building blocks of this app the
+next thing is we're going to need a file
+storage location and this time we are
+not using any sort of third party
+Library this time we're using AWS
+and in simple terms AWS offers a range
+of services cloud services to help SAS
+companies build such projects now AWS
+has more than 200 different services so
+we are not even going to scrape the
+surface cuz we're just using one of
+these services and the service that
+we'll be using this time is called S3
+buckets so Amazon's S3 stands for simple
+storage service and it is a cloud object
+storage service that allows you or
+allows companies to store retrieve and
+manage files or data from anywhere and
+the final component here that's going to
+make all of this possible is cloudfront
+cloudfront is going to help us stream
+these videos or whatever we're storing
+inside our S3 bucket to our application
+and the reason why we need cloudfront is
+the S3 bucket is actually private and
+because of this we can't directly stream
+to our front end so we're going to need
+a service in between kind of like a
+middleman to help us do this so when the
+user first logs into our platform there
+are two actions that are needed to be
+performed first we need to send all the
+information to Clerk and authenticate
+the user and the second action is we
+need to create the user's profile itself
+inside opo so clerk is going to give us
+the clerk ID the profile stuff right
+like the image their Avatar image their
+name emails all that kind of stuff we're
+going to we're going to take that
+information and we're going to store it
+in our database so first request goes to
+clerk clerk will send a response back to
+our endpoint and this endpoint is the
+call back URL and once that is
+successful you'll immediately go and
+create the user inside the database like
+this and we'll get a response saying
+success as well and that's it for
+authentication with our front end
+application now in our native version
+which is our electronjs version we're
+also going to need to verify and
+authenticate the user here as well so in
+our electron version the user can also
+sign in and sign up so this is something
+that no one has showed you on YouTube
+which is how to use clerk in a native
+application so first thing we're going
+to do here is we're going to send a
+request to
+Clerk and clerk is going to send us the
+same profile info that we need and the
+main key here is through this process
+we're going to get the clerk ID okay
+this clerk ID is going to help us
+navigate our user from our database as
+well now our electronjs application also
+has settings for the user and what this
+means is what device are they're trying
+to record on their microphone settings
+their camera all this kind of stuff is
+stored inside our database so we're
+going to need this profile information
+so to get this profile object we're
+going to take this clerk ID we're going
+to make a request to our nextjs
+application our nextjs application is
+going to make a request to the database
+and it's going to send us this user
+profile and once this is successful we
+can go ahead and send that data to our
+electron version and now that we have
+all of the user profile information we
+can sync everything up with the electron
+app so they're going to have all the
+data stored directly in there but of
+course since the user is not already a
+part of the application they just opened
+up an account they're not going to have
+a setting for their default screen or
+the default microphone so what do we do
+now well the first thing let me just
+scroll down here is we need to get
+access to their native components right
+we're going to need the the available
+screens and the microphone so what we're
+going to do in our electron application
+is we're going to create some sort of an
+array and inside this array we're going
+to get access to all of the microphones
+that are available and all of the
+screens that are available as well okay
+and once we get access to this we're now
+going to take the first one from this
+and set it as the default okay and the
+same thing for the microphone as well at
+least this is how I would expect it to
+work being a user I would want it to
+immediately grab the first available
+microphone and screen and then of course
+since this is an array you you can swap
+between which screen you want to show
+microphone or camera now once the user
+is authenticated and all their
+information is in sync the next thing is
+we need to establish a connection
+between our electron application and the
+express server this way we can broadcast
+anything like the streaming files or
+establish a connection and show the user
+that everything is real time so here's
+what we're going to do to establish this
+connection first once the user signs up
+we're going to need to broadcast an API
+key so let me change that to API key
+just like this and this API key is going
+to go to our Express server right
+here and once the express server
+receives this it's going to send a uh
+pretty much send a response back to our
+electron application letting us know
+that the connection is successful now
+once this connection is established only
+then can we send chunks and data like
+recording files to this Express server
+using the socket connection okay now I'm
+going to break this down even more but I
+just want to show you why we need to
+establish the first connection so now
+that we have understood why we need an
+electronjs version of our application an
+Express server and a socket IO
+connection between these servers let's
+get into understanding the individual
+components within the electronjs version
+and and our Express server itself okay
+so first let's break down our electron
+application and let's understand how it
+truly works under the hood so in a
+traditional react application let's say
+this was the window right here or maybe
+let's go to a new page so let's say this
+was the window right or the browser if
+we wanted to have a component here that
+acts like the control panel well we
+would create a little div here right and
+if we needed a tray again we'll create
+another for the tray and if we're
+showing the users's camera or you know
+whatever if they have an image here then
+we'd also need to show a create another
+div for this just give it some styling
+and all of this would work under one
+browser right it's one react application
+but in electronjs it's slightly
+different so assuming that this is the
+user's computer and they are on a Mac I
+just created a little dock there I guess
+you get the whole point if we wanted to
+show a plugin sort of like a control
+panel right the exact same example but
+we're converting this to a native
+application and then we have the tray at
+the bottom here and we have the users
+camera we would need to create
+individual applications or individual
+renders for each of these so this in
+itself is a window okay so we need to
+render three windows and each of these
+windows act as an individual react
+application so very different from the
+other approach which is in the browser
+because in the browser we have one react
+application and we're just creating
+little elements around here and there
+right but in this one it's essentially
+three different renders itself so three
+different Windows which act like three
+different react applications and our
+main file is going to help us create
+those windows when we start the
+application first okay so we're going to
+create three Windows here 1 2 3 just
+like this and that's the task of the
+main file now there are more tasks in
+the main file for example since each of
+these are individual react applications
+we also need to have individual HTML
+files for each of these windows correct
+so that's why we're going to have the
+HTML files also load into these
+applications in the main file as well so
+the main file takes care of setting up
+these HTML files right and kind of like
+injecting it into the renders the
+windows itself and of course it's also
+going to initiate an instantiate
+the windows to render on the user's
+computer okay the other thing we're
+doing inside the main is we're setting
+up something called IPC events now if
+the word sounds crazy it is very simple
+think about it this way now if we have
+three different windows and we want to
+transfer information or data between
+different windows we would need to use
+some sort of a state provider so IPC
+renders allow us to sort of share this
+state or share information or events
+between different windows so let's say
+the user logged in on this window and we
+need to share that state into all other
+windows as well we can use the IPC event
+to fire an event on all of these windows
+these listeners will basically look for
+these events and when the events occur
+it's going to understand that okay I
+have some data coming in so I'm going to
+pretty much sync up whatever is coming
+in as well right so that's the whole
+point of IPC events let's summarize that
+IPC events is kind of like triggering an
+event to a different window okay that's
+pretty much it so we're going to also
+set that up inside the main file so it's
+safe to say that we have one more
+component that we can add to this which
+is IPC renderer and the IPC renderer is
+kind of like the API that gives us
+access to the IPC events the next one is
+called called the media resource and the
+job of the media resource is essentially
+to just get access to the users screens
+okay so remember when I told you in the
+beginning we are getting the user
+settings from our database right which
+is a one single ID and based on the
+preferred screen we're going to look at
+the available screens on the user's
+computer and we're going to use the
+first one if they don't have anything
+set already right so this media resource
+is going to help us get all of the
+screens that are available on the user's
+computer and if the user has a saved
+preference inside the database we're
+going to use that setting that they
+provided in there and we're going to
+select that from this media resource
+array and pick that specific screen and
+set it as a current default okay and if
+there's nothing of course we're just
+going to take the first element from
+this array and set it in here so you see
+why we need the media resource part of
+the electron application now the next
+part of the electron application which
+is also the most important one is the
+media stream this section is going to
+pretty much consist of everything
+related to using an API to create a
+buffer stream so we can send it to
+another backend okay and I'll show you
+what we're using in here to make this
+work so un under the media stream we
+have something called the Navigator API
+this Navigator API does one simple task
+which is it provides buffer streams for
+our screen recording buffer stream data
+essentially so we can use this buffer
+stream data and send it somewhere but
+something needs to record the screen for
+us to get buffer stream data from that
+so essentially the media stream is
+responsible for recording the screen
+okay so we record the screen recording
+the screen let me put it here so you
+guys can see and the Navigator API is
+responsible for providing the buffer
+stream data okay so now you see how
+these to kind of uh come together right
+so now that we have the buffer stream
+data and we have you know I mean which
+we're getting from the screen recording
+stuff we also need to send this data or
+perform some actions on this data how
+can we do that well that's the next
+section of the electron application
+which is called the media recorder the
+media recorder is responsible for giving
+you an API into which you can pass in
+the stream data so the media stream that
+we have you can pass it into the media
+recorder and the media recorder is going
+to give you access to some methods okay
+that you can use on the media stream
+which is start so start recording or
+stop recording and finally the most
+important one which is data available
+and I think there are more methods as
+well but I I think you get the point
+right this media stream once it's passed
+into the media recorder gives us access
+to these three methods and we can invoke
+these methods on the media recorder to
+essentially perform the following
+actions which is to start recording or
+to stop right so this is basically like
+an it's just an API like an instance
+that we're creating passing it into the
+media recorder and then we can use all
+these actions right here now what is the
+point of the data available method the
+reason why this application is so
+powerful is because we are sending and
+saving realtime video stream data which
+means if we have a client here we're
+literally sending videos as the user is
+recording them on their screen that way
+we can create a file on the server side
+right on our Express server and we can
+store all this buffer stream data into
+this as time goes and eventually when
+the user is done recording we can start
+and then save this file as a whole right
+so that's what this data available is
+going to help us with which is creating
+a timer like structure So based on a
+timer we can send the data to our
+backend which is send these chunks the
+buffer stream chunks to our Express
+server so let me just also mention it
+right here so when you start recording
+you can add a timer okay this is the
+benefit of using the data available
+method and this timer right now in our
+application is 1 second okay so every
+second it's going to fire the call back
+think about it that way right and the
+Callback function will essentially send
+the buffer stream chunks to our Express
+server and again we're doing this with
+the help of web sockets and this is why
+we need our websocket connection before
+we start anything all right so these are
+all the components in our electron
+application there's still more but
+hopefully this makes sense I told you it
+was a complex project I mean it makes
+sense the application was sold for $800
+million and it solved such a big problem
+right so there's a lot that goes into
+this and we're building it completely
+from scratch right we're not using any
+thirdparty Library so as a result it is
+going to be quite complex so just bear
+with me but I'm trying to make this as
+easy as possible to follow by explaining
+every single step so you understand
+exactly what we're typing in the code
+okay so the next thing I want to help
+you understand is what happens while
+we're using the data available method
+and constantly streaming data to our
+Express server what does the express
+server do while the data is being
+streamed in real time so before we jump
+into what happens when we stop or you
+know the final uh pretty much the final
+stage of uploading the video Let's
+understand what happens on the express
+side with the Stream data being sent in
+real time to the express server okay so
+our Express server again is made out of
+you know a couple stages right so when
+the data first comes in the first thing
+we're doing is we're creating something
+we call a buffer array and these uh the
+buffer array essentially takes each
+chunk that is sent in real time and
+append it to this buffer array then our
+next step is we're going to convert this
+buffer array to to a blob and once we
+convert it into a blob we need to create
+a readable stream and now that we have
+this readable stream we need to pipe the
+readable stream to a right stream into
+the file system right so essentially we
+create this file that's inside the
+express servers file system and we are
+constantly piping the data that comes in
+and gets appended to our buffer array
+right we're going to constantly append
+it kind of like I mean you can think
+about it as a pending right but we're
+adding it to this files uh this file
+that we created inside our file system
+that's pretty much what we're doing okay
+we're piping the readable stream data so
+let me go ahead and mention that here so
+pipe a readable stream to a WR stream
+okay and this way we can send it to the
+file system all right so these are the
+steps that take place in our express
+application nothing too complex is just
+a sequence of steps that happen while we
+are sending data sending our buffer
+chunks in real time okay so please
+understand that it happens during the
+process not after okay now let's
+understand what happens after we stop so
+after we stop what happens after this
+stage so as we all know once we stop the
+first step is we're going to send the
+final stream data if anything is needed
+to our Express backend to pretty much
+handle that all right and then inside
+our Express server again going back to
+our Express server we have another I
+guess you can call it another segment or
+a section of our Express server and this
+part handles dealing with finding the
+file inside the file system and
+uploading it to AWS okay so the first
+stage is we're going to find the file
+okay and this is located like I
+mentioned inside the file system and the
+next step is we're going to create a
+placeholder entry into our database okay
+and the reason why we're doing this is
+we need to indicate to our you know to
+our users that we are trying to upload
+the video we're trying to process
+everything right because there are so
+many chunks and in case it took a little
+bit of a delay we want to make sure that
+the user is aware that it's still
+processing right so our next step is
+create the processing entry in the
+database okay and all we're doing is I'm
+setting a Boolean property that's it so
+I'm setting a Boolean property to true
+and I think it's called processing right
+now so that's it we're just going to set
+this to true and this way when the vi
+when the user tries to open that video
+before it was uploaded and successfully
+processed right they get to see a
+processing uh kind of placeholder the
+next one is we're going to initialize
+the AWS stuff so essentially anything
+that's needed to upload to our S3 bucket
+and since we have the file here all
+we're going to do in the next step is
+just simply upload this file so we're
+going to upload it to our S3 bucket now
+while this while this is being uploaded
+to AWS since we already have the file in
+here right we don't need to make another
+API request to AWS we already have the
+file so what we're going to do is we're
+going to start our AI sequence so what's
+going to happen in here is we're first
+going to make a check to see if the user
+has a pay tier right and if they have a
+pay tier then only then will we proceed
+with creating all the AI related stuff
+okay but let's say they do have a pay
+tier in this case so if they do the
+first thing we're going to do is we will
+be using whisper Ai and Whisper AI is
+going to take in our video and it's
+going to give us a transcript and this
+transcript is what we can use to pretty
+much show inside the application okay so
+the users can see what's what's being
+said as well and once we have the
+transcript from whisper AI we're going
+to take this transcript and we're going
+to leverage open AI and open aai is
+going to give us a description it's also
+going to give us the title for the video
+so everything is handled by this AI
+essentially it just does the process of
+understanding what the video is talking
+about it creates an appropriate title
+and the description for the video now
+again the architecture was built in such
+a way that you can expand on this and
+leverage more AI features in this okay
+we just want to give you a base template
+so you can pretty much use it for
+whatever you want now there's another
+powerful feature and we will be using
+voice flow to make this work and what
+voice flow does is now that we have the
+transcript we can use this transcript
+either manually or automatically right
+through code because they do have an API
+and we're going to pass in our
+transcript into a knowledge base and
+this is why it becomes super super
+powerful because now users can ask
+questions from the video ask the
+knowledgebase agent a question and based
+on the transcript data that it has for
+that video it'll essentially give you a
+summary or an answer for your question
+and this is a solution that I found to
+help students better understand course
+material from you know course videos
+right because the problem now is if
+there's a 2-hour course you have to
+watch the entire 2-hour course to
+understand or you're going to need to
+download the transcript and now you
+can't really do anything with that
+transcript cuz if you put it into chat
+gbt it's going to scream at you cuz it's
+too big right you would have to create a
+data set and maybe custom kind of train
+the Bots and then put all the data into
+that it's very timec consuming so if you
+use something like voice flow you can
+upload all the data into the knowledge
+base or you don't you can use any AI you
+want for that reason it's just this
+agent makes it super capable to give us
+relevant information or data from the
+transcripts and when you store it in
+that knowledge base when students ask
+questions they can directly ask the
+course module I love the solution right
+so yeah that's what I thought would be
+the solution to help out students even
+more and that's why I felt this solution
+would be great okay so that's what
+happens during our AI process now let's
+go back up right here and I'm just going
+to create Point number five which is the
+AI process I think we're probably going
+to be doing this asynchronously right
+and down here we're going to update our
+nextjs entry right so we're going to
+make an a call to next s and pretty much
+update the processing entry to done
+processing so this is pretty much nextjs
+right so we're not making the API
+request directly from here because
+nextjs has uh has access to all the
+credentials right so we're going to make
+a call to nextjs and we're going to
+update the entry and then our final step
+here is we need to delete the file from
+file storage or from our file system
+that's pretty much it that is the entire
+application so let's complete this
+diagram now
+so what Express is going to do here is
+once we have all the data coming from
+electron it's going to create uh
+writable streams right and put it into
+the file system okay so it's going to
+constantly update this and keep keep
+that file up to dat and once we close or
+stop the file we will search for the
+file itself and pretty much you know
+kind of remember where it is then we
+will create a request to nextjs to
+create our processing entry in the
+database then we will initialize the
+process I mean we're also going to get a
+response back from nextjs of course so
+we'll get the response back saying
+successful nice and then after that
+we're going to make a request to AWS and
+pretty much start our AWS process to
+upload our video our file that we just
+got here into our S3 buckets and once
+that process is done we're going to
+start the AI part of our application
+right so we're going to send this file
+directly into the AI or our AI process
+which will leverage whisper AI open Ai
+and voice flow then we're going to make
+another request to nextjs just to update
+the data inside our database from
+processing to completed and then we'll
+quickly delete this file from here and
+that's pretty much it now where does
+cloudfront come in handy so cloudfront
+is another feature inside AWS so
+technically I don't know if it's a
+standalone element we should mention
+here but what it helps uh what it helps
+us accomplish is when our nextjs
+application needs to get this video from
+our S3 bucket we're going to need to
+bypass our privacy settings we're not
+really bypassing but all we're doing is
+we're giving cloudfront the permissions
+to grab the video from AWS and stream it
+to our front end so that's pretty much
+it so cloudfront all it's doing is with
+the help of the permissions we give it
+it's going to grab the specific video by
+the ID from our AWS right from our S3
+bucket and all it's going to do is help
+stream that video to our nextjs
+application when our nextjs application
+requests for it and that's pretty much
+it so throughout this video if you are
+ever confused or lost and you need some
+guidance please reverse all the way back
+to this slide and watch this entire
+module again because you're going to
+understand how everything works under
+the hood if you don't understand this
+part nothing else will make sense okay
+so please watch this over and over again
+until you understand the entire
+architecture and only then will you move
+forward to the next stage okay now I'm
+super excited to build this project
+already so let's jump straight right
+into it hey guys how's it going just
+real quick enrollment for prodigies
+University to get lifetime access for a
+one-time fee has finally begun now
+because we are offering lifetime access
+and we also have weekly coaching calls
+inside prodigies University we can only
+ever offer eight spots every 2 to 3
+months so if you missed the opportunity
+to join today you would have to wait for
+the next three months to join and this
+price will never be the same we increase
+the price every single enrollment period
+now I do want to let you know that the
+last time we did this we ran out of
+spots in less than 3 minutes so the
+possibilities are high that you're
+probably not going to be able to apply
+to join inside prodigies University
+today but I'll leave a link down below
+or you can go to web prodigy.com you can
+see if we have available a ability and
+if not no worries you can always join
+the wait list so in the next 3 months
+again when we start enrollment you can
+join immediately because we'll send you
+a notification before we make the offer
+public and another thing is the
+unlimited lifetime access is only
+something we're doing right now so if
+you're watching this video maybe 2 years
+from now I'm sorry we probably don't
+have unlimited lifetime access anymore
+okay you can take a look at our website
+and I'll probably give you more
+information so if you want to join
+prodigies University at our current
+lowest price you can click the link in
+the description deson and get started
+all right guys so grab your phone and
+open up this link it's a direct link
+into our Discord channel for SAS
+business owners and SAS developers so if
+you ever wanted to start your SAS or
+learn how to make money through your
+code this is the best opportunity for
+you to do so because it's completely
+free now we have provided so many
+resources different ways for you to get
+support the first is a prodigy Community
+itself there's so many SAS business
+owners in there they can help you and
+give you the guidance and the other cool
+thing is you get a free coaching call
+from our team and yours truly every
+single month okay we host these calls we
+hang out in there we just get to know
+you guys and give you the support and
+guidance you need to reach your goals
+okay so just join this link so you can
+get assistance while you're building
+such powerful SAS applications okay now
+let's move on now the next amazing tool
+that we're going to be using in today's
+project is cursor cursor is an AI
+powered code editor it knows your
+codebase so you can ask it questions it
+can also edit your code for you based on
+prompts so you can literally tell it
+what to do and it will type out the
+entire code and my favorite part which
+they actually haven't mentioned anywhere
+in here is you can reference
+documentation from external websites so
+you can create a documentation composer
+and you can kind of like mention it like
+how they're mentioning right here and
+let's say if you're using nextjs
+documentation you could directly refer
+the documentation in here and tell it to
+implement some of the features that were
+mentioned in the in the documentation
+itself and the AI will do it for you now
+this is really cool we're not sponsored
+by them but we just want to show you the
+power of AI and uh the power of AI in
+web developments so you can go ahead and
+download it from here and you can get
+started and that's exactly what I'm
+doing as well if not you can use Visual
+Studio code no problem now I'm also on
+the free tier so that should be fine and
+I think just for this project the free
+tier is more than enough so the first
+thing I'm going to do is I'm going to
+create a folder in here and I'm going to
+call it opo / web prodigies please use
+this exact um naming convention then I'm
+going to drag and drop it into my cursor
+folder okay my cursor window and that's
+going to open up my project now we can
+open up the terminal and we can use the
+following command to initiate a nextjs
+application now I'm using bun you can
+use npm you can pretty much use whatever
+you want but I'll be using bun in this
+project okay so I'm going to say bun X
+create-- apppp at latest space and put a
+period sign and hit enter okay and
+that's going to install everything in
+this rout directory so first for
+typescript yes yes for eslint yes for
+Tailwind yes for Source yes for app
+router and we're going to do no for this
+and that should do that awesome and now
+you should have a folder structure just
+like this and the next thing we're going
+to need is shat ceni okay so go ahead
+and say U bun x-- bun and you can also
+copy it directly from shaty nuui if you
+go to the documentation page you can
+copy it right from here okay so we're
+going to say latest and uh chaten at
+latest and we're going to say in it and
+I think it's saying you can use- D flag
+for defaults okay so we're just going to
+do this right now and it's going to
+install something for us real quick and
+I'm

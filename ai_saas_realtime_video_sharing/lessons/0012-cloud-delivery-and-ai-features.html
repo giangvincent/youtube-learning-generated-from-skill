@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Delivery and AI Features</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="masthead">
+  <p class="kicker">Lesson 0012</p>
+  <h1>Cloud Delivery and AI Features</h1>
+  <p class="lede">Deliver videos with S3/CloudFront and enrich them with Whisper, OpenAI, and Voiceflow-powered assistance.</p>
+  <p class="meta"><span class="pill">AWS</span><span class="pill">AI</span><span class="pill">Delivery</span></p>
+</div>
+
+<section id="story">
+  <h2>Story / Concept</h2>
+  <p>Once video is recorded and assembled, Opal stores and delivers it. The transcript uses AWS S3 for storage and CloudFront for delivery. This gives durable storage and better playback distribution.</p>
+<p>AI features make the product feel premium. Whisper can transcribe video audio; OpenAI can generate titles, descriptions, or summaries from transcript content. These features save users time and make videos easier to understand.</p>
+<p>The course also connects video knowledge to an agent workflow using Voiceflow/Wix-style knowledge base integration. The result is a product where a video is not just a file — it becomes searchable, explainable, and actionable.</p>
+</section>
+
+<section id="concept">
+  <h2>Concept diagram</h2>
+  <figure class="illus" data-illus="concept">
+  <svg role="img" aria-label="Storage to AI value" viewBox="0 0 520 240">
+    <title>Storage to AI value</title>
+    <rect x="24" y="26" width="150" height="44" rx="10" fill="var(--accent)"/>
+    <text x="40" y="53" fill="#fff" font-size="15">S3 storage</text>
+    <rect x="194" y="26" width="132" height="44" rx="10" fill="var(--gold)"/>
+    <text x="208" y="53" fill="#111" font-size="15">CloudFront delivery</text>
+    <rect x="346" y="26" width="150" height="44" rx="10" fill="var(--accent)"/>
+    <text x="362" y="53" fill="#fff" font-size="15">AI transcript/agent</text>
+    <path d="M174 48h14" stroke="var(--ink)" stroke-width="2"/>
+    <polygon points="194,48 184,43 184,53" fill="var(--ink)"/>
+    <path d="M326 48h14" stroke="var(--ink)" stroke-width="2"/>
+    <polygon points="346,48 336,43 336,53" fill="var(--ink)"/>
+    <rect x="60" y="122" width="400" height="58" rx="12" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="84" y="149" fill="var(--ink)" font-size="14">Media is stored and delivered reliably</text>
+    <text x="84" y="169" fill="var(--muted)" font-size="13">AI turns media into searchable knowledge</text>
+  </svg>
+  <figcaption>Opal&#x27;s premium value comes from combining delivery infrastructure with AI understanding.</figcaption>
+</figure>
+</section>
+
+<section id="quiz">
+  <h2>Check yourself</h2>
+  <p><strong>Q1.</strong> Why store videos in S3?</p>
+<span class="drill-gap" data-answer="For durable object storage of recorded video files." data-explain="S3 is designed for file/object storage.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="1"></textarea>
+<p><strong>Q2.</strong> What does CloudFront add?</p>
+<span class="drill-gap" data-answer="Efficient delivery of content to users." data-explain="It sits in front of storage for delivery.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="2"></textarea>
+<p><strong>Q3.</strong> What is Whisper used for?</p>
+<span class="drill-gap" data-answer="Transcribing speech from the video into text." data-explain="Transcripts power AI summaries and search.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="3"></textarea>
+<p><strong>Q4.</strong> How can a knowledge base help?</p>
+<span class="drill-gap" data-answer="It lets users ask questions and get answers based on video transcript/content." data-explain="The AI agent needs structured context.">Toggle answer</span>
+<textarea class="practice-ta" data-practice="q" data-n="4"></textarea>
+</section>
+
+<section id="vocab">
+  <h2>Vocabulary</h2>
+  <p><strong>S3</strong> — AWS object storage used for files like videos.</p>
+<span class="audio" data-say="S3">S3</span>
+<p><strong>transcription</strong> — Converting spoken audio into text.</p>
+<span class="audio" data-say="transcription">transcription</span>
+<p><strong>Whisper</strong> — An AI model/service used for speech-to-text transcription.</p>
+<span class="audio" data-say="Whisper">Whisper</span>
+<p><strong>knowledge base</strong> — Structured information an AI agent can query to answer questions.</p>
+<span class="audio" data-say="knowledge base">knowledge base</span>
+  <figure class="illus" data-illus="vocab">
+  <svg role="img" aria-label="Key vocabulary map" viewBox="0 0 520 240">
+    <title>Key vocabulary map</title>
+    <rect x="10" y="20" width="500" height="170" rx="14" fill="var(--panel-2)" stroke="var(--rule)"/>
+    <text x="24" y="48" fill="var(--muted)" font-size="13">Cloud Delivery and AI Features — key terms</text>
+    <rect x="30" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="40" y="102" fill="var(--ink)" font-size="13">S3</text><rect x="150" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="160" y="102" fill="var(--ink)" font-size="13">transcriptio…</text><rect x="270" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="280" y="102" fill="var(--ink)" font-size="13">Whisper</text><rect x="390" y="70" width="100" height="52" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="400" y="102" fill="var(--ink)" font-size="13">knowledge ba…</text>
+    <path d="M130 96h20M250 96h20M370 96h20" stroke="var(--gold)" stroke-width="2"/>
+  </svg>
+  <figcaption>The key terms you will use in this lesson.</figcaption>
+</figure>
+</section>
+
+<section id="grammar">
+  <h2>Rule / Pattern focus</h2>
+  <p><strong>Rule:</strong> Treat AI as a layer on top of reliable data, not a replacement for it.</p>
+  <p><strong>Why:</strong> Transcripts, titles, and agents are only useful when the video file, metadata, and permissions are already correct.</p>
+  <figure class="illus" data-illus="chart">
+  <svg role="img" aria-label="AI feature stack" viewBox="0 0 520 240">
+    <title>AI feature stack</title>
+    <line x1="40" y1="170" x2="490" y2="170" stroke="var(--rule)" stroke-width="2"/>
+    <rect x="60" y="74" width="70" height="96" rx="6" fill="var(--accent)"/>
+    <text x="68" y="66" fill="var(--ink)" font-size="13">4</text>
+    <text x="60" y="196" fill="var(--muted)" font-size="12">Storage</text>
+    <rect x="160" y="74" width="70" height="96" rx="6" fill="var(--gold)"/>
+    <text x="168" y="66" fill="var(--ink)" font-size="13">4</text>
+    <text x="160" y="196" fill="var(--muted)" font-size="12">Delivery</text>
+    <rect x="260" y="50" width="70" height="120" rx="6" fill="var(--accent)"/>
+    <text x="268" y="42" fill="var(--ink)" font-size="13">5</text>
+    <text x="260" y="196" fill="var(--muted)" font-size="12">Transcript</text>
+    <rect x="360" y="50" width="70" height="120" rx="6" fill="var(--gold)"/>
+    <text x="368" y="42" fill="var(--ink)" font-size="13">5</text>
+    <text x="360" y="196" fill="var(--muted)" font-size="12">AI summary</text>
+  </svg>
+  <figcaption>Transcript and AI metadata are high-value layers on top of stored video.</figcaption>
+</figure>
+</section>
+
+<section id="speak">
+  <h2>Speaking tasks</h2>
+  <div class="sprechen-item" data-say="S3 stores the video, and CloudFront helps deliver it to viewers.">
+  <p class="sprechen-target">Read this aloud: S3 stores the video, and CloudFront helps deliver it to viewers.</p>
+  <button class="speak-btn">Read aloud</button>
+</div>
+<div class="sprechen-item" data-say="Whisper transcribes the video so OpenAI can generate useful metadata.">
+  <p class="sprechen-target">Read this aloud: Whisper transcribes the video so OpenAI can generate useful metadata.</p>
+  <button class="speak-btn">Read aloud</button>
+</div>
+  <figure class="illus" data-illus="sound">
+  <svg role="img" aria-label="Pronunciation focus" viewBox="0 0 520 240">
+    <title>Pronunciation focus</title>
+    <path d="M50 170 Q90 60 130 170" fill="none" stroke="var(--accent)" stroke-width="4"/>
+    <path d="M70 170 Q90 100 110 170" fill="none" stroke="var(--gold)" stroke-width="3"/>
+    <text x="55" y="198" fill="var(--ink)" font-size="13">S3 stores the video, and C…</text>
+    <path d="M290 170 Q330 60 370 170" fill="none" stroke="var(--accent)" stroke-width="4"/>
+    <path d="M310 170 Q330 100 350 170" fill="none" stroke="var(--gold)" stroke-width="3"/>
+    <text x="285" y="198" fill="var(--ink)" font-size="13">Whisper transcribes the vi…</text>
+    <text x="40" y="40" fill="var(--muted)" font-size="13">Stress the key technical words clearly.</text>
+  </svg>
+  <figcaption>Say the key sentences aloud and stress the technical terms.</figcaption>
+</figure>
+</section>
+
+<section id="writing">
+  <h2>Writing task</h2>
+  <p>Explain the post-recording pipeline in Opal: storage, delivery, transcription, AI metadata, and knowledge-base Q&amp;A. End with one product benefit.</p>
+  <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+</section>
+
+<div id="practice-actions" class="no-print">
+  <button id="btn-check" class="action-btn">Check answers</button>
+  <button id="btn-create" class="action-btn action-btn--gold" hidden>Create next lesson</button>
+  <span id="practice-status"></span>
+</div>
+<div id="correction-extra"></div>
+
+<footer>Lesson 0012 — Cloud Delivery and AI Features</footer>
+<script src="../assets/speak.js"></script>
+<script src="../assets/drill.js"></script>
+<script src="../assets/sprechen.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

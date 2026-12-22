@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesson 14 · WhatsApp (3): Batching, Encryption, Sharding &amp; Failure Modes — System Design from Scratch</title>
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/style.css"></li>
+<link rel="stylesheet" href="../assets/site.css"></li>
 </head>
 <body>
 <article class="lesson">
@@ -27,9 +27,9 @@
       <li>Polls a batch (e.g. 500 messages) every ~100 ms.</li>
       <li>Processes the batch in parallel (thread pool, e.g. 20 workers).</li>
       <li>Per message: validate schema → check metadata (file size limit) → enrich (message hash for dedup, extract @mentions, detect links for previews, build indexes).</li>
-      <li>Accumulates into a batch writer (e.g. 1,000 messages / 5 s), sorts and groups by conversation, prepares inserts.
+      <li>Accumulates into a batch writer (e.g. 1,000 messages / 5 s), sorts and groups by conversation, prepares inserts.</li>
       <li>Atomic batch insert into the database cluster, then updates indexes, then marks processed.</li>
-      <li>On failure: retry with timeout; still failing → <strong>dead letter queue</strong> for later processing.
+      <li>On failure: retry with timeout; still failing → <strong>dead letter queue</strong> for later processing.</li>
     </ol>
     <div class="callout callout--good">
       <p class="callout-title">Why batching wins</p>
@@ -59,8 +59,8 @@
     <ol>
       <li>At registration, each user generates an <strong>identity key pair</strong>. The public key is uploaded to the key server; the private key never leaves the device.</li>
       <li>Each user also uploads <strong>pre-keys</strong> (e.g. 100 signed pre-keys) that the server stores for future initiators.</li>
-      <li>To message B, A fetches B's identity key plus one pre-key.
-      <li>A performs a <strong>key exchange</strong>, establishing a session: both sides now derive the same shared keys.
+      <li>To message B, A fetches B's identity key plus one pre-key.</li>
+      <li>A performs a <strong>key exchange</strong>, establishing a session: both sides now derive the same shared keys.</li>
       <li>Messages are encrypted with the session keys, plus a per-message <strong>counter</strong> that changes with every message. Even if a session key is stolen, decrypting individual messages stays hard.</li>
     </ol>
     <figure class="illus" data-illus="concept">
@@ -93,11 +93,11 @@
     <h2>3. Rate limiting &amp; abuse prevention</h2>
     <p>Without limits, scrapers and DDoS attacks win. Per action type, apply a <strong>token bucket</strong>:</p>
     <ul>
-      <li><strong>Send message</strong>: e.g. 100 per minute. Exceeded → block, notify, optionally require a captcha.
-      <li><strong>Create group</strong>: e.g. 5 per hour.
-      <li><strong>Upload media</strong>: e.g. 10–100 files per minute.
-      <li><strong>Connection attempts</strong>: e.g. 5 logins from different IPs in a minute → suspicious.
-      <li><strong>Group invites</strong>: own counter and limit.
+      <li><strong>Send message</strong>: e.g. 100 per minute. Exceeded → block, notify, optionally require a captcha.</li>
+      <li><strong>Create group</strong>: e.g. 5 per hour.</li>
+      <li><strong>Upload media</strong>: e.g. 10–100 files per minute.</li>
+      <li><strong>Connection attempts</strong>: e.g. 5 logins from different IPs in a minute → suspicious.</li>
+      <li><strong>Group invites</strong>: own counter and limit.</li>
     </ul>
     <p>Enforcement escalates: warning → restriction (1 h) → longer restriction (24 h) → account deactivated for human review (possibly tagged as suspicious, then permanently deleted). The counters live in a <strong>centralized store</strong> like Redis (kept up to 24 h) with atomic operations, so a user cannot bypass limits by hopping between chat servers.</p>
     <pre class="diagram">class TokenBucket:
@@ -174,12 +174,12 @@
   <section>
     <h2>8. Closing the interview: the repeatable approach</h2>
     <ol>
-      <li>Clarify requirements, then estimate (sizes decide storage and whether you need Kafka at all).
-      <li>Start simple (a few thousand users), then grow with the interviewer.
-      <li>Identify bottlenecks (Kafka down, rate limits, database down) <em>after</em> the main components are stable.
-      <li>Discuss trade-offs for every decision (WebSockets use more memory than HTTP but deliver real time).
-      <li>Be ready for back-of-the-envelope calculations.
-      <li>Say your thinking out loud; the interviewer will steer you.
+      <li>Clarify requirements, then estimate (sizes decide storage and whether you need Kafka at all).</li>
+      <li>Start simple (a few thousand users), then grow with the interviewer.</li>
+      <li>Identify bottlenecks (Kafka down, rate limits, database down) <em>after</em> the main components are stable.</li>
+      <li>Discuss trade-offs for every decision (WebSockets use more memory than HTTP but deliver real time).</li>
+      <li>Be ready for back-of-the-envelope calculations.</li>
+      <li>Say your thinking out loud; the interviewer will steer you.</li>
     </ol>
     <p>You are not expected to design a perfect system in one hour. Interviewers want to see how you think and whether you discuss trade-offs or just pick what you like.</p>
     <figure class="illus" data-illus="sound">
