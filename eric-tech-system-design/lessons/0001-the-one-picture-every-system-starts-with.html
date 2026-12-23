@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 · The One Picture Every System Starts With — System Design</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design · Lesson 1 of 11</p>
+    <h1>The One Picture Every System Starts With</h1>
+    <p class="lede">Every system — a feed, an Uber, a bank, your own SaaS — starts from the same basic picture, then adds pieces as the problem demands.</p>
+    <ul class="meta-pills">
+      <li>~6 min</li>
+      <li>Topic: foundations</li>
+      <li>Source: Eric Tech video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The basic picture</h2>
+    <p>AI can write pretty much all of your code now. You can open Claude Code, say "build me a Facebook style feed" and it'll just go. But at some point it stops and asks you stuff like Postgres or DynamoDB, one server or a load balancer in front of three. Should we cache this in Redis? One big app or a bunch of microservices? Should the services call each other directly or go through a message queue? Or worse, it doesn't ask, it just picks for you. And that's the part AI can't really do for you yet, because those calls decide whether your app survives real users.</p>
+    <p>A user sends a request. That request hits your app server, which is the thing that exposes your API. The server talks to a database. The database stores or finds the data, and the answer goes back to the user. That's it. Whether you're designing Facebook, Uber, a bank, or your own SaaS, it starts exactly like that.</p>
+    <p>Adding pieces as you need them: a cache like Redis, so you're not hitting the database for the same thing over and over. A search engine like Elastic Search for when people search. A message queue like Kafka for work that can happen in the background. And really, system design is just three things on top of that picture. The data, how it flows, and what happens when something breaks.</p>
+    <p>And this is also how most interviews actually go. You draw that picture, and then they poke at it. What happens if this server dies? What's another way you could design this? And how does that piece actually work. Learn the basic picture well, and every new problem is just a few of those pieces moved around.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Basic system picture: user request, app server, database" viewBox="0 0 520 240">
+        <title>Basic system picture: user request, app server, database</title>
+        <rect x="36" y="24" width="210" height="46" rx="9" fill="var(--accent)"/>
+        <text x="56" y="53" fill="var(--bg)" font-size="15">User request</text>
+        <rect x="274" y="24" width="210" height="46" rx="9" fill="var(--gold)"/>
+        <text x="294" y="53" fill="var(--bg)" font-size="15">App server / API</text>
+        <path d="M246 47h18" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="36" y="122" width="448" height="46" rx="9" fill="var(--accent-soft)"/>
+        <text x="56" y="151" fill="var(--ink)" font-size="15">Database</text>
+        <path d="M460 70v52" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <figcaption>The basic picture: a request reaches the app server, which talks to the database.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. The video's frame</h2>
+    <p>The video says it will give you the 11 concepts that matter most in about 20 minutes. That's the whole course in one line: a handful of ideas, not a list of architectures.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="The video covers 11 concepts in about 20 minutes" viewBox="0 0 520 240">
+        <title>The video covers 11 concepts in about 20 minutes</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Numbers from the transcript</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">11 concepts</text>
+          <rect x="150" y="50" width="110" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="106">about 20 minutes</text>
+          <rect x="150" y="90" width="60" height="20" rx="4" fill="var(--gold)"/>
+        </g>
+      </svg>
+      <figcaption>11 concepts in about 20 minutes.</figcaption>
+    </figure>
+    <pre class="diagram">Optional pieces, each for a job:
+Cache (Redis)         — do not hit the database for the same thing twice
+Search engine (Elastic Search) — for text search
+Message queue (Kafka) — for work that happens in the background
+The data, how it flows, and what happens when something breaks.</pre>
+  </section>
+
+  <section>
+    <h2>3. Key vocabulary</h2>
+    <ul>
+      <li><strong>request</strong> — a message asking the system for work.</li>
+      <li><strong>app server</strong> — the component that exposes the API.</li>
+      <li><strong>database</strong> — the component that stores or finds the data.</li>
+      <li><strong>cache (Redis)</strong> — a store for repeated lookups so the database is not hit again.</li>
+      <li><strong>search engine (Elastic Search)</strong> — an index for text search.</li>
+      <li><strong>message queue (Kafka)</strong> — a buffer for background work.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Key terms of lesson 1" viewBox="0 0 520 240">
+        <title>Key terms of lesson 1</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="49">request</text>
+          <rect x="270" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="49">app server</text>
+          <rect x="20" y="76" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="101">database</text>
+          <rect x="270" y="76" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="101">cache (Redis)</text>
+          <rect x="20" y="128" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="153">search engine</text>
+          <rect x="270" y="128" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="153">message queue</text>
+        </g>
+      </svg>
+      <figcaption>The vocabulary of the basic picture: request, app server, database, cache, search engine, message queue.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Say it aloud</h2>
+    <p>A strong candidate opens with the basic picture and then names the three things system design is made of.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="A sentence to practice saying aloud" viewBox="0 0 520 240">
+        <title>A sentence to practice saying aloud</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">Every system starts with the same picture: a request hits the app server, the server talks to the database, and the answer goes back to the user.</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">System design is the data, the flow, and the failure handling on top of that picture.</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">short sentences · state the picture in order · end with the three things</text>
+      </svg>
+      <figcaption>Saying the basic picture out loud is the first thing interviewers check.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> What is the most basic system-design picture, in order?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>2.</strong> Name the pieces the video says you add as you need them, and what each is for.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>3.</strong> The video says system design is just three things on top of the basic picture. What are they?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>4.</strong> How do system design interviews usually poke at that basic picture?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>5.</strong> Why does the video say every new problem is just a few of those pieces moved around?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>You are 5 minutes into an interview and the interviewer says: "Design a URL shortener." Write the first steps: draw the basic picture, name the pieces you would add and why, and state which of the three things (data, flow, failure) you would test first.</p>
+      <ul class="checklist">
+        <li>I draw the basic picture in order: request, app server, database, answer back.</li>
+        <li>I name the pieces I would add (cache, search engine, message queue) and why.</li>
+        <li>I state which of the three things (data, flow, failure) I would test first.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“Give Me 16 Minutes, I'll Give You 1000+ Hours of System Design Knowledge”</em>
+    (<a href="https://www.youtube.com/watch?v=v3yiCJl77U8" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11 · How Services Talk to Each Other — System Design</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design · Lesson 11 of 11</p>
+    <h1>How Services Talk to Each Other</h1>
+    <p class="lede">One big app (monolith) first; split only when a piece needs its own scale or team; then encoding, versions, and transports.</p>
+    <ul class="meta-pills">
+      <li>~7 min</li>
+      <li>Topic: communication</li>
+      <li>Source: Eric Tech video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Monolith first</h2>
+    <p>But quick thing first, should it even be more than one service? For most new apps, one big app, a monolith, is the right place to start. You split a piece out into its own microservice when it really needs to scale on its own or a separate team owns it.</p>
+    <p>Once you've got more than one, they have to talk. Whenever one service sends data to another, say a Python app sending a user profile to a Java service, it has to turn that data into bytes. That's called encoding.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Start as one monolith; split a piece out into its own microservice when needed" viewBox="0 0 520 240">
+        <title>Start as one monolith; split a piece out into its own microservice when needed</title>
+        <rect x="36" y="24" width="210" height="46" rx="9" fill="var(--accent)"/>
+        <text x="56" y="53" fill="var(--bg)" font-size="15">One big app (monolith)</text>
+        <rect x="274" y="24" width="210" height="46" rx="9" fill="var(--gold)"/>
+        <text x="294" y="53" fill="var(--bg)" font-size="15">Split into microservices</text>
+        <path d="M246 47h18" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="36" y="122" width="448" height="46" rx="9" fill="var(--accent-soft)"/>
+        <text x="56" y="151" fill="var(--ink)" font-size="15">Split when a piece needs its own scale or team</text>
+        <path d="M460 70v52" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <figcaption>Start as one monolith; split a piece out only when it needs its own scale or team.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Encoding</h2>
+    <p>Most of the time, that's JSON. JSON is great because you can read it, but it has some catches. It's big. In Kleppmann's example, the same record takes 81 bytes as JSON, 33 with Protocol Buffers, and 32 with Avro.</p>
+    <p>Very large numbers can lose precision when JavaScript reads them, which is literally why Twitter started sending its IDs as text.</p>
+    <p>JSON can't hold raw binary, so images have to be converted into text first, which makes them bigger.</p>
+    <p>You can never update every server and every app at the same exact moment. So for a while the old code and new code are running side by side and they both have to understand the same messages. That's backward compatibility and formats like protocol buffers and Avro are built with that in mind.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Record size in bytes: 81 as JSON, 33 with Protocol Buffers, 32 with Avro" viewBox="0 0 520 240">
+        <title>Record size in bytes: 81 as JSON, 33 with Protocol Buffers, 32 with Avro</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Bytes for the same record, from the transcript</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">81 bytes as JSON</text>
+          <rect x="150" y="50" width="162" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="106">33 bytes with Protocol Buffers</text>
+          <rect x="150" y="90" width="66" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="146">32 bytes with Avro</text>
+          <rect x="150" y="130" width="64" height="20" rx="4" fill="var(--accent)"/>
+        </g>
+      </svg>
+      <figcaption>81 bytes as JSON, 33 with Protocol Buffers, 32 with Avro.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Key vocabulary</h2>
+    <ul>
+      <li><strong>monolith</strong> — one big app; the default for most new apps.</li>
+      <li><strong>microservice</strong> — a piece split into its own service.</li>
+      <li><strong>encoding</strong> — turning data into bytes when one service sends it to another.</li>
+      <li><strong>JSON</strong> — the default encoding; readable but big and not binary-safe.</li>
+      <li><strong>Protocol Buffers / Avro</strong> — compact binary formats with backward compatibility in mind.</li>
+      <li><strong>backward compatibility</strong> — old and new code must understand the same messages.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Key terms of lesson 11" viewBox="0 0 520 240">
+        <title>Key terms of lesson 11</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="49">monolith</text>
+          <rect x="270" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="49">microservice</text>
+          <rect x="20" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="101">encoding</text>
+          <rect x="270" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="101">backward compatibility</text>
+          <rect x="20" y="128" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="153">JSON</text>
+          <rect x="270" y="128" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="153">Protocol Buffers</text>
+        </g>
+      </svg>
+      <figcaption>The vocabulary of services that talk to each other.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. How you send it</h2>
+    <p>Then how you send it. REST over HTTP is the default and it's perfect for public APIs.</p>
+    <p>gRPC sends compact binary and is usually used between your own internal services when speed matters, and a message queue like Kafka sits in the middle as a buffer.</p>
+    <p>If the service on the other end is down or just overloaded, the messages wait in line until it's ready instead of getting lost.</p>
+    <p>That's also why queues are great for slow work like sending emails or processing uploads. Your app drops a message in the queue, answers the user right away, and a worker picks it up in the background.</p>
+    <pre class="diagram">REST over HTTP — default; perfect for public APIs.
+gRPC — compact binary; internal services when speed matters.
+Kafka (message queue) — a buffer; slow work (emails, uploads) is queued and a worker picks it up.</pre>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="A sentence to practice saying aloud" viewBox="0 0 520 240">
+        <title>A sentence to practice saying aloud</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">A message queue sits in the middle as a buffer, so messages wait in line until the service is ready instead of getting lost.</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">say the buffer role out loud · name the slow work it fits</text>
+      </svg>
+      <figcaption>Saying the message-queue role out loud is the point of the lesson.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> For most new apps, when should you not split into microservices?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>2.</strong> What is encoding, and what's the most common encoding (JSON) with its catches?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>3.</strong> What are the record sizes (81 bytes as JSON, 33 with Protocol Buffers, 32 with Avro)?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>4.</strong> Why did Twitter start sending its IDs as text?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>5.</strong> What is backward compatibility, and which formats are built for it?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>6.</strong> When do you use REST, gRPC, and a message queue?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="6" rows="3"></textarea>
+    </div>
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>You are 10 minutes into an interview for a new service. Decide whether to start with one monolith or split into microservices, and if more than one, choose the transport (REST, gRPC, Kafka) for each pair of services.</p>
+      <ul class="checklist">
+        <li>I decide monolith vs microservices (split only when a piece needs its own scale or team).</li>
+        <li>I choose a transport per pair of services (REST, gRPC, or Kafka).</li>
+        <li>I mention backward compatibility as a constraint on versions.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“Give Me 16 Minutes, I'll Give You 1000+ Hours of System Design Knowledge”</em>
+    (<a href="https://www.youtube.com/watch?v=v3yiCJl77U8" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

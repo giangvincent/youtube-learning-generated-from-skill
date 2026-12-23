@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 · How to Ship Without Breaking Production — System Design</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design · Lesson 4 of 11</p>
+    <h1>How to Ship Without Breaking Production</h1>
+    <p class="lede">Four measures: a staging environment, gradual rollouts, fast rollbacks, and good monitoring.</p>
+    <ul class="meta-pills">
+      <li>~6 min</li>
+      <li>Topic: shipping</li>
+      <li>Source: Eric Tech video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Four measures</h2>
+    <p>Number one, use a staging environment. That's a copy of production where you test first. So if someone pushes the wrong config, you catch it there instead of in front of real users.</p>
+    <p>Number two, gradual rollouts. Instead of sending a change to everyone, you send it to 5% of users, then 20%, then 50%, and you watch what happens at each step.</p>
+    <p>Number three, fast rollbacks. So if something does go wrong, one button puts the old version back.</p>
+    <p>Number four, good monitoring, which just means your servers keep sending out logs and numbers so you can see a problem before the users tell you about it.</p>
+    <p>CrowdStrike pushed its bad update to everyone at basically the same time. And afterwards, they literally said they'd start rolling updates out in stages, starting with a small test group.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Four ship measures: staging, gradual rollouts, fast rollback, monitoring" viewBox="0 0 520 240">
+        <title>Four ship measures: staging, gradual rollouts, fast rollback, monitoring</title>
+        <rect x="36" y="24" width="120" height="46" rx="9" fill="var(--accent)"/>
+        <text x="46" y="53" fill="var(--bg)" font-size="14">Staging</text>
+        <rect x="180" y="24" width="120" height="46" rx="9" fill="var(--gold)"/>
+        <text x="190" y="53" fill="var(--bg)" font-size="14">Gradual rollouts</text>
+        <rect x="336" y="24" width="120" height="46" rx="9" fill="var(--accent)"/>
+        <text x="346" y="53" fill="var(--bg)" font-size="14">Fast rollback</text>
+        <rect x="36" y="122" width="448" height="46" rx="9" fill="var(--accent-soft)"/>
+        <text x="56" y="151" fill="var(--ink)" font-size="15">Good monitoring</text>
+        <path d="M456 70v52" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <figcaption>The four measures that keep a bad change from reaching everyone.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. The rollout steps</h2>
+    <p>Gradual rollouts send the change to a small share first, then bigger shares, watching each step.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Rollout steps 5 percent, 20 percent, 50 percent" viewBox="0 0 520 240">
+        <title>Rollout steps 5 percent, 20 percent, 50 percent</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Rollout percentages from the transcript</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">5% of users</text>
+          <rect x="150" y="50" width="60" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="106">20% of users</text>
+          <rect x="150" y="90" width="120" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="146">50% of users</text>
+          <rect x="150" y="130" width="180" height="20" rx="4" fill="var(--accent)"/>
+        </g>
+      </svg>
+      <figcaption>5% to 20% to 50%, watching what happens at each step.</figcaption>
+    </figure>
+    <pre class="diagram">1. send the change to 5% of users
+2. watch what happens at each step
+3. send it to 20% of users
+4. send it to 50% of users
+Fast rollback: if something goes wrong, one button puts the old version back.</pre>
+  </section>
+
+  <section>
+    <h2>3. Key vocabulary</h2>
+    <ul>
+      <li><strong>staging environment</strong> — a copy of production where you test first.</li>
+      <li><strong>gradual rollout</strong> — send a change to a small share, then bigger shares, watching each step.</li>
+      <li><strong>fast rollback</strong> — one button puts the old version back.</li>
+      <li><strong>monitoring</strong> — servers keep sending logs and numbers so you see a problem early.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Key terms of lesson 4" viewBox="0 0 520 240">
+        <title>Key terms of lesson 4</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="49">staging environment</text>
+          <rect x="270" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="49">gradual rollout</text>
+          <rect x="20" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="101">fast rollback</text>
+          <rect x="270" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="101">monitoring</text>
+        </g>
+      </svg>
+      <figcaption>The vocabulary of shipping without breaking production.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Say it aloud</h2>
+    <p>A strong candidate states the rollout percentages in order.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="A sentence to practice saying aloud" viewBox="0 0 520 240">
+        <title>A sentence to practice saying aloud</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">Instead of sending a change to everyone, you send it to 5% of users, then 20%, then 50%.</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">say the percentages in order · name the rollback button</text>
+      </svg>
+      <figcaption>Saying the rollout percentages out loud is the point of the lesson.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Name the four measures and what each does.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>2.</strong> Describe gradual rollouts with the 5%, 20%, 50% steps.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>3.</strong> What does a fast rollback mean?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>4.</strong> What is good monitoring?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>5.</strong> What did CrowdStrike do wrong, and what did they say they would do?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>You are shipping a config change to a 3-service system. Describe the rollout plan using staging, gradual rollouts, a fast rollback, and good monitoring.</p>
+      <ul class="checklist">
+        <li>I name all four measures: staging, gradual rollouts, fast rollback, monitoring.</li>
+        <li>I describe the 5% to 20% to 50% rollout and the watch step.</li>
+        <li>I include a rollback path (one button puts the old version back).</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“Give Me 16 Minutes, I'll Give You 1000+ Hours of System Design Knowledge”</em>
+    (<a href="https://www.youtube.com/watch?v=v3yiCJl77U8" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

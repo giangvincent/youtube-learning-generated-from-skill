@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 · Three Goals: Reliable, Scalable, Maintainable — System Design</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design · Lesson 2 of 11</p>
+    <h1>Three Goals: Reliable, Scalable, Maintainable</h1>
+    <p class="lede">Every system is trying to hit three goals, and the three pull against each other on every design call.</p>
+    <ul class="meta-pills">
+      <li>~6 min</li>
+      <li>Topic: goals</li>
+      <li>Source: Eric Tech video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The three goals</h2>
+    <p>Every system is trying to hit three goals, and the book named in the intro — Designing Data-Intensive Applications by Martin Kleppmann — opens with exactly these.</p>
+    <div class="callout">
+      <p class="callout-title">Transcript note</p>
+      <p>The caption reads "Clemen's book"; the book named in the intro is Designing Data-Intensive Applications by Martin Kleppmann.</p>
+    </div>
+    <p>Reliable means it keeps working even when something goes wrong. Scalable means when you go from 100 users to 12 million, it can still handle the load. Maintainable means it's easy to change. How fast can a new engineer get going in this code base? And these days, how easy is it for an AI agent to work in it? If your code is a mess, Claude Code is going to struggle in it just like a new hire would.</p>
+    <p>And these three pull against each other all the time. Adding 10 more servers helps you scale, but now there's more stuff that can break and more stuff to maintain. So when you're making any design call, just ask, which of these three does this help and which one does it hurt?</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Three goals: reliable, scalable, maintainable" viewBox="0 0 520 240">
+        <title>Three goals: reliable, scalable, maintainable</title>
+        <rect x="36" y="24" width="210" height="46" rx="9" fill="var(--accent)"/>
+        <text x="56" y="53" fill="var(--bg)" font-size="15">Reliable</text>
+        <rect x="274" y="24" width="210" height="46" rx="9" fill="var(--gold)"/>
+        <text x="294" y="53" fill="var(--bg)" font-size="15">Scalable</text>
+        <path d="M246 47h18" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="36" y="122" width="448" height="46" rx="9" fill="var(--accent-soft)"/>
+        <text x="56" y="151" fill="var(--ink)" font-size="15">Maintainable</text>
+        <path d="M460 70v52" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <figcaption>The three goals every system is trying to hit.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. The scale the goals are tested on</h2>
+    <p>Scalable is tested on the traffic the video uses: from 100 users to 12 million.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Scale from 100 users to 12 million" viewBox="0 0 520 240">
+        <title>Scale from 100 users to 12 million</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Scale numbers from the transcript</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">100 users</text>
+          <rect x="150" y="50" width="60" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="106">12 million</text>
+          <rect x="150" y="90" width="400" height="20" rx="4" fill="var(--gold)"/>
+        </g>
+      </svg>
+      <figcaption>100 users to 12 million.</figcaption>
+    </figure>
+    <pre class="diagram">Adding 10 more servers helps you scale, but now there's more stuff that can break and more stuff to maintain.</pre>
+  </section>
+
+  <section>
+    <h2>3. Key vocabulary</h2>
+    <ul>
+      <li><strong>reliable</strong> — keeps working even when something goes wrong.</li>
+      <li><strong>scalable</strong> — handles more load when traffic grows.</li>
+      <li><strong>maintainable</strong> — easy to change; a new engineer (or AI agent) can get going.</li>
+      <li><strong>pull against each other</strong> — every choice helps one goal and hurts another.</li>
+      <li><strong>design call</strong> — a choice about which of the three goals a decision helps or hurts.</li>
+      <li><strong>trade-off</strong> — what a design choice gives up in exchange for another goal.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Key terms of lesson 2" viewBox="0 0 520 240">
+        <title>Key terms of lesson 2</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="49">reliable</text>
+          <rect x="270" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="49">scalable</text>
+          <rect x="20" y="76" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="101">maintainable</text>
+          <rect x="270" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="101">pull against each other</text>
+          <rect x="20" y="128" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="153">design call</text>
+          <rect x="270" y="128" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="153">trade-off</text>
+        </g>
+      </svg>
+      <figcaption>The vocabulary of the three goals and their trade-offs.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Say it aloud</h2>
+    <p>A strong candidate names the three goals and then explains the trade-off.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="A sentence to practice saying aloud" viewBox="0 0 520 240">
+        <title>A sentence to practice saying aloud</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">Adding ten more servers helps you scale, but now there's more stuff that can break and more stuff to maintain.</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">state the three goals · name the trade-off · end with which goal a call helps</text>
+      </svg>
+      <figcaption>Saying the trade-off out loud is the point of the lesson.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Name the three goals the book opens with.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>2.</strong> What does reliable mean?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>3.</strong> What does scalable mean, including the 100 users to 12 million example?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>4.</strong> What does maintainable mean, including the new-engineer and AI-agent angles?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>5.</strong> The three goals pull against each other. What does adding 10 more servers help, and what does it hurt?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>You are designing a small service and the traffic will grow from 100 users to 12 million. Explain which of the three goals your scaling choices help and which they hurt.</p>
+      <ul class="checklist">
+        <li>I name all three goals: reliable, scalable, maintainable.</li>
+        <li>I use the 100 users to 12 million scale in my answer.</li>
+        <li>I identify the trade-off (scaling helps scalability but adds more to break and maintain).</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“Give Me 16 Minutes, I'll Give You 1000+ Hours of System Design Knowledge”</em>
+    (<a href="https://www.youtube.com/watch?v=v3yiCJl77U8" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

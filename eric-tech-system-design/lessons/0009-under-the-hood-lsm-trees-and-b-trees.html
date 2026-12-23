@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9 · Under the Hood: LSM Trees and B-Trees — System Design</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design · Lesson 9 of 11</p>
+    <h1>Under the Hood: LSM Trees and B-Trees</h1>
+    <p class="lede">Most databases are built on one of two designs — LSM trees (Cassandra) and B-trees (Postgres, SQLite) — and both use a write-ahead log.</p>
+    <ul class="meta-pills">
+      <li>~7 min</li>
+      <li>Topic: storage engines</li>
+      <li>Source: Eric Tech video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Two designs</h2>
+    <p>Under the hood, most databases are built on one of two designs. The first is called an LSM tree, which is what Cassandra uses.</p>
+    <p>New writes go into a sorted list in memory. When that fills up, it gets written to disk as a sorted file. And in the background, the database keeps merging those files together. Because it never edits old files and just keeps adding new ones, writes are really fast. The downside is a read might have to check a few different files to find the newest version.</p>
+    <p>The second is a B-tree, which is what Postgres and SQLite use. It keeps your data on disk in fixed-size pages organized like a tree. So finding any key is just a short walk from the top of the tree down to the right page. When a page gets full, it splits in two. Reads are fast and predictable, but every write has to go update a page in place.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="LSM tree for Cassandra, B-tree for Postgres and SQLite" viewBox="0 0 520 240">
+        <title>LSM tree for Cassandra, B-tree for Postgres and SQLite</title>
+        <rect x="36" y="24" width="210" height="46" rx="9" fill="var(--accent)"/>
+        <text x="56" y="53" fill="var(--bg)" font-size="15">LSM tree (Cassandra)</text>
+        <rect x="274" y="24" width="210" height="46" rx="9" fill="var(--gold)"/>
+        <text x="294" y="53" fill="var(--bg)" font-size="15">B-tree (Postgres, SQLite)</text>
+        <path d="M246 47h18" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="36" y="122" width="448" height="46" rx="9" fill="var(--accent-soft)"/>
+        <text x="56" y="151" fill="var(--ink)" font-size="15">Sorted files merged vs fixed-size pages</text>
+        <path d="M460 70v52" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <figcaption>Two designs: LSM trees for write-heavy stores, B-trees for read-heavy stores.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. The write-ahead log</h2>
+    <p>Both use something called a write-ahead log. Before changing anything, the database writes down what it's about to do. So if the server crashes halfway, it just replays the log and picks up where it left off.</p>
+    <p>Takeaway: Is your app write-heavy, like logging tons of events? Lean LSM. Read-heavy, like a store where people browse all day, lean B-tree.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="LSM tree: writes fast, reads may check a few files; B-tree: reads fast and predictable" viewBox="0 0 520 240">
+        <title>LSM tree: writes fast, reads may check a few files; B-tree: reads fast and predictable</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Storage engine tradeoff from the transcript</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">LSM tree: writes fast; reads may check a few files</text>
+          <rect x="150" y="50" width="150" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="106">B-tree: reads fast and predictable; writes update a page in place</text>
+          <rect x="150" y="90" width="190" height="20" rx="4" fill="var(--gold)"/>
+        </g>
+      </svg>
+      <figcaption>LSM trees favor writes; B-trees favor reads.</figcaption>
+    </figure>
+    <pre class="diagram">LSM tree (Cassandra): new writes -> sorted list in memory -> sorted file on disk (merged in background).
+B-tree (Postgres, SQLite): data on disk in fixed-size pages organized like a tree; a full page splits in two.
+Write-ahead log: before changing anything, write down what is about to do; crash -> replay the log.</pre>
+  </section>
+
+  <section>
+    <h2>3. Key vocabulary</h2>
+    <ul>
+      <li><strong>LSM tree</strong> — log-structured merge tree; used by Cassandra.</li>
+      <li><strong>sorted list</strong> — in-memory list that new writes go into.</li>
+      <li><strong>sorted file</strong> — a file on disk where the list is flushed when full.</li>
+      <li><strong>merge</strong> — the background process that merges sorted files.</li>
+      <li><strong>B-tree</strong> — a tree of fixed-size pages; used by Postgres and SQLite.</li>
+      <li><strong>write-ahead log (WAL)</strong> — a log of intended changes that is replayed after a crash.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Key terms of lesson 9" viewBox="0 0 520 240">
+        <title>Key terms of lesson 9</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="49">LSM tree</text>
+          <rect x="270" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="49">B-tree</text>
+          <rect x="20" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="101">sorted file</text>
+          <rect x="270" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="101">write-ahead log</text>
+          <rect x="20" y="128" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="153">merge</text>
+          <rect x="270" y="128" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="153">replay</text>
+        </g>
+      </svg>
+      <figcaption>The vocabulary of the two storage engines and the write-ahead log.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Say it aloud</h2>
+    <p>A strong candidate states the write-heavy vs read-heavy takeaway.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="A sentence to practice saying aloud" viewBox="0 0 520 240">
+        <title>A sentence to practice saying aloud</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">Is your app write-heavy, like logging tons of events? Lean LSM. Read-heavy, like a store where people browse all day, lean B-tree.</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">name the workload first · end with the lean design</text>
+      </svg>
+      <figcaption>Saying the takeaway out loud is the point of the lesson.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Name the two designs and which databases use them (Cassandra vs Postgres/SQLite).</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>2.</strong> LSM tree: where do new writes go, what happens when the in-memory list fills, and what's the downside?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>3.</strong> B-tree: where does it keep data, and what happens when a page is full?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>4.</strong> What is the write-ahead log, and what happens if the server crashes halfway?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>5.</strong> The takeaway: when is each design the better fit?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Your app either logs lots of events (write-heavy) or serves a browsable catalog (read-heavy). Choose the design and justify.</p>
+      <ul class="checklist">
+        <li>I name the two designs (LSM tree and B-tree) and their databases.</li>
+        <li>I explain the LSM write path and its read downside.</li>
+        <li>I explain the B-tree page structure and its write cost.</li>
+        <li>I describe the write-ahead log and crash replay.</li>
+        <li>I apply the write-heavy vs read-heavy takeaway.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“Give Me 16 Minutes, I'll Give You 1000+ Hours of System Design Knowledge”</em>
+    (<a href="https://www.youtube.com/watch?v=v3yiCJl77U8" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10 · The Right Database for the Job — System Design</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design · Lesson 10 of 11</p>
+    <h1>The Right Database for the Job</h1>
+    <p class="lede">Three specialized stores: Elasticsearch for search, a time series database like InfluxDB for time questions, ClickHouse for column-based analytics.</p>
+    <ul class="meta-pills">
+      <li>~6 min</li>
+      <li>Topic: specialized databases</li>
+      <li>Source: Eric Tech video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. Search, time series, analytics</h2>
+    <p>If people need to search text, you use something like Elasticsearch. Instead of storing each document with its words, it flips it around and stores each word with a list of documents it shows up in. So searching for cat is one lookup instead of reading every document.</p>
+    <p>If you're tracking things over time, like CPU usage on your servers or sensor data from cars, a time series database like InfluxDB is built for questions like what happened in the last 5 minutes.</p>
+    <p>For analytics, like how many customers have more than $500, a column-based database like ClickHouse stores each column together. So that question only reads the one column it needs, not every row.</p>
+    <p>You don't need these on day one, but when a question keeps getting slow, this is usually the answer.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Three specialized stores: Elasticsearch, a time series database, ClickHouse" viewBox="0 0 520 240">
+        <title>Three specialized stores: Elasticsearch, a time series database, ClickHouse</title>
+        <rect x="36" y="24" width="160" height="46" rx="9" fill="var(--accent)"/>
+        <text x="46" y="53" fill="var(--bg)" font-size="14">Elasticsearch</text>
+        <rect x="180" y="24" width="160" height="46" rx="9" fill="var(--gold)"/>
+        <text x="190" y="53" fill="var(--bg)" font-size="14">InfluxDB</text>
+        <rect x="336" y="24" width="148" height="46" rx="9" fill="var(--accent)"/>
+        <text x="346" y="53" fill="var(--bg)" font-size="14">ClickHouse</text>
+        <path d="M486 70v52" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="36" y="122" width="448" height="46" rx="9" fill="var(--accent-soft)"/>
+        <text x="56" y="151" fill="var(--ink)" font-size="15">search text / last 5 minutes / more than $500</text>
+      </svg>
+      <figcaption>Search, time series, and column-based analytics each get a specialized store.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. When they become the answer</h2>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Real numbers from the transcript specialized stores" viewBox="0 0 520 240">
+        <title>Real numbers from the transcript specialized stores</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Numbers from the transcript</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">search text: one lookup instead of reading every document</text>
+          <rect x="150" y="50" width="150" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="106">what happened in the last 5 minutes</text>
+          <rect x="150" y="90" width="100" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="146">customers with more than $500</text>
+          <rect x="150" y="130" width="200" height="20" rx="4" fill="var(--accent)"/>
+        </g>
+      </svg>
+      <figcaption>One lookup for search, the last 5 minutes for time, the one column for the $500 report.</figcaption>
+    </figure>
+    <pre class="diagram">Search text -> Elasticsearch: each word with a list of documents it shows up in.
+Track time (CPU usage, sensors) -> time series database (InfluxDB): built for "what happened in the last 5 minutes".
+Analytics (how many customers have more than $500) -> column-based database (ClickHouse): stores each column together.</pre>
+  </section>
+
+  <section>
+    <h2>3. Key vocabulary</h2>
+    <ul>
+      <li><strong>Elasticsearch</strong> — a search engine that stores each word with a list of documents.</li>
+      <li><strong>time series database</strong> — a store built for time-ordered questions.</li>
+      <li><strong>column-based database</strong> — a store that keeps each column together.</li>
+      <li><strong>analytics</strong> — questions about aggregates over the data.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Key terms of lesson 10" viewBox="0 0 520 240">
+        <title>Key terms of lesson 10</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="49">Elasticsearch</text>
+          <rect x="270" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="49">time series database</text>
+          <rect x="20" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="101">column-based database</text>
+          <rect x="270" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="101">analytics</text>
+          <rect x="20" y="128" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="153">day one</text>
+        </g>
+      </svg>
+      <figcaption>The vocabulary of the specialized stores.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Say it aloud</h2>
+    <p>A strong candidate states the one-lookup rule for search.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="A sentence to practice saying aloud" viewBox="0 0 520 240">
+        <title>A sentence to practice saying aloud</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">Search text is one lookup instead of reading every document.</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">say the flip (inverted index) out loud · name the query type</text>
+      </svg>
+      <figcaption>Saying the search rule out loud is the point of the lesson.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> How does Elasticsearch store documents differently?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>2.</strong> What is a time series database for, with an example from the video?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>3.</strong> What is a column-based database for, with an example?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>4.</strong> "You don't need these on day one" — when do they become the answer?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>5.</strong> Which of the three (search, time series, analytics) would you pick for a query, and why?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>You have a search box, CPU usage over time, and a revenue report (customers with more than $500). Propose which database handles each, and when.</p>
+      <ul class="checklist">
+        <li>I propose Elasticsearch for the search box.</li>
+        <li>I propose a time series database for CPU usage over time.</li>
+        <li>I propose a column-based database for the more-than-$500 report.</li>
+        <li>I say these are not needed on day one.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“Give Me 16 Minutes, I'll Give You 1000+ Hours of System Design Knowledge”</em>
+    (<a href="https://www.youtube.com/watch?v=v3yiCJl77U8" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

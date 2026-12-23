@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8 · Indexes — System Design</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design · Lesson 8 of 11</p>
+    <h1>Indexes</h1>
+    <p class="lede">The text file example: a lookup needs an index; indexes speed reads and slow writes.</p>
+    <ul class="meta-pills">
+      <li>~6 min</li>
+      <li>Topic: data access</li>
+      <li>Source: Eric Tech video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The text file example</h2>
+    <p>To get why they matter, imagine the simplest database ever, just a text file. Every time you save something, you add a line to the end. Writing is super fast. But now you want Jessica's info, and you have no idea where it is. So you have to read the whole file from the top. With users, that's way too slow. So you add an index. It's basically a little lookup table that says Jessica's data starts right here. So you jump straight to it instead of reading everything.</p>
+    <p>And this is exactly what you do in a real database: if your app keeps looking people up by email, you add an index on the email column, and that lookup goes from checking every single row to almost instant.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="A text file needs a full scan, an index lets you jump to the match" viewBox="0 0 520 240">
+        <title>A text file needs a full scan, an index lets you jump to the match</title>
+        <rect x="36" y="24" width="210" height="46" rx="9" fill="var(--accent)"/>
+        <text x="56" y="53" fill="var(--bg)" font-size="15">Text file</text>
+        <rect x="274" y="24" width="210" height="46" rx="9" fill="var(--gold)"/>
+        <text x="294" y="53" fill="var(--bg)" font-size="15">Indexed lookup</text>
+        <path d="M246 47h18" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="36" y="122" width="448" height="46" rx="9" fill="var(--accent-soft)"/>
+        <text x="56" y="151" fill="var(--ink)" font-size="15">Full scan vs jump to the match</text>
+        <path d="M460 70v52" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <figcaption>Without an index, find Jessica's info by reading the whole file; with one, jump to it.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. The tradeoff</h2>
+    <p>But here's the tradeoff, and it's the one interviewers want to hear. An index takes extra space, and every time you write, the database has to update the index too. So indexes make reads faster and writes a little slower.</p>
+    <p>Don't index everything. Index the things you actually search by.</p>
+    <p>When a page in your app gets slow, a missing index is one of the first things to check. You can literally ask Cloud Code to look at your slowest queries and tell you which columns need an index.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Full scan reads the whole file; an index lookup jumps to the match" viewBox="0 0 520 240">
+        <title>Full scan reads the whole file; an index lookup jumps to the match</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Lookup strategies from the transcript</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">full scan: read the whole file from the top</text>
+          <rect x="150" y="50" width="110" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="106">indexed lookup: jump straight to the match</text>
+          <rect x="150" y="90" width="190" height="20" rx="4" fill="var(--gold)"/>
+        </g>
+      </svg>
+      <figcaption>Without an index, find Jessica's info by reading the whole file; with one, jump to it.</figcaption>
+    </figure>
+    <pre class="diagram">Index: a little lookup table that says where each record starts.
+Tradeoff: extra space; every write updates the index.
+Don't index everything: index the things you actually search by.</pre>
+  </section>
+
+  <section>
+    <h2>3. Key vocabulary</h2>
+    <ul>
+      <li><strong>index</strong> — a lookup structure that finds records without scanning.</li>
+      <li><strong>lookup table</strong> — the index's description: where each record starts.</li>
+      <li><strong>full scan</strong> — reading every row to find a match.</li>
+      <li><strong>write cost</strong> — every write must also update the index.</li>
+      <li><strong>missing index</strong> — the first thing to check when a page is slow.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Key terms of lesson 8" viewBox="0 0 520 240">
+        <title>Key terms of lesson 8</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="49">index</text>
+          <rect x="270" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="49">lookup table</text>
+          <rect x="20" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="101">full scan</text>
+          <rect x="270" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="101">write cost</text>
+          <rect x="20" y="128" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="153">missing index</text>
+        </g>
+      </svg>
+      <figcaption>The vocabulary of indexes.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Say it aloud</h2>
+    <p>A strong candidate states the tradeoff rule in one breath.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="A sentence to practice saying aloud" viewBox="0 0 520 240">
+        <title>A sentence to practice saying aloud</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">Don't index everything. Index the things you actually search by.</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">say the rule out loud · one index per search</text>
+      </svg>
+      <figcaption>Saying the index rule out loud is the point of the lesson.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> In the text file example, why is looking up Jessica's info slow?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>2.</strong> What is an index, and what does the lookup table say?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>3.</strong> What tradeoff does the video state about indexes?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>4.</strong> What does "Don't index everything" mean?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>5.</strong> When a page gets slow, what is one of the first things to check?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>You have a large table of users and a search box on name. Propose the indexes you would add and explain the read/write tradeoff.</p>
+      <ul class="checklist">
+        <li>I explain the text file full scan as the problem.</li>
+        <li>I define an index as a lookup table that says where each record starts.</li>
+        <li>I state the tradeoff (extra space; every write updates the index).</li>
+        <li>I say to index the things you actually search by.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“Give Me 16 Minutes, I'll Give You 1000+ Hours of System Design Knowledge”</em>
+    (<a href="https://www.youtube.com/watch?v=v3yiCJl77U8" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

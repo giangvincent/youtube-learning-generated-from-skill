@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7 · Transactions — System Design</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design · Lesson 7 of 11</p>
+    <h1>Transactions</h1>
+    <p class="lede">The ATM example: two overlapping withdrawals on the same balance, and ACID — atomicity, consistency, isolation, durability.</p>
+    <ul class="meta-pills">
+      <li>~6 min</li>
+      <li>Topic: transactions</li>
+      <li>Source: Eric Tech video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The ATM example</h2>
+    <p>Someone's at an ATM and their bank balance says $1,500. At the same time, someone else on the same account opens the banking app on their phone and it also says $1,500.</p>
+    <p>The person at the ATM takes out $200, so the real balance is now $1,300, but the person on the phone is still looking at $1,500 and they hit withdraw all of it. Depending on your database and how it's set up, that can actually go through and now the account is in the negative. That's a really bad bug and it's exactly the kind of bug that only shows up with real users at the same time.</p>
+    <p>The bug needs two real users/transactions hitting the same account at the same time; with only one user clicking around, it never shows.</p>
+    <p>This is what ACID is about.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Two overlapping withdrawals on the same balance" viewBox="0 0 520 240">
+        <title>Two overlapping withdrawals on the same balance</title>
+        <rect x="36" y="24" width="210" height="46" rx="9" fill="var(--accent)"/>
+        <text x="56" y="53" fill="var(--bg)" font-size="15">ATM: withdraw $200</text>
+        <rect x="274" y="24" width="210" height="46" rx="9" fill="var(--gold)"/>
+        <text x="294" y="53" fill="var(--bg)" font-size="15">Phone: withdraw all</text>
+        <path d="M246 47h18" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="36" y="122" width="448" height="46" rx="9" fill="var(--accent-soft)"/>
+        <text x="56" y="151" fill="var(--ink)" font-size="15">Account goes negative if both commit</text>
+        <path d="M460 70v52" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <figcaption>Two transactions on the same account: the phone user still sees $1,500.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. The four ACID properties</h2>
+    <ul>
+      <li><strong>Atomicity</strong> — it all happens or none of it happens, no half a withdrawal.</li>
+      <li><strong>Consistency</strong> — your rules always hold, like a balance can't go below zero.</li>
+      <li><strong>isolation</strong> — two transactions running at the same time don't step on each other.</li>
+      <li><strong>durability</strong> — once it says saved, it stays saved even if the server crashes a second later.</li>
+    </ul>
+    <p>Relational databases are built around this and a lot of NoSQL databases have added transactions, too. Just know which one you're getting.</p>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Real numbers from the ATM example" viewBox="0 0 520 240">
+        <title>Real numbers from the ATM example</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Numbers from the transcript</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">$1,500 (both see the same balance)</text>
+          <rect x="150" y="50" width="110" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="106">$200 withdrawn (ATM), real balance $1,300</text>
+          <rect x="150" y="90" width="90" height="20" rx="4" fill="var(--gold)"/>
+          <text x="20" y="146">negative if the phone user withdraws all</text>
+          <rect x="150" y="130" width="40" height="20" rx="4" fill="var(--accent)"/>
+        </g>
+      </svg>
+      <figcaption>$1,500, $200, $1,300, and the negative balance.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. Key vocabulary</h2>
+    <ul>
+      <li><strong>atomicity</strong> — all or none of a transaction's effects.</li>
+      <li><strong>consistency</strong> — the rules (e.g. balance cannot go below zero) always hold.</li>
+      <li><strong>isolation</strong> — concurrent transactions do not step on each other.</li>
+      <li><strong>durability</strong> — committed data survives a crash.</li>
+      <li><strong>transaction</strong> — a unit of work with these guarantees.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Key terms of lesson 7" viewBox="0 0 520 240">
+        <title>Key terms of lesson 7</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="49">atomicity</text>
+          <rect x="270" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="49">consistency</text>
+          <rect x="20" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="101">isolation</text>
+          <rect x="270" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="101">durability</text>
+          <rect x="20" y="128" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="153">transaction</text>
+        </g>
+      </svg>
+      <figcaption>The vocabulary of transactions.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Say it aloud</h2>
+    <p>A strong candidate defines the four properties in one breath.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="A sentence to practice saying aloud" viewBox="0 0 520 240">
+        <title>A sentence to practice saying aloud</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">Atomicity means it all happens or none of it happens, no half a withdrawal.</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">say the four properties in one sentence · no half steps</text>
+      </svg>
+      <figcaption>Saying the atomicity definition out loud is the point of the lesson.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> Describe the ATM example and the negative balance outcome.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>2.</strong> Define atomicity, consistency, isolation, and durability from the video.</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>3.</strong> Why does the bug not show up when you're the only one clicking around?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>4.</strong> Which databases are built around ACID, and what should you check if you use a NoSQL database?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>5.</strong> What does the speaker tell AI builders to do for money, tickets, or inventory?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>Model two transactions on one account: withdraw $200 and withdraw the whole balance. Show the correct final balance and explain which invariant (atomicity, consistency, isolation, durability) each transaction preserves.</p>
+      <ul class="checklist">
+        <li>I describe the ATM example and the negative balance.</li>
+        <li>I define all four ACID properties.</li>
+        <li>I explain isolation (the phone user still sees $1,500).</li>
+        <li>I mention wrapping money/tickets/inventory updates in a transaction and testing two at the same time.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“Give Me 16 Minutes, I'll Give You 1000+ Hours of System Design Knowledge”</em>
+    (<a href="https://www.youtube.com/watch?v=v3yiCJl77U8" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

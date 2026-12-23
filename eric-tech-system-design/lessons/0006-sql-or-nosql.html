@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 · SQL or NoSQL — System Design</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">System Design · Lesson 6 of 11</p>
+    <h1>SQL or NoSQL</h1>
+    <p class="lede">The Anna example: a NoSQL document copies friend data everywhere, while Postgres stores each person once and joins.</p>
+    <ul class="meta-pills">
+      <li>~6 min</li>
+      <li>Topic: data model</li>
+      <li>Source: Eric Tech video</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. The profile page example</h2>
+    <p>Let's say you're building a profile page. Anna has a name, a city, and where she works. In a NoSQL database like DynamoDB or MongoDB, you can just store all of that as one document, kind of like a JSON object.</p>
+    <p>You ask for Anna, you get Anna. Simple, fast, and it scales really well.</p>
+    <p>But now Anna has 100 friends and you want to show their names on her page. If you copy each friend's info into Anna's document, then the moment one friend changes their name, you've got to go update that name everywhere it was copied.</p>
+    <p>With a relational database like Postgres, you store each person once, give them an ID, and keep a separate table that just says who's friends with who. Then a query called a join pulls it all together. Change a name once and it's updated everywhere.</p>
+    <p>My rule of thumb is just count the joins.</p>
+    <p>If your data is full of relationships or you need things like money or tickets to always be exactly right, go SQL. If it's mostly self-contained records that need to scale, NoSQL is great.</p>
+    <p>And when you're working with AI, say this out loud in your prompt, because otherwise it's just guessing.</p>
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="NoSQL stores Anna as one document; SQL stores each person once and joins" viewBox="0 0 520 240">
+        <title>NoSQL stores Anna as one document; SQL stores each person once and joins</title>
+        <rect x="36" y="24" width="210" height="46" rx="9" fill="var(--accent)"/>
+        <text x="56" y="53" fill="var(--bg)" font-size="15">NoSQL: one document</text>
+        <rect x="274" y="24" width="210" height="46" rx="9" fill="var(--gold)"/>
+        <text x="294" y="53" fill="var(--bg)" font-size="15">SQL: one row per person</text>
+        <path d="M246 47h18" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="36" y="122" width="448" height="46" rx="9" fill="var(--accent-soft)"/>
+        <text x="56" y="151" fill="var(--ink)" font-size="15">SQL: a join pulls the friends together</text>
+        <path d="M460 70v52" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <figcaption>NoSQL copies friend data into Anna's document; SQL stores each person once and joins.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. The rule of thumb</h2>
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Anna has 100 friends; one name change breaks the copied documents" viewBox="0 0 520 240">
+        <title>Anna has 100 friends; one name change breaks the copied documents</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">Numbers from the transcript</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">Anna has 100 friends</text>
+          <rect x="150" y="50" width="200" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="106">one friend name change -&gt; update every copy</text>
+          <rect x="150" y="90" width="160" height="20" rx="4" fill="var(--gold)"/>
+        </g>
+      </svg>
+      <figcaption>100 friends; one name change means one update in SQL, many in NoSQL.</figcaption>
+    </figure>
+    <pre class="diagram">NoSQL (DynamoDB / MongoDB):
+  one document: { name, city, work, friends: [{name, city, work}, ...] }
+  Anna query: get Anna -> Anna
+  Problem: one friend name change -> update that name in every copy
+
+SQL (Postgres):
+  users(id, name, city, work)
+  friendships(user_id, friend_id)
+  Anna + friends: JOIN friendships -> users
+  Change a name once -> updated everywhere
+
+Rule of thumb: count the joins.</pre>
+  </section>
+
+  <section>
+    <h2>3. Key vocabulary</h2>
+    <ul>
+      <li><strong>document</strong> — one self-contained record, like a JSON object.</li>
+      <li><strong>join</strong> — a query that pulls related rows together.</li>
+      <li><strong>self-contained records</strong> — records that do not reference each other.</li>
+      <li><strong>relationships</strong> — references between records (friends, orders).</li>
+      <li><strong>rule of thumb</strong> — count the joins to decide SQL vs NoSQL.</li>
+    </ul>
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Key terms of lesson 6" viewBox="0 0 520 240">
+        <title>Key terms of lesson 6</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="49">document</text>
+          <rect x="270" y="24" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="49">join</text>
+          <rect x="20" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="101">self-contained records</text>
+          <rect x="270" y="76" width="230" height="40" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="284" y="101">relationships</text>
+          <rect x="20" y="128" width="230" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="153">rule of thumb</text>
+        </g>
+      </svg>
+      <figcaption>The vocabulary of the SQL vs NoSQL choice.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. Say it aloud</h2>
+    <p>A strong candidate states the rule of thumb and its two cases.</p>
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="A sentence to practice saying aloud" viewBox="0 0 520 240">
+        <title>A sentence to practice saying aloud</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">My rule of thumb is just count the joins.</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">say the rule out loud · name the SQL and NoSQL cases</text>
+      </svg>
+      <figcaption>Saying the rule of thumb out loud is the point of the lesson.</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> In the Anna example, why does copying each friend's info into Anna's document cause a problem?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>2.</strong> In the Postgres version, what is stored once per person, and what pulls the friends together?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>3.</strong> The speaker's rule of thumb: count the joins. When should you go SQL, and when is NoSQL great?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="3" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>4.</strong> The speaker says to say the choice out loud in an AI prompt. What does that mean?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="4" rows="3"></textarea>
+    </div>
+    <div class="q">
+      <p><strong>5.</strong> What does "mostly self-contained records that need to scale" describe?</p>
+      <textarea class="practice-ta" data-practice="q" data-n="5" rows="3"></textarea>
+    </div>
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>You are building a new app with user profiles and friendships. Choose SQL or NoSQL and justify with the join rule of thumb.</p>
+      <ul class="checklist">
+        <li>I describe the Anna copy problem (one friend name change, many updates).</li>
+        <li>I describe the join-based Postgres solution (each person stored once).</li>
+        <li>I apply the join rule of thumb.</li>
+        <li>I say the choice out loud in an AI prompt, as the speaker instructs.</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“Give Me 16 Minutes, I'll Give You 1000+ Hours of System Design Knowledge”</em>
+    (<a href="https://www.youtube.com/watch?v=v3yiCJl77U8" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>
