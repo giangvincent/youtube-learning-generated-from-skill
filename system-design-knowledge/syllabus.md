@@ -6,20 +6,20 @@ The 14 lessons below follow the video's teaching order and timestamp ranges. All
 
 ## Done
 
-1. ✅ Data &amp; the component flow (~00:00–04:08)
-2. ✅ Reliability, scalability &amp; failure scenarios (~04:08–07:15)
-3. ✅ What makes software fail — hardware, software, human error &amp; mitigations (~07:15–11:32)
+1. ✅ Data & the component flow (~00:00–04:08)
+2. ✅ Reliability, scalability & failure scenarios (~04:08–07:15)
+3. ✅ What makes software fail — hardware, software, human error & mitigations (~07:15–11:32)
 4. ✅ The base diagram: user → API → server → DB (~11:35–14:18)
-5. ✅ Scaling: load balancer, horizontal growth, read replicas &amp; sharding (~14:18–16:52)
+5. ✅ Scaling: load balancer, horizontal growth, read replicas & sharding (~14:18–16:52)
 6. ✅ Database types: SQL vs NoSQL (~16:52–23:16)
-7. ✅ ACID &amp; the ATM race condition (~23:16–27:16)
-8. ✅ Storage basics: txt files, logs &amp; hash indexes (~27:16–31:22)
-9. ✅ LSM trees &amp; SSTables — write-optimized (~31:22–36:16)
+7. ✅ ACID & the ATM race condition (~23:16–27:16)
+8. ✅ Storage basics: txt files, logs & hash indexes (~27:16–31:22)
+9. ✅ LSM trees & SSTables — write-optimized (~31:22–36:16)
 10. ✅ B-trees — read-optimized (~36:16–39:35)
-11. ✅ Indexes &amp; full-text search (~39:35–41:45)
-12. ✅ Time-series &amp; analytics databases (~41:45–45:43)
-13. ✅ Encoding &amp; backward compatibility (~45:45–51:04)
-14. ✅ Transport: REST, gRPC, queues &amp; DB writes (~51:04–53:39)
+11. ✅ Indexes & full-text search (~39:35–41:45)
+12. ✅ Time-series & analytics databases (~41:45–45:43)
+13. ✅ Encoding & backward compatibility (~45:45–51:04)
+14. ✅ Transport: REST, gRPC, queues & DB writes (~51:04–53:39)
 
 ## Planned
 

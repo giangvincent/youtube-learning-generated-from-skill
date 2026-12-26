@@ -22,51 +22,48 @@
 
   <section>
     <h2>1. Hardware failures</h2>
-    <p>Disks crash, power fails, cables are unplugged (even nibbled by sharks), operators flip the wrong switch, and upgrades break things. These cause real-world outages like grounded flights.</p>
-    <figure class="illus" data-illus="concept">
-      <svg role="img" aria-label="Hardware faults" viewBox="0 0 520 240">
-        <title>Hardware faults</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Hardware faults</text>
-      </svg>
-      <figcaption>Disks, power, cables and upgrades.</figcaption>
-    </figure>
+    <p>Disks crash, power fails, network cables get unplugged (even nibbled by sharks), operators flip the wrong switch, and upgrades go wrong. These cause real-world outages like grounded flights.</p>
   </section>
 
   <section>
     <h2>2. Software failures</h2>
-    <p>Bugs: null pointers, infinite loops, untested edge cases. Mitigate with tests, isolating/modularizing components, and good telemetry, monitoring and observability (servers emit queryable logs and metrics).</p>
-    <figure class="illus" data-illus="chart">
-      <svg role="img" aria-label="Tests · isolation · observability" viewBox="0 0 520 240">
-        <title>Tests · isolation · observability</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Tests · isolation · observability</text>
-      </svg>
-      <figcaption>The software-fault mitigation stack.</figcaption>
-    </figure>
+    <p>Bugs: null pointers, infinite loops, untested edge cases. Mitigate with tests, isolating/modularizing components, and good telemetry, monitoring and observability (servers emit logs and metrics you can query).</p>
   </section>
 
   <section>
     <h2>3. Human error</h2>
-    <p>Typos push wrong configs to prod. Mitigate with staging environments, gradual rollouts (5% → 10% → …), and fast rollbacks. Big tech combines all of these.</p>
-    <figure class="illus" data-illus="vocab">
-      <svg role="img" aria-label="Staging → gradual rollout → rollback" viewBox="0 0 520 240">
-        <title>Staging → gradual rollout → rollback</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Staging → gradual rollout → rollback</text>
-      </svg>
-      <figcaption>The deploy safety net.</figcaption>
-    </figure><figure class="illus" data-illus="sound">
-      <svg role="img" aria-label="One-button rollback" viewBox="0 0 520 240">
-        <title>One-button rollback</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">One-button rollback</text>
-      </svg>
-      <figcaption>Fast rollback is a real production tool.</figcaption>
-    </figure>
+    <p>Typos push wrong configs to prod. Mitigate with staging environments, gradual rollouts (5% → 10% → …) and fast rollbacks. Big tech combines all of these.</p>
   </section>
 
-  <section class="practice">
+<figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Layered view of the idea" viewBox="0 0 520 240">
+        <title>Layered view of the idea</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Layered view of the idea</text>
+      </svg>
+      <figcaption>One diagram captures the lesson's core structure.</figcaption>
+    </figure><figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Key numbers and trade-offs" viewBox="0 0 520 240">
+        <title>Key numbers and trade-offs</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Key numbers and trade-offs</text>
+      </svg>
+      <figcaption>Figures and trade-offs the lesson builds on.</figcaption>
+    </figure><figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Terminology of the lesson" viewBox="0 0 520 240">
+        <title>Terminology of the lesson</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Terminology of the lesson</text>
+      </svg>
+      <figcaption>The vocabulary you need for the questions.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Interviewer probes this" viewBox="0 0 520 240">
+        <title>Interviewer probes this</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Interviewer probes this</text>
+      </svg>
+      <figcaption>Failure, trade-off and follow-up questions.</figcaption>
+    </figure>  <section class="practice">
     <h2>Practice — check your understanding</h2>
     <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
 
@@ -121,6 +118,9 @@
     Educational summary for local study; not affiliated with the video author.
   </footer>
 </article>
+<script src="../assets/drill.js"></script>
 <script src="../assets/site.js"></script>
+<script src="../assets/speak.js"></script>
+<script src="../assets/sprechen.js"></script>
 </body>
 </html>

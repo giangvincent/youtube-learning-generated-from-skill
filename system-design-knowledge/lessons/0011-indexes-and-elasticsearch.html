@@ -23,50 +23,47 @@
   <section>
     <h2>1. Indexes</h2>
     <p>An index maps a column value straight to its row: Anna's email → row 1. Variants: primary key, secondary, composite, covering. The biggest SQL performance lever.</p>
-    <figure class="illus" data-illus="concept">
-      <svg role="img" aria-label="Index: value → row" viewBox="0 0 520 240">
-        <title>Index: value → row</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Index: value → row</text>
-      </svg>
-      <figcaption>Space traded for faster reads.</figcaption>
-    </figure>
   </section>
 
   <section>
     <h2>2. Inverted index</h2>
     <p>Elasticsearch flips 'document → words' into 'word → documents'. Finding all docs containing 'cat' becomes a lookup, not a full scan.</p>
-    <figure class="illus" data-illus="chart">
-      <svg role="img" aria-label="cat → docs 0,2,4" viewBox="0 0 520 240">
-        <title>cat → docs 0,2,4</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">cat → docs 0,2,4</text>
-      </svg>
-      <figcaption>The inverted index.</figcaption>
-    </figure>
   </section>
 
   <section>
     <h2>3. When to reach for it</h2>
     <p>Use DB indexes for structured columns, Elasticsearch for full-text/autocomplete. Neither replaces the other.</p>
-    <figure class="illus" data-illus="vocab">
-      <svg role="img" aria-label="Structured vs full-text" viewBox="0 0 520 240">
-        <title>Structured vs full-text</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Structured vs full-text</text>
-      </svg>
-      <figcaption>Index vs inverted index.</figcaption>
-    </figure><figure class="illus" data-illus="sound">
-      <svg role="img" aria-label="Search is a lookup" viewBox="0 0 520 240">
-        <title>Search is a lookup</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Search is a lookup</text>
-      </svg>
-      <figcaption>Avoid scanning every document.</figcaption>
-    </figure>
   </section>
 
-  <section class="practice">
+<figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Layered view of the idea" viewBox="0 0 520 240">
+        <title>Layered view of the idea</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Layered view of the idea</text>
+      </svg>
+      <figcaption>One diagram captures the lesson's core structure.</figcaption>
+    </figure><figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Key numbers and trade-offs" viewBox="0 0 520 240">
+        <title>Key numbers and trade-offs</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Key numbers and trade-offs</text>
+      </svg>
+      <figcaption>Figures and trade-offs the lesson builds on.</figcaption>
+    </figure><figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Terminology of the lesson" viewBox="0 0 520 240">
+        <title>Terminology of the lesson</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Terminology of the lesson</text>
+      </svg>
+      <figcaption>The vocabulary you need for the questions.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Interviewer probes this" viewBox="0 0 520 240">
+        <title>Interviewer probes this</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Interviewer probes this</text>
+      </svg>
+      <figcaption>Failure, trade-off and follow-up questions.</figcaption>
+    </figure>  <section class="practice">
     <h2>Practice — check your understanding</h2>
     <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
 
@@ -121,6 +118,9 @@
     Educational summary for local study; not affiliated with the video author.
   </footer>
 </article>
+<script src="../assets/drill.js"></script>
 <script src="../assets/site.js"></script>
+<script src="../assets/speak.js"></script>
+<script src="../assets/sprechen.js"></script>
 </body>
 </html>

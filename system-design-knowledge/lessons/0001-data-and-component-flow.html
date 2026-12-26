@@ -12,7 +12,7 @@
   <header class="masthead">
     <p class="kicker">System Design Knowledge · Lesson 1 of 14</p>
     <h1>Data &amp; the Component Flow</h1>
-    <p class="lede">System design is fundamentally about data: its creation, flow and storage — drawn as a simple graph of components.</p>
+    <p class="lede">System design is fundamentally about data: its channel, flow and storage — drawn as a simple graph of components.</p>
     <ul class="meta-pills">
       <li>~8 min</li>
       <li>Topic: fundamentals</li>
@@ -22,52 +22,56 @@
 
   <section>
     <h2>1. System design is about data</h2>
-    <p>At a high level there are just three layers. The first is <strong>data</strong>: its channel, flow, creation and storage. ChatGPT ingests the internet; Facebook holds user data; banks hold balances. The universal challenge is organizing and manipulating a lot of data.</p>
-    <figure class="illus" data-illus="concept">
-      <svg role="img" aria-label="Data: create → flow → store" viewBox="0 0 520 240">
-        <title>Data: create → flow → store</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Data: create → flow → store</text>
-      </svg>
-      <figcaption>Everything a system does is in service of data.</figcaption>
-    </figure>
+    <p>At a high level there are just three layers. The first is <strong>data</strong>: its channel, flow, creation and storage. ChatGPT ingests all the data on the internet; Facebook holds all user data; banks hold balances. The number one thing big companies are facing is that there is just so much data and they need to be able to organize it, handle it, manipulate it. It is not just them: before ChatGPT, Facebook was the big thing, taking all of our data.</p><ul><li><strong>Data</strong> is the channel, flow, creation and storage of data.</li><li>The universal challenge is organizing, handling and manipulating a lot of data.</li></ul>
   </section>
 
   <section>
-    <h2>2. The component graph</h2>
-    <p>Every system is drawn as a flow: <code>User → Application code → Database → back</code>. As it grows you add caching (CDN/Redis), a search database (Elasticsearch), and a message queue (Kafka). ~90% of an interview is this base flow plus scaling and failure handling.</p><pre class="diagram">User  -&gt;  App  -&gt;  DB
-User  &lt;-  App  &lt;-  DB</pre>
-    <figure class="illus" data-illus="chart">
-      <svg role="img" aria-label="Base flow with add-ons" viewBox="0 0 520 240">
-        <title>Base flow with add-ons</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Base flow with add-ons</text>
-      </svg>
-      <figcaption>Cache, search and queue attach to the base flow.</figcaption>
-    </figure>
+    <h2>2. The three layers: data, diagram, failure</h2>
+    <p>Second part: we can imagine a diagram — a flow graph of components. In every system, every interview, the simplest form is:</p><pre class="diagram">User  -&gt;  Application code  -&gt;  Database
+User  &lt;-  Application code  &lt;-  Database</pre><p>Third part: failure scenarios. What happens when things fail, and how can the whole system stay working? That is the frame of every round.</p>
   </section>
 
   <section>
-    <h2>3. Learning the patterns</h2>
-    <p>If you learn ~10 different problems, you have seen most patterns. The three layers — data, diagram, failure — are the frame for every round.</p>
-    <figure class="illus" data-illus="vocab">
-      <svg role="img" aria-label="Three layers: data / diagram / failure" viewBox="0 0 520 240">
-        <title>Three layers: data / diagram / failure</title>
+    <h2>3. The component graph, grown</h2>
+    <p>The simplest form: a user requests something (usually data, or usually wanting to do something), it goes into the application layer, the application code talks to the database to store or fetch data, and the result goes back to the user. Advanced additions to the same graph: a <strong>cache</strong> (CDN for static assets, Redis for the server-side query cache), a <strong>search database</strong> like Elasticsearch for indexing queries, and a <strong>message queue</strong> like Kafka for events consumed asynchronously. Even in the most advanced interviews it will always look like that.</p><pre class="diagram">User  -&gt;  App  -&gt;  DB
+User  &lt;-  App  &lt;-  DB
+plus: cache · search DB · message queue</pre>
+  </section>
+
+  <section>
+    <h2>4. Why ~90% of an interview is that base flow plus scaling and failure</h2>
+    <p>Again, we're trying to actually cover this for most system design interviews: if you just learn 10 different problems, you have the patterns that should cover a lot of the areas. Most advanced designs still look like the base flow with more components on top; the real questions are scaling the components and handling their failures. If you learn the base flow plus scaling plus failure handling, you can handle nearly every question without learning each problem separately.</p>
+  </section>
+
+<figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Layered view of the idea" viewBox="0 0 520 240">
+        <title>Layered view of the idea</title>
         <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Three layers: data / diagram / failure</text>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Layered view of the idea</text>
       </svg>
-      <figcaption>The mental frame for all interviews.</figcaption>
+      <figcaption>One diagram captures the lesson's core structure.</figcaption>
+    </figure><figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Key numbers and trade-offs" viewBox="0 0 520 240">
+        <title>Key numbers and trade-offs</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Key numbers and trade-offs</text>
+      </svg>
+      <figcaption>Figures and trade-offs the lesson builds on.</figcaption>
+    </figure><figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Terminology of the lesson" viewBox="0 0 520 240">
+        <title>Terminology of the lesson</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Terminology of the lesson</text>
+      </svg>
+      <figcaption>The vocabulary you need for the questions.</figcaption>
     </figure><figure class="illus" data-illus="sound">
-      <svg role="img" aria-label="Failure handling is layer three" viewBox="0 0 520 240">
-        <title>Failure handling is layer three</title>
+      <svg role="img" aria-label="Interviewer probes this" viewBox="0 0 520 240">
+        <title>Interviewer probes this</title>
         <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Failure handling is layer three</text>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Interviewer probes this</text>
       </svg>
-      <figcaption>The third layer is what interviewers probe.</figcaption>
-    </figure>
-  </section>
-
-  <section class="practice">
+      <figcaption>Failure, trade-off and follow-up questions.</figcaption>
+    </figure>  <section class="practice">
     <h2>Practice — check your understanding</h2>
     <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
 
@@ -77,7 +81,7 @@ User  &lt;-  App  &lt;-  DB</pre>
     </div>
 
     <div class="q">
-      <p><strong>2.</strong> Draw the simplest component flow in words. What is appended as the system grows?</p>
+      <p><strong>2.</strong> Draw the simplest component flow in words. What is added as the system grows?</p>
       <textarea class="practice-ta" data-practice="q" data-n="2" rows="3"></textarea>
     </div>
 
@@ -101,8 +105,8 @@ User  &lt;-  App  &lt;-  DB</pre>
       <p>Sketch the component flow for a 'post to feed' feature. Label where cache, search and a queue would plug in, with one line each.</p>
       <ul class="checklist">
         <li>Base flow user → API → app → DB → back.</li>
-        <li>Cache/search/queue each named.</li>
-        <li>Failure handling mentioned.</li>
+        <li>Cache/search/queue each named with a problem.</li>
+        <li>Data layer described.</li>
       </ul>
       <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
     </div>
@@ -122,6 +126,9 @@ User  &lt;-  App  &lt;-  DB</pre>
     Educational summary for local study; not affiliated with the video author.
   </footer>
 </article>
+<script src="../assets/drill.js"></script>
 <script src="../assets/site.js"></script>
+<script src="../assets/speak.js"></script>
+<script src="../assets/sprechen.js"></script>
 </body>
 </html>

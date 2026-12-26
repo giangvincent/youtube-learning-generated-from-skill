@@ -23,50 +23,47 @@
   <section>
     <h2>1. Time-series</h2>
     <p>Metrics like CPU/memory, satellite readings or Waymo car data are timestamped. Time-series DBs (InfluxDB, Druid) answer 'what happened at time T?' without a B-tree scan.</p>
-    <figure class="illus" data-illus="concept">
-      <svg role="img" aria-label="Time-series DB" viewBox="0 0 520 240">
-        <title>Time-series DB</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Time-series DB</text>
-      </svg>
-      <figcaption>Timestamped metrics.</figcaption>
-    </figure>
   </section>
 
   <section>
     <h2>2. Column-based analytics</h2>
     <p>Instead of recomputing 'how many people have &gt;$500 in Nebraska?' every time, a column-based DB stores pre-aggregated answers so the query is a direct read.</p>
-    <figure class="illus" data-illus="chart">
-      <svg role="img" aria-label="Pre-aggregated column store" viewBox="0 0 520 240">
-        <title>Pre-aggregated column store</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Pre-aggregated column store</text>
-      </svg>
-      <figcaption>Answer stored, not recomputed.</figcaption>
-    </figure>
   </section>
 
   <section>
     <h2>3. Domain interviews</h2>
     <p>These appear at observability, metrics, satellite and autonomous-vehicle companies — they test domain knowledge, not generic CRUD.</p>
-    <figure class="illus" data-illus="vocab">
-      <svg role="img" aria-label="Domain-specific DBs" viewBox="0 0 520 240">
-        <title>Domain-specific DBs</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Domain-specific DBs</text>
-      </svg>
-      <figcaption>Know when they come up.</figcaption>
-    </figure><figure class="illus" data-illus="sound">
-      <svg role="img" aria-label="80/20 worth knowing" viewBox="0 0 520 240">
-        <title>80/20 worth knowing</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">80/20 worth knowing</text>
-      </svg>
-      <figcaption>Not the main unlock, but testable.</figcaption>
-    </figure>
   </section>
 
-  <section class="practice">
+<figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Layered view of the idea" viewBox="0 0 520 240">
+        <title>Layered view of the idea</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Layered view of the idea</text>
+      </svg>
+      <figcaption>One diagram captures the lesson's core structure.</figcaption>
+    </figure><figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Key numbers and trade-offs" viewBox="0 0 520 240">
+        <title>Key numbers and trade-offs</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Key numbers and trade-offs</text>
+      </svg>
+      <figcaption>Figures and trade-offs the lesson builds on.</figcaption>
+    </figure><figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Terminology of the lesson" viewBox="0 0 520 240">
+        <title>Terminology of the lesson</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Terminology of the lesson</text>
+      </svg>
+      <figcaption>The vocabulary you need for the questions.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Interviewer probes this" viewBox="0 0 520 240">
+        <title>Interviewer probes this</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Interviewer probes this</text>
+      </svg>
+      <figcaption>Failure, trade-off and follow-up questions.</figcaption>
+    </figure>  <section class="practice">
     <h2>Practice — check your understanding</h2>
     <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
 
@@ -121,6 +118,9 @@
     Educational summary for local study; not affiliated with the video author.
   </footer>
 </article>
+<script src="../assets/drill.js"></script>
 <script src="../assets/site.js"></script>
+<script src="../assets/speak.js"></script>
+<script src="../assets/sprechen.js"></script>
 </body>
 </html>

@@ -22,51 +22,48 @@
 
   <section>
     <h2>1. The three goals</h2>
-    <p><strong>Reliable</strong>: keeps working when things go wrong. <strong>Scalable</strong>: keeps running as users grow to millions. <strong>Maintainable</strong>: easy for new engineers and AI agents to onboard and to add features.</p>
-    <figure class="illus" data-illus="concept">
-      <svg role="img" aria-label="Reliable · Scalable · Maintainable" viewBox="0 0 520 240">
-        <title>Reliable · Scalable · Maintainable</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Reliable · Scalable · Maintainable</text>
-      </svg>
-      <figcaption>The three goals from Kleppmann's framing.</figcaption>
-    </figure>
+    <p>The three properties every system is judged on:</p><ul><li><strong>Reliable</strong> — the software keeps working even when parts fail; things do not break every two seconds.</li><li><strong>Scalable</strong> — as the user base grows (millions of users), the system keeps running instead of capping out on one machine.</li><li><strong>Maintainable</strong> — how hard it is to onboard new engineers and AI agents and to add features and make changes.</li></ul>
   </section>
 
   <section>
     <h2>2. The bulk of interviews is failure scenarios</h2>
-    <p>You draw the diagram, then get asked: what if something fails? what alternative designs exist? how does this actually work? At scale, thousands of processes and millions of data points mean things go wrong.</p>
-    <figure class="illus" data-illus="chart">
-      <svg role="img" aria-label="Draw → probe failure → explain" viewBox="0 0 520 240">
-        <title>Draw → probe failure → explain</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Draw → probe failure → explain</text>
-      </svg>
-      <figcaption>The typical interview rhythm.</figcaption>
-    </figure><figure class="illus" data-illus="vocab">
-      <svg role="img" aria-label="Safety guards" viewBox="0 0 520 240">
-        <title>Safety guards</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Safety guards</text>
-      </svg>
-      <figcaption>Failures need mitigations, not panic.</figcaption>
-    </figure>
+    <p>You draw the diagram, then get asked: what if something fails? what alternative designs exist? how does this actually work? At scale, with thousands of processes and millions of data points, things go wrong.</p>
   </section>
 
   <section>
     <h2>3. What it boils down to</h2>
-    <p>Interview questions reduce to explaining a cache, Kafka, a message broker, a database or an app server — and then handling the failure scenario around it.</p>
-    <figure class="illus" data-illus="sound">
-      <svg role="img" aria-label="Explain the component, then the failure" viewBox="0 0 520 240">
-        <title>Explain the component, then the failure</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Explain the component, then the failure</text>
-      </svg>
-      <figcaption>Know both the what and the what-if.</figcaption>
-    </figure>
+    <p>Interview questions reduce to explaining a cache, Kafka, a message broker, a database or an app server — and then handling the failure scenario around it. Software does not magically work; there are three fault families: hardware, software, human error.</p>
   </section>
 
-  <section class="practice">
+<figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Layered view of the idea" viewBox="0 0 520 240">
+        <title>Layered view of the idea</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Layered view of the idea</text>
+      </svg>
+      <figcaption>One diagram captures the lesson's core structure.</figcaption>
+    </figure><figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Key numbers and trade-offs" viewBox="0 0 520 240">
+        <title>Key numbers and trade-offs</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Key numbers and trade-offs</text>
+      </svg>
+      <figcaption>Figures and trade-offs the lesson builds on.</figcaption>
+    </figure><figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Terminology of the lesson" viewBox="0 0 520 240">
+        <title>Terminology of the lesson</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Terminology of the lesson</text>
+      </svg>
+      <figcaption>The vocabulary you need for the questions.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Interviewer probes this" viewBox="0 0 520 240">
+        <title>Interviewer probes this</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Interviewer probes this</text>
+      </svg>
+      <figcaption>Failure, trade-off and follow-up questions.</figcaption>
+    </figure>  <section class="practice">
     <h2>Practice — check your understanding</h2>
     <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
 
@@ -121,6 +118,9 @@
     Educational summary for local study; not affiliated with the video author.
   </footer>
 </article>
+<script src="../assets/drill.js"></script>
 <script src="../assets/site.js"></script>
+<script src="../assets/speak.js"></script>
+<script src="../assets/sprechen.js"></script>
 </body>
 </html>

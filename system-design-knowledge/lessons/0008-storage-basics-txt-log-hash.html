@@ -23,55 +23,52 @@
   <section>
     <h2>1. Plain text file</h2>
     <p>Write is O(1) — append to the end. Read is O(n) — scan the whole file to find a value. Works for tiny data, useless at scale.</p>
-    <figure class="illus" data-illus="concept">
-      <svg role="img" aria-label="Txt file: O(1) write, O(n) read" viewBox="0 0 520 240">
-        <title>Txt file: O(1) write, O(n) read</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Txt file: O(1) write, O(n) read</text>
-      </svg>
-      <figcaption>Append is cheap; find is expensive.</figcaption>
-    </figure>
   </section>
 
   <section>
     <h2>2. Log + hash index</h2>
     <p>Keep an in-memory hash map of key → byte offset. Lookups become O(1): seek to the offset on disk. But range queries are impossible (keys unsorted) and the map must fit in RAM.</p>
-    <figure class="illus" data-illus="chart">
-      <svg role="img" aria-label="Key → byte offset" viewBox="0 0 520 240">
-        <title>Key → byte offset</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Key → byte offset</text>
-      </svg>
-      <figcaption>O(1) lookups via a hash map.</figcaption>
-    </figure>
   </section>
 
   <section>
     <h2>3. Why sorted structures</h2>
     <p>For queries like 'everyone from Anna to Robert' you need sorted keys. That leads to SSTables/LSM trees and B-trees.</p>
-    <figure class="illus" data-illus="vocab">
-      <svg role="img" aria-label="Sorted keys enable ranges" viewBox="0 0 520 240">
-        <title>Sorted keys enable ranges</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Sorted keys enable ranges</text>
-      </svg>
-      <figcaption>The next step up.</figcaption>
-    </figure><figure class="illus" data-illus="sound">
-      <svg role="img" aria-label="RAM limit drives design" viewBox="0 0 520 240">
-        <title>RAM limit drives design</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">RAM limit drives design</text>
-      </svg>
-      <figcaption>A billion keys won't fit in memory.</figcaption>
-    </figure>
   </section>
 
-  <section class="practice">
+<figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Layered view of the idea" viewBox="0 0 520 240">
+        <title>Layered view of the idea</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Layered view of the idea</text>
+      </svg>
+      <figcaption>One diagram captures the lesson's core structure.</figcaption>
+    </figure><figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Key numbers and trade-offs" viewBox="0 0 520 240">
+        <title>Key numbers and trade-offs</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Key numbers and trade-offs</text>
+      </svg>
+      <figcaption>Figures and trade-offs the lesson builds on.</figcaption>
+    </figure><figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Terminology of the lesson" viewBox="0 0 520 240">
+        <title>Terminology of the lesson</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Terminology of the lesson</text>
+      </svg>
+      <figcaption>The vocabulary you need for the questions.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Interviewer probes this" viewBox="0 0 520 240">
+        <title>Interviewer probes this</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Interviewer probes this</text>
+      </svg>
+      <figcaption>Failure, trade-off and follow-up questions.</figcaption>
+    </figure>  <section class="practice">
     <h2>Practice — check your understanding</h2>
     <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
 
     <div class="q">
-      <p><strong>1.</strong> What are the write/read complexities of a txt file DB?</p>
+      <p><strong>1.</strong> What are the read/write complexities of a txt file DB?</p>
       <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
     </div>
 
@@ -121,6 +118,9 @@
     Educational summary for local study; not affiliated with the video author.
   </footer>
 </article>
+<script src="../assets/drill.js"></script>
 <script src="../assets/site.js"></script>
+<script src="../assets/speak.js"></script>
+<script src="../assets/sprechen.js"></script>
 </body>
 </html>

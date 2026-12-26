@@ -23,50 +23,47 @@
   <section>
     <h2>1. Backward compatibility</h2>
     <p>Multiple code versions coexist in production. You can't upgrade client and server simultaneously, so new code must still process old data while handling new data. Encoding is how this is made possible.</p>
-    <figure class="illus" data-illus="concept">
-      <svg role="img" aria-label="Old code reads new data" viewBox="0 0 520 240">
-        <title>Old code reads new data</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Old code reads new data</text>
-      </svg>
-      <figcaption>Backward compatibility.</figcaption>
-    </figure>
   </section>
 
   <section>
     <h2>2. Text formats</h2>
     <p>JSON (from a Python dict) is most common; CSV and XML exist. Limits: large numbers lose precision past 2^53 in JS, binary must be base64, CSV has no schema, JSON is ~81 bytes per record.</p>
-    <figure class="illus" data-illus="chart">
-      <svg role="img" aria-label="JSON ~81 bytes" viewBox="0 0 520 240">
-        <title>JSON ~81 bytes</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">JSON ~81 bytes</text>
-      </svg>
-      <figcaption>Verbose but readable.</figcaption>
-    </figure>
   </section>
 
   <section>
     <h2>3. Binary formats</h2>
     <p>Protobuf/Avro use ~33 bytes — roughly half the size and faster to parse, but not human-readable. Chosen where milliseconds matter.</p>
-    <figure class="illus" data-illus="vocab">
-      <svg role="img" aria-label="Protobuf / Avro ~33 bytes" viewBox="0 0 520 240">
-        <title>Protobuf / Avro ~33 bytes</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Protobuf / Avro ~33 bytes</text>
-      </svg>
-      <figcaption>Compact binary.</figcaption>
-    </figure><figure class="illus" data-illus="sound">
-      <svg role="img" aria-label="Precision & base64 limits" viewBox="0 0 520 240">
-        <title>Precision & base64 limits</title>
-        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="85" y="128" font-size="16" fill="var(--ink)">Precision & base64 limits</text>
-      </svg>
-      <figcaption>JSON's weak spots.</figcaption>
-    </figure>
   </section>
 
-  <section class="practice">
+<figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="Layered view of the idea" viewBox="0 0 520 240">
+        <title>Layered view of the idea</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Layered view of the idea</text>
+      </svg>
+      <figcaption>One diagram captures the lesson's core structure.</figcaption>
+    </figure><figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="Key numbers and trade-offs" viewBox="0 0 520 240">
+        <title>Key numbers and trade-offs</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Key numbers and trade-offs</text>
+      </svg>
+      <figcaption>Figures and trade-offs the lesson builds on.</figcaption>
+    </figure><figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="Terminology of the lesson" viewBox="0 0 520 240">
+        <title>Terminology of the lesson</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Terminology of the lesson</text>
+      </svg>
+      <figcaption>The vocabulary you need for the questions.</figcaption>
+    </figure><figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="Interviewer probes this" viewBox="0 0 520 240">
+        <title>Interviewer probes this</title>
+        <rect x="60" y="85" width="400" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="85" y="128" font-size="16" fill="var(--ink)">Interviewer probes this</text>
+      </svg>
+      <figcaption>Failure, trade-off and follow-up questions.</figcaption>
+    </figure>  <section class="practice">
     <h2>Practice — check your understanding</h2>
     <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
 
@@ -121,6 +118,9 @@
     Educational summary for local study; not affiliated with the video author.
   </footer>
 </article>
+<script src="../assets/drill.js"></script>
 <script src="../assets/site.js"></script>
+<script src="../assets/speak.js"></script>
+<script src="../assets/sprechen.js"></script>
 </body>
 </html>
